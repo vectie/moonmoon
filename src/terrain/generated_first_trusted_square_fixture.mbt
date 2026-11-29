@@ -12,12 +12,12 @@ fn generated_first_trusted_square_tile_id() -> String {
 }
 
 ///|
-fn generated_first_trusted_square_rows() -> Int {
+fn generated_first_trusted_square_rows() -> Int32 {
   4
 }
 
 ///|
-fn generated_first_trusted_square_cols() -> Int {
+fn generated_first_trusted_square_cols() -> Int32 {
   4
 }
 
@@ -39,12 +39,12 @@ fn generated_first_trusted_square_west_contour_tile_id() -> String {
 }
 
 ///|
-fn generated_first_trusted_square_west_contour_rows() -> Int {
+fn generated_first_trusted_square_west_contour_rows() -> Int32 {
   4
 }
 
 ///|
-fn generated_first_trusted_square_west_contour_cols() -> Int {
+fn generated_first_trusted_square_west_contour_cols() -> Int32 {
   4
 }
 
@@ -68,12 +68,12 @@ fn generated_first_trusted_square_north_rim_tile_id() -> String {
 }
 
 ///|
-fn generated_first_trusted_square_north_rim_rows() -> Int {
+fn generated_first_trusted_square_north_rim_rows() -> Int32 {
   4
 }
 
 ///|
-fn generated_first_trusted_square_north_rim_cols() -> Int {
+fn generated_first_trusted_square_north_rim_cols() -> Int32 {
   4
 }
 
@@ -95,12 +95,12 @@ fn generated_first_trusted_square_southwest_bypass_tile_id() -> String {
 }
 
 ///|
-fn generated_first_trusted_square_southwest_bypass_rows() -> Int {
+fn generated_first_trusted_square_southwest_bypass_rows() -> Int32 {
   4
 }
 
 ///|
-fn generated_first_trusted_square_southwest_bypass_cols() -> Int {
+fn generated_first_trusted_square_southwest_bypass_cols() -> Int32 {
   4
 }
 
@@ -124,12 +124,12 @@ fn generated_first_trusted_square_south_stepout_tile_id() -> String {
 }
 
 ///|
-fn generated_first_trusted_square_south_stepout_rows() -> Int {
+fn generated_first_trusted_square_south_stepout_rows() -> Int32 {
   4
 }
 
 ///|
-fn generated_first_trusted_square_south_stepout_cols() -> Int {
+fn generated_first_trusted_square_south_stepout_cols() -> Int32 {
   4
 }
 
@@ -153,12 +153,12 @@ fn generated_first_trusted_square_northeast_stepout_tile_id() -> String {
 }
 
 ///|
-fn generated_first_trusted_square_northeast_stepout_rows() -> Int {
+fn generated_first_trusted_square_northeast_stepout_rows() -> Int32 {
   4
 }
 
 ///|
-fn generated_first_trusted_square_northeast_stepout_cols() -> Int {
+fn generated_first_trusted_square_northeast_stepout_cols() -> Int32 {
   4
 }
 

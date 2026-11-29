@@ -1,8 +1,9 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotModelCatalogDossier {
   root : String
   model_id : @robot_data.RobotModelId
-  catalog_entry_count : Int
+  catalog_entry_count : Int32
   source_artifact : @data_core.ArtifactRef
   dataset_artifact : @data_core.ArtifactRef
   version_artifact : @data_core.ArtifactRef
@@ -11,12 +12,12 @@ pub(all) struct RobotModelCatalogDossier {
   dataset : @data_core.DatasetManifest
   version : @data_core.DatasetVersion
   validation_status : @data_core.ValidationStatus
-  blocker_count : Int
-  warning_count : Int
-  data_ref_count : Int
+  blocker_count : Int32
+  warning_count : Int32
+  data_ref_count : Int32
   data_ref_uris : Array[String]
   urdf_ref_uri : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn dossier_issue(
@@ -24,7 +25,7 @@ fn dossier_issue(
   path : String,
   message : String,
 ) -> @data_store.DataStoreIssue {
-  { code, path, message }
+  { code, path, message, }
 }
 
 ///|
@@ -81,7 +82,7 @@ fn urdf_ref_uri(dataset : @data_core.DatasetManifest) -> String? {
 }
 
 ///|
-fn warning_count(report : @data_core.ValidationReport) -> Int {
+fn warning_count(report : @data_core.ValidationReport) -> Int32 {
   let mut count = 0
   for finding in report.findings {
     if finding.severity == @data_core.FindingSeverity::WarningSeverity {

@@ -3,7 +3,7 @@ fn coarsen_svg(
   fine : AsciiGrid,
   coarse : AsciiGrid,
   cells : Array[CoarseCell],
-  factor : Int,
+  factor : Int32,
 ) -> String {
   let mut low = 0.0
   let mut high = 0.0

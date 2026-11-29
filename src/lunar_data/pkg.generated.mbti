@@ -81,6 +81,7 @@ pub fn lunar_review_status_label(LunarReviewStatus) -> String
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarAcquisitionPlan {
   plan_id : String
   source_id : String
@@ -97,16 +98,18 @@ pub(all) struct LunarAcquisitionPlan {
   extracted_fixture_path : String
   trust_gate : String
   steps : Array[LunarAcquisitionStep]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarAcquisitionStep {
   step_id : String
   title : String
   action : String
   expected_evidence : String
   done_when : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarCoordinateFrame {
   frame_id : String
   body : String
@@ -114,8 +117,9 @@ pub(all) struct LunarCoordinateFrame {
   projection : String
   radius_reference_m : Double
   notes : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarCoverage {
   body : String
   south_deg : Double
@@ -125,8 +129,9 @@ pub(all) struct LunarCoverage {
   center_lat_deg : Double
   center_lon_deg : Double
   resolution_m : Double
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarEphemerisWindow {
   window_id : String
   source_id : String
@@ -137,8 +142,9 @@ pub(all) struct LunarEphemerisWindow {
   time_basis : String
   review_status : LunarReviewStatus
   notes : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarExtractionCandidate {
   extraction_id : String
   selection_id : String
@@ -148,17 +154,18 @@ pub(all) struct LunarExtractionCandidate {
   output_bytes : Int64
   tile_id : String
   coverage : LunarCoverage
-  source_row_start : Int
-  source_col_start : Int
-  rows : Int
-  cols : Int
+  source_row_start : Int32
+  source_col_start : Int32
+  rows : Int32
+  cols : Int32
   cell_size_m : Double
   value_unit : String
   claim_kind : String
   review_status : LunarReviewStatus
   notes : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarProductSelection {
   selection_id : String
   source_id : String
@@ -172,22 +179,24 @@ pub(all) struct LunarProductSelection {
   image_bytes : Int64
   coordinate_frame : LunarCoordinateFrame
   coverage : LunarCoverage
-  lines : Int
-  samples : Int
+  lines : Int32
+  samples : Int32
   data_type : String
   unit : String
   value_offset_km : Double
   selection_reason : String
   review_status : LunarReviewStatus
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum LunarReviewStatus {
   AcceptedForSoftwareProof
   NeedsSourceUpgrade
   NeedsHumanReview
   Rejected
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarSourceCandidate {
   source_id : String
   title : String
@@ -202,8 +211,9 @@ pub(all) struct LunarSourceCandidate {
   intended_use : String
   review_status : LunarReviewStatus
   notes : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarTerrainDatasetRecord {
   dataset_id : String
   title : String
@@ -212,8 +222,9 @@ pub(all) struct LunarTerrainDatasetRecord {
   inline_fingerprint : String
   citation : String
   notes : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarTileManifest {
   tile_id : String
   terrain_dataset_id : String
@@ -222,9 +233,8 @@ pub(all) struct LunarTileManifest {
   terrain_extraction_id : String
   ephemeris_window_id : String
   review_status : LunarReviewStatus
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

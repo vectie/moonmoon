@@ -20,12 +20,9 @@ test "ordered waypoints retain reversals and remove only shared junctions" {
   )
   let csv = "row,col\n0,0\n0,2\n0,1\n"
   let route = @terrain_import.route_waypoints_bundle(source, csv, 0.0, 0.0)
-  assert_eq(field(route, "status"), "complete-candidate".to_json())
-  assert_eq(field(route, "route_complete"), true.to_json())
-  assert_eq(
-    field(route, "connected_cells_text"),
-    "0,0\n0,1\n0,2\n0,1\n".to_json(),
-  )
+  assert_eq(field(route, "status"), Json("complete-candidate"))
+  assert_eq(field(route, "route_complete"), Json(true))
+  assert_eq(field(route, "connected_cells_text"), Json("0,0\n0,1\n0,2\n0,1\n"))
   assert_eq(num(field(route, "summary"), "horizontal_distance_m"), 30.0)
   assert_eq(num(field(route, "summary"), "cell_count"), 4.0)
   for (stop, col, step) in [(0, 0, 0), (1, 2, 2), (2, 1, 3)] {
@@ -37,12 +34,12 @@ test "ordered waypoints retain reversals and remove only shared junctions" {
   }
   assert_eq(num(at(route, "legs", 1), "connected_start_step"), 2.0)
   assert_eq(num(at(route, "legs", 1), "connected_end_step"), 3.0)
-  assert_eq(field(route, "waypoints_csv"), csv.to_json())
+  assert_eq(field(route, "waypoints_csv"), Json(csv))
   assert_eq(
     route,
     @terrain_import.route_waypoints_bundle(source, csv, 0.0, 0.0),
   )
-  assert_eq(field(route, "physical_readiness"), false.to_json())
+  assert_eq(field(route, "physical_readiness"), Json(false))
 }
 
 ///|
@@ -55,7 +52,7 @@ test "repeated stops and a return trip preserve directional cost without duplica
   )
   assert_eq(
     field(route, "connected_cells_text"),
-    "0,0\n0,1\n0,2\n0,1\n0,0\n".to_json(),
+    Json("0,0\n0,1\n0,2\n0,1\n0,0\n"),
   )
   assert_eq(num(field(at(route, "legs", 0), "summary"), "cell_count"), 1.0)
   assert_eq(
@@ -89,23 +86,20 @@ test "failed middle leg retains only prefix and separately computes later useful
   let route = @terrain_import.route_waypoints_bundle(
     source, "row,col\n0,0\n0,1\n0,3\n0,5\n", 0.0, 0.0,
   )
-  assert_eq(field(route, "status"), "incomplete-route".to_json())
-  assert_eq(field(route, "route_complete"), false.to_json())
+  assert_eq(field(route, "status"), Json("incomplete-route"))
+  assert_eq(field(route, "route_complete"), Json(false))
   assert_eq(field(route, "summary"), Json::null())
   assert_eq(num(route, "first_failed_leg"), 1.0)
-  assert_eq(
-    field(route, "connected_path_scope"),
-    "connected-prefix-only".to_json(),
-  )
-  assert_eq(field(route, "connected_cells_text"), "0,0\n0,1\n".to_json())
+  assert_eq(field(route, "connected_path_scope"), Json("connected-prefix-only"))
+  assert_eq(field(route, "connected_cells_text"), Json("0,0\n0,1\n"))
   assert_eq(
     num(field(route, "connected_summary"), "horizontal_distance_m"),
     10.0,
   )
-  assert_eq(field(at(route, "legs", 1), "status"), "no-path".to_json())
+  assert_eq(field(at(route, "legs", 1), "status"), Json("no-path"))
   assert_eq(field(at(route, "legs", 1), "summary"), Json::null())
-  assert_eq(field(at(route, "legs", 2), "status"), "candidate-found".to_json())
-  assert_eq(field(at(route, "legs", 2), "in_connected_path"), false.to_json())
+  assert_eq(field(at(route, "legs", 2), "status"), Json("candidate-found"))
+  assert_eq(field(at(route, "legs", 2), "in_connected_path"), Json(false))
   assert_eq(
     num(field(at(route, "legs", 2), "summary"), "horizontal_distance_m"),
     20.0,
@@ -132,10 +126,10 @@ test "failed first leg never fabricates a path from later successes" {
     source, "row,col\n0,0\n0,2\n0,2\n", 0.0, 0.0,
   )
   assert_eq(num(route, "first_failed_leg"), 0.0)
-  assert_eq(field(route, "connected_path"), ([] : Array[Json]).to_json())
-  assert_eq(field(route, "connected_cells_text"), "".to_json())
+  assert_eq(field(route, "connected_path"), Json(([] : Array[Json])))
+  assert_eq(field(route, "connected_cells_text"), Json(""))
   assert_eq(field(route, "connected_summary"), Json::null())
-  assert_eq(field(at(route, "legs", 1), "status"), "candidate-found".to_json())
+  assert_eq(field(at(route, "legs", 1), "status"), Json("candidate-found"))
   assert_eq(field(at(route, "legs", 1), "connected_start_step"), Json::null())
   let unknown = @terrain_import.route_waypoints_bundle(
     source, "row,col\n0,0\n0,1\n0,1\n0,2", 0.0, 0.0,
@@ -146,7 +140,7 @@ test "failed first leg never fabricates a path from later successes" {
       (1, "unknown-endpoints"),
       (2, "unknown-start"),
     ] {
-    assert_eq(field(at(unknown, "legs", leg), "status"), expected.to_json())
+    assert_eq(field(at(unknown, "legs", leg), "status"), Json(expected))
     assert_eq(field(at(unknown, "legs", leg), "summary"), Json::null())
   }
 }
@@ -174,7 +168,7 @@ test "waypoint legs reuse single-pair grade cost and deterministic paths" {
     20.0,
     0.0,
   )
-  assert_eq(field(at(blocked, "legs", 0), "status"), "no-path".to_json())
+  assert_eq(field(at(blocked, "legs", 0), "status"), Json("no-path"))
 }
 
 ///|
@@ -201,7 +195,7 @@ test "CSV validates bounds shape count and integer coordinates before routing" {
   let accepted = @terrain_import.route_waypoints_bundle(
     source, "row,col\r\n 0 , 0 \r\n\r\n0,1\r\n", 20.0, 0.0,
   )
-  assert_eq(field(accepted, "route_complete"), true.to_json())
+  assert_eq(field(accepted, "route_complete"), Json(true))
   let maximum = @terrain_import.route_waypoints_bundle(
     source,
     "row,col\n" + Array::make(32, "0,0").join("\n"),

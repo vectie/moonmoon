@@ -9,13 +9,14 @@ import {
 // Values
 pub fn compute_first_trusted_square_observer_timeline(Bytes) -> Result[ObserverGeometryTimeline, String]
 
-pub fn compute_solar_geometry_track(Bytes, Int64, Int, Double, Double) -> Result[SolarGeometryTrack, String]
+pub fn compute_solar_geometry_track(Bytes, Int64, Int32, Double, Double) -> Result[SolarGeometryTrack, String]
 
 pub fn first_trusted_square_observer_timeline_fixture() -> ObserverGeometryTimeline
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ObserverGeometrySample {
   timestamp_utc : String
   ephemeris_time_s : Double
@@ -26,8 +27,9 @@ pub(all) struct ObserverGeometrySample {
   earth_altitude_deg : Double
   earth_azimuth_deg : Double
   earth_illuminated_fraction : Double
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct ObserverGeometryTimeline {
   method_id : String
   frame_id : String
@@ -35,8 +37,8 @@ pub(all) struct ObserverGeometryTimeline {
   orientation_source_path : String
   target_lat_deg : Double
   target_lon_deg : Double
-  sample_step_minutes : Int
-  aggregate_step_minutes : Int
+  sample_step_minutes : Int32
+  aggregate_step_minutes : Int32
   min_sun_altitude_deg : Double
   max_sun_altitude_deg : Double
   sunlit_hours : Double
@@ -44,22 +46,23 @@ pub(all) struct ObserverGeometryTimeline {
   available_energy_wh : Double
   hourly_solar_track : SolarGeometryTrack
   samples : Array[ObserverGeometrySample]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SolarGeometryTrack {
   time_start_utc : String
-  step_minutes : Int
+  step_minutes : Int32
   sun_altitude_deg : Array[Double]
   sun_azimuth_deg : Array[Double]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Vector3 {
   x : Double
   y : Double
   z : Double
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

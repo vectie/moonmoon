@@ -16,7 +16,7 @@ fn usage() -> String {
 }
 
 ///|
-fn command_index(args : Array[String]) -> Int {
+fn command_index(args : Array[String]) -> Int32 {
   for index, value in args {
     if [
         "capability", "declaration", "readiness", "health", "source-bundle", "invoke",
@@ -29,7 +29,7 @@ fn command_index(args : Array[String]) -> Int {
 }
 
 ///|
-fn arg(args : Array[String], index : Int) -> String? {
+fn arg(args : Array[String], index : Int32) -> String? {
   args.get(index)
 }
 
@@ -102,9 +102,9 @@ fn load_pack(
 }
 
 ///|
-fn fail_cli(issue : @mission_adapter.AdapterRuntimeIssue, code : Int) -> Unit {
+fn fail_cli(issue : @mission_adapter.AdapterRuntimeIssue, code : Int32) -> Unit {
   print_issue(issue)
-  @sys.exit(code)
+  @env.exit(code)
 }
 
 ///|
@@ -128,11 +128,11 @@ fn main {
       match arg(args, index + 1) {
         Some(workspace) =>
           println(
-            @mission_adapter.readiness(workspace).to_json().stringify(indent=2),
+            Json(@mission_adapter.readiness(workspace)).stringify(indent=2),
           )
         None => {
           println(usage())
-          @sys.exit(2)
+          @env.exit(2)
         }
       }
     "health" =>
@@ -142,12 +142,12 @@ fn main {
             @mission_adapter.health_attestation(
               workspace, checked_at, valid_until,
             ) {
-            Ok(value) => println(value.to_json().stringify(indent=2))
+            Ok(value) => println(Json(value).stringify(indent=2))
             Err(error) => fail_cli(error, 3)
           }
         _ => {
           println(usage())
-          @sys.exit(2)
+          @env.exit(2)
         }
       }
     "source-bundle" =>
@@ -172,7 +172,7 @@ fn main {
           }
         _ => {
           println(usage())
-          @sys.exit(2)
+          @env.exit(2)
         }
       }
     "invoke" | "reconcile" | "reconcile-report" =>
@@ -183,16 +183,16 @@ fn main {
             Ok(request) =>
               if command == "invoke" {
                 match @mission_adapter.invoke(workspace, request) {
-                  Ok(value) => println(value.to_json().stringify(indent=2))
+                  Ok(value) => println(Json(value).stringify(indent=2))
                   Err(error) => fail_cli(error, 3)
                 }
               } else {
                 match @mission_adapter.reconcile(workspace, request) {
                   Ok(report) =>
                     if command == "reconcile" {
-                      println(report.result.to_json().stringify(indent=2))
+                      println(Json(report.result).stringify(indent=2))
                     } else {
-                      println(report.to_json().stringify(indent=2))
+                      println(Json(report).stringify(indent=2))
                     }
                   Err(error) => fail_cli(error, 3)
                 }
@@ -200,7 +200,7 @@ fn main {
           }
         _ => {
           println(usage())
-          @sys.exit(2)
+          @env.exit(2)
         }
       }
     _ => println(usage())

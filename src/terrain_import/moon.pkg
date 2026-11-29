@@ -5,3 +5,10 @@ import {
   "moonbitlang/x/crypto",
   "moonbitlang/core/math",
 }
+
+import {
+  "moonbitlang/core/double",
+} for "test"
+
+import {
+} for "test"

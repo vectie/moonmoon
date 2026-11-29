@@ -20,27 +20,31 @@ pub fn uncertainty(Double, String) -> Uncertainty
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum ClaimKind {
   Measured
   Derived
   Simulated
   Assumed
   Unknown
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarBounds {
   south_deg : Double
   north_deg : Double
   west_deg : Double
   east_deg : Double
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarCoordinate {
   latitude_deg : Double
   longitude_deg : Double
   radius_m : Double
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct LunarSite {
   site_id : String
   name : String
@@ -48,8 +52,9 @@ pub(all) struct LunarSite {
   bounds : LunarBounds
   center : LunarCoordinate
   purpose : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Provenance {
   dataset_id : String
   source_title : String
@@ -58,22 +63,24 @@ pub(all) struct Provenance {
   product_type : String
   claim_kind : ClaimKind
   generated_by : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TerrainCell {
   tile_id : String
-  row : Int
-  col : Int
+  row : Int32
+  col : Int32
   elevation_m : Double
   provenance : Provenance
   uncertainty : Uncertainty
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct Uncertainty {
   confidence : Double
   label : String
   note : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
 // Type aliases
 pub type DatasetId = String
@@ -83,4 +90,3 @@ pub type SiteId = String
 pub type TileId = String
 
 // Traits
-

@@ -1,5 +1,6 @@
 ///|
 /// A local, self-contained digital study. These records confer no device authority.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct StudySite {
   site_id : String
   revision : String
@@ -8,16 +9,18 @@ pub(all) struct StudySite {
   elevation_unit : String
   coverage : String
   uncertainty : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct StudySource {
   artifact_ref : String
   digest : String
   text : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct StudyAlternative {
   session_id : String
   design_ref : String
@@ -28,9 +31,10 @@ pub(all) struct StudyAlternative {
   baseline_json : String
   baseline_digest : String
   result_digest : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionStudy {
   contract_id : String
   study_id : String
@@ -42,20 +46,22 @@ pub(all) struct MissionStudy {
   review_required : Bool
   physical_readiness : Bool
   limitations : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 /// The embedded JSON bytes, rather than a reserialization, are the export identity.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct StudyEnvelope {
   contract_id : String
   dossier_digest : String
   dossier_json : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug)
 pub(all) suberror StudyError {
   InvalidStudy(String)
-} derive(Debug)
+}
 
 ///|
 fn study_need(condition : Bool, message : String) -> Unit raise StudyError {
@@ -331,7 +337,7 @@ pub fn validate_study(study : MissionStudy) -> Unit raise StudyError {
     study.sources.length() <= 64,
     "Study requires 2–8 alternatives and at most 64 sources",
   )
-  let seen : Map[String, Bool] = {}
+  let seen : Map[String, Bool] = Map([])
   let mut size = 0
   for source in study.sources {
     study_need(
@@ -349,7 +355,7 @@ pub fn validate_study(study : MissionStudy) -> Unit raise StudyError {
     size += bytes
   }
   study_need(size <= 4194304, "Study exceeds the 4 MiB frozen-source limit")
-  let sessions : Map[String, Bool] = {}
+  let sessions : Map[String, Bool] = Map([])
   for alternative in study.alternatives {
     study_need(
       study_component(alternative.session_id) &&
@@ -444,7 +450,7 @@ pub fn create_study(
     ],
   }
   validate_study(study)
-  let dossier_json = study.to_json().stringify(indent=2) + "\n"
+  let dossier_json = Json(study).stringify(indent=2) + "\n"
   {
     contract_id: "moonmoon.mission-study-envelope.v1",
     dossier_digest: sha256_text(dossier_json),
@@ -490,7 +496,7 @@ pub fn save_study(
   root : String,
   envelope : StudyEnvelope,
 ) -> String raise StudyError {
-  let text = envelope.to_json().stringify(indent=2) + "\n"
+  let text = Json(envelope).stringify(indent=2) + "\n"
   let study = decode_study(text)
   let reference = study_ref(study.study_id, study.revision)
   let path = root + "/" + reference

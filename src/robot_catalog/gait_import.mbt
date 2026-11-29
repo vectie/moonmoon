@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitClipDirectoryImportRequest {
   root : String
   source_dir : String
@@ -7,28 +8,30 @@ pub(all) struct RobotGaitClipDirectoryImportRequest {
   model_id : @robot_data.RobotModelId
   imported_at_ms : Int64
   source_label : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ImportedRobotGaitClipPayload {
   source_path : String
   relative_path : String
   payload_path : String
   gait : @robot_data.RobotGaitClipPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitClipDirectoryImportResult {
   root : String
   source_dir : String
   clip_id : @robot_data.RobotGaitClipId
   robot_id : @robot_data.RobotId
   model_id : @robot_data.RobotModelId
-  payload_count : Int
+  payload_count : Int32
   gait_clip : @robot_data.RobotGaitClipManifest
   payloads : Array[ImportedRobotGaitClipPayload]
   materialization : RobotCatalogMaterialization
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_gait_clip_directory_import_request(
@@ -38,7 +41,7 @@ pub fn robot_gait_clip_directory_import_request(
   robot_id : @robot_data.RobotId,
   model_id : @robot_data.RobotModelId,
   imported_at_ms : Int64,
-  source_label? : String = "Robot gait clip directory import",
+  source_label~ : String = "Robot gait clip directory import",
 ) -> RobotGaitClipDirectoryImportRequest {
   {
     root,
@@ -177,7 +180,7 @@ pub fn import_robot_gait_clip_directory(
       0.0,
       payload,
     )
-    payloads.push({ source_path, relative_path, payload_path, gait })
+    payloads.push({ source_path, relative_path, payload_path, gait, })
   }
   let gait_clip = @robot_data.robot_gait_clip_manifest(
     request.clip_id,

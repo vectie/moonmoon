@@ -1,9 +1,7 @@
 ///|
 #warnings("-alert_unstable")
 test "terrain import controls compile with real MoonBit parser and explicit units" {
-  let html = @rabbita.render_to_string(
-    @rabbita.static_cell(terrain_import_panel()),
-  )
+  let html = render_test_dom(component_of_html(terrain_import_panel()))
   assert_true(html.contains("Explore a local terrain raster"))
   assert_true(html.contains("terrain-import-metres"))
   assert_true(html.contains("terrain-import-results"))

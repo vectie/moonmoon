@@ -1,20 +1,23 @@
 ///|
+#derive(ToJson, FromJson)
 priv struct SuiteAdapterLiveNoetixVec3 {
   x : Double
   y : Double
   z : Double
-} derive(ToJson, FromJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct SuiteAdapterLiveNoetixFootprint {
   footprint_id : String
   center : SuiteAdapterLiveNoetixVec3
   half_length_m : Double
   half_width_m : Double
   active : Bool
-} derive(ToJson, FromJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct SuiteAdapterLiveNoetixContactProbe {
   probe_id : String
   position : SuiteAdapterLiveNoetixVec3
@@ -24,35 +27,38 @@ priv struct SuiteAdapterLiveNoetixContactProbe {
   in_contact : Bool
   local_grade : Double
   status : String
-} derive(ToJson, FromJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct SuiteAdapterLiveNoetixContactPatch {
   patch_id : String
   center : SuiteAdapterLiveNoetixVec3
   half_length_m : Double
   half_width_m : Double
-  sample_count : Int
-  contact_count : Int
+  sample_count : Int32
+  contact_count : Int32
   min_clearance_m : Double
   max_clearance_m : Double
   average_surface_elevation_m : Double
   average_surface_normal : SuiteAdapterLiveNoetixVec3
   samples : Array[SuiteAdapterLiveNoetixContactProbe]
   status : String
-} derive(ToJson, FromJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct SuiteAdapterLiveNoetixContact {
   contact_id : String
   footprint : SuiteAdapterLiveNoetixFootprint
   patch : SuiteAdapterLiveNoetixContactPatch
   applied_force_n : SuiteAdapterLiveNoetixVec3
-} derive(ToJson, FromJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct SuiteAdapterLiveNoetixContactFrame {
-  frame_index : Int
+  frame_index : Int32
   time_s : Double
   phase : Double
   phase_label : String
@@ -61,20 +67,21 @@ priv struct SuiteAdapterLiveNoetixContactFrame {
   center_of_mass : SuiteAdapterLiveNoetixVec3
   center_of_mass_velocity : SuiteAdapterLiveNoetixVec3
   total_mass_kg : Double
-  contact_count : Int
-  active_footprint_count : Int
+  contact_count : Int32
+  active_footprint_count : Int32
   contacts : Array[SuiteAdapterLiveNoetixContact]
   status : String
-} derive(ToJson, FromJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 priv struct SuiteAdapterLiveNoetixWalkClip {
   clip_id : String
   source : String
   cycle_hz : Double
   root_speed_mps : Double
   stride_m : Double
-  sample_count : Int
+  sample_count : Int32
   foot_phase_sequence : Array[String]
   phase_labels : Array[String]
   foot_phase_specs : Array[SuiteAdapterFootPhaseSpec]
@@ -85,13 +92,14 @@ priv struct SuiteAdapterLiveNoetixWalkClip {
   authored_motion_samples : Array[SuiteAdapterAuthoredMotionSample]
   authored_contact_frames : Array[SuiteAdapterLiveNoetixContactFrame]
   authored_motor_frames : Array[SuiteAdapterMotorFrameSample]
-  blocker_count : Int
+  blocker_count : Int32
   blockers : Array[String]
   ready : Bool
   status : String
-} derive(ToJson, FromJson)
+}
 
 ///|
+#derive(ToJson, FromJson)
 #warnings("-unused_value")
 priv struct SuiteAdapterLiveNoetixContract {
   contract_id : String
@@ -102,16 +110,16 @@ priv struct SuiteAdapterLiveNoetixContract {
   profile_path : String
   urdf_path : String
   mesh_paths : Array[String]
-  expected_profile_joint_count : Int
+  expected_profile_joint_count : Int32
   profile_joint_ids : Array[String]
   required_motion_joint_ids : Array[String]
   walk_clip : SuiteAdapterLiveNoetixWalkClip
   source_refs : Array[SuiteAdapterSourceRef]
-  blocker_count : Int
+  blocker_count : Int32
   blockers : Array[String]
   ready : Bool
   status : String
-} derive(ToJson, FromJson)
+}
 
 ///|
 fn moonrobo_noetix_prefixed_path(path : String) -> String {
@@ -126,7 +134,7 @@ fn moonrobo_noetix_prefixed_path(path : String) -> String {
 fn live_vec3_to_generated(
   value : SuiteAdapterLiveNoetixVec3,
 ) -> RabbitaNoetixGeneratedVec3 {
-  { x: value.x, y: value.y, z: value.z }
+  { x: value.x, y: value.y, z: value.z, }
 }
 
 ///|
@@ -212,7 +220,7 @@ fn live_contact_frame_to_generated(
 fn live_vec3_to_suite_sample(
   value : SuiteAdapterLiveNoetixVec3,
 ) -> SuiteAdapterVec3Sample {
-  { x: value.x, y: value.y, z: value.z }
+  { x: value.x, y: value.y, z: value.z, }
 }
 
 ///|

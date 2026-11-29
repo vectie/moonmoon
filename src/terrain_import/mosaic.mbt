@@ -55,7 +55,7 @@ fn merge_mosaic_grids(
   let (rx, ry) = right.cell_center(right.rows - 1, 0)
   let origin_x = lx.min(rx)
   let origin_y = ly.min(ry)
-  fn offset(value : Double, origin : Double) -> Int raise ImportError {
+  fn offset(value : Double, origin : Double) -> Int32 raise ImportError {
     let cells = (value - origin) / spacing
     need(
       finite(cells) &&
@@ -89,9 +89,9 @@ fn merge_mosaic_grids(
   }
   // Check every corresponding center, not only origins. This refuses numerical
   // collapse and different floating-point cell geometry rather than silently snapping.
-  let indices : Array[Array[Int?]] = []
+  let indices : Array[Array[Int32?]] = []
   for (input, start_col, bottom) in [(left, lc, lb), (right, rc, rb)] {
-    let mapped : Array[Int?] = Array::make(rows * cols, None)
+    let mapped : Array[Int32?] = Array::make(rows * cols, None)
     for index in 0..<input.values.length() {
       let row = rows - bottom - input.rows + index / input.cols
       let col = start_col + index % input.cols

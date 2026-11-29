@@ -1,36 +1,40 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DataStoreIssue {
   code : String
   path : String
   message : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DataStoreInit {
   root : String
-  created_dir_count : Int
+  created_dir_count : Int32
   directories : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PersistedManifest {
   artifact_kind : String
   artifact_id : String
   path : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CatalogRebuild {
   root : String
   catalog_path : String
   generated_at_ms : Int64
-  entry_count : Int
+  entry_count : Int32
   catalog : @data_core.DataCatalog
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn issue(code : String, path : String, message : String) -> DataStoreIssue {
-  { code, path, message }
+  { code, path, message, }
 }
 
 ///|
@@ -147,7 +151,7 @@ pub fn initialize_root(root : String) -> Result[DataStoreInit, DataStoreIssue] {
       Err(error) => return Err(error)
     }
   }
-  Ok({ root, created_dir_count: created.length(), directories: created })
+  Ok({ root, created_dir_count: created.length(), directories: created, })
 }
 
 ///|
@@ -163,7 +167,7 @@ fn write_json(
         issue("write-manifest", path, "failed to write data store manifest"),
       )
   }
-  Ok({ artifact_kind, artifact_id, path })
+  Ok({ artifact_kind, artifact_id, path, })
 }
 
 ///|

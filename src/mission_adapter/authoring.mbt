@@ -1,16 +1,18 @@
 ///|
 /// An editable proposal, never a result or an inherited review.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionDraftEdits {
   route_id : String
-  path_cells : Array[Array[Int]]
+  path_cells : Array[Array[Int32]]
   terrain_available_energy_wh : Double
   commanded_speed_mps : Double
-  seed : Int
+  seed : Int32
   injected_faults : Array[String]
   assumption_note : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionDraft {
   contract_id : String
   study_id : String
@@ -22,23 +24,26 @@ pub(all) struct MissionDraft {
   edits : MissionDraftEdits
   review_required : Bool
   physical_execution_allowed : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionDraftEnvelope {
   contract_id : String
   draft_digest : String
   draft_json : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(FromJson)
 struct RobotInputEnvelope {
   contract_id : String
   package_digest : String
   package_json : String
-} derive(FromJson)
+}
 
 ///|
+#derive(FromJson)
 struct RobotSimulationInput {
   contract_id : String
   design_id : String
@@ -49,20 +54,20 @@ struct RobotSimulationInput {
   sources : Array[StudySource]
   review_required : Bool
   physical_execution_allowed : Bool
-} derive(FromJson)
+}
 
 ///|
-fn draft_local_ref(ref : String) -> Bool {
-  safe_relative_ref(ref) &&
-  !ref.contains(":") &&
-  !ref.contains("\\") &&
-  ref == ref.trim().to_owned()
+fn draft_local_ref(source_reference : String) -> Bool {
+  safe_relative_ref(source_reference) &&
+  !source_reference.contains(":") &&
+  !source_reference.contains("\\") &&
+  source_reference == source_reference.trim().to_owned()
 }
 
 ///|
 fn draft_check_sources(sources : Array[StudySource]) -> Unit raise StudyError {
   study_need(sources.length() <= 64, "Too many frozen sources")
-  let seen : Map[String, Bool] = {}
+  let seen : Map[String, Bool] = Map([])
   let mut total = 0
   for source in sources {
     study_need(
@@ -259,15 +264,15 @@ fn draft_validate_edits(edits : MissionDraftEdits) -> Unit raise StudyError {
 ///|
 fn draft_write(
   root : String,
-  ref : String,
+  source_reference : String,
   text : String,
 ) -> Unit raise StudyError {
-  study_need(draft_local_ref(ref), "Unsafe draft output path")
-  let path = root + "/" + ref
+  study_need(draft_local_ref(source_reference), "Unsafe draft output path")
+  let path = root + "/" + source_reference
   if @fsx.path_exists(path) {
     study_need(
       study_read(path) == text,
-      "Frozen source collision; nothing is overwritten: " + ref,
+      "Frozen source collision; nothing is overwritten: " + source_reference,
     )
   } else {
     match write_text(path, text) {
@@ -332,7 +337,7 @@ fn draft_run_session(
     mission_design_ref: design_ref,
     dataset_evidence,
   }
-  draft_write(root, run_ref, input.to_json().stringify(indent=2) + "\n")
+  draft_write(root, run_ref, Json(input).stringify(indent=2) + "\n")
   let input_digest = match
     input_artifact_set_digest(root, [run_ref, draft_ref]) {
     Ok(value) => value
@@ -504,7 +509,6 @@ pub fn run_mission_draft(
       ..baseline,
       mission: { ..baseline.mission, route_id: edits.route_id, },
       scenario: {
-        ..baseline.scenario,
         scenario_id: "authored-" + variant.variant_id,
         seed: edits.seed,
         scenario_kind: if edits.injected_faults.is_empty() {
@@ -579,7 +583,7 @@ pub fn run_mission_draft(
     ],
   }
   validate_study(updated)
-  let dossier_json = updated.to_json().stringify(indent=2) + "\n"
+  let dossier_json = Json(updated).stringify(indent=2) + "\n"
   let result : StudyEnvelope = {
     contract_id: "moonmoon.mission-study-envelope.v1",
     dossier_digest: sha256_text(dossier_json),

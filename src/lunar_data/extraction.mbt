@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarExtractionCandidate {
   extraction_id : String
   selection_id : String
@@ -8,16 +9,16 @@ pub(all) struct LunarExtractionCandidate {
   output_bytes : Int64
   tile_id : String
   coverage : LunarCoverage
-  source_row_start : Int
-  source_col_start : Int
-  rows : Int
-  cols : Int
+  source_row_start : Int32
+  source_col_start : Int32
+  rows : Int32
+  cols : Int32
   cell_size_m : Double
   value_unit : String
   claim_kind : String
   review_status : LunarReviewStatus
   notes : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn first_trusted_square_lola_extraction_candidate() -> LunarExtractionCandidate {

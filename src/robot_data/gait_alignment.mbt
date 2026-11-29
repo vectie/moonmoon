@@ -2,13 +2,15 @@
 pub type RobotGaitAlignmentId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitAlignmentPayloadRef {
   role : String
-  line_count : Int
+  line_count : Int32
   payload : RobotPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitAlignmentManifest {
   alignment_id : RobotGaitAlignmentId
   robot_id : RobotId
@@ -23,15 +25,15 @@ pub(all) struct RobotGaitAlignmentManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotGaitAlignmentPayloadRef]
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_gait_alignment_payload_ref(
   role : String,
-  line_count : Int,
+  line_count : Int32,
   payload : RobotPayloadRef,
 ) -> RobotGaitAlignmentPayloadRef {
-  { role, line_count, payload }
+  { role, line_count, payload, }
 }
 
 ///|
@@ -132,7 +134,7 @@ pub fn robot_gait_alignment_dataset(
 pub fn robot_gait_alignment_version(
   alignment : RobotGaitAlignmentManifest,
   version_id : @data_core.DatasetVersionId,
-  parent_version_ids? : Array[@data_core.DatasetVersionId] = [],
+  parent_version_ids~ : Array[@data_core.DatasetVersionId] = [],
 ) -> @data_core.DatasetVersion {
   @data_core.dataset_version(
     version_id,

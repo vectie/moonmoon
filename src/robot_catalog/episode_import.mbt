@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotEpisodeDirectoryImportRequest {
   root : String
   source_dir : String
@@ -8,34 +9,38 @@ pub(all) struct RobotEpisodeDirectoryImportRequest {
   model_id : @robot_data.RobotModelId
   imported_at_ms : Int64
   source_label : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ImportedRobotEpisodeSignal {
   source_path : String
   relative_path : String
   payload_path : String
   signal : @robot_data.RobotSignalRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ImportedRobotEpisodeReplay {
   source_path : String
   relative_path : String
   payload_path : String
   replay : @robot_data.RobotReplayArtifact
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ImportedRobotEpisodeQuality {
   source_path : String
   relative_path : String
   payload_path : String
   payload : @robot_data.RobotPayloadRef
   report : @robot_data.RobotQualityReport
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotEpisodeDirectoryImportResult {
   root : String
   source_dir : String
@@ -43,15 +48,15 @@ pub(all) struct RobotEpisodeDirectoryImportResult {
   episode_id : @robot_data.RobotEpisodeId
   robot_id : @robot_data.RobotId
   model_id : @robot_data.RobotModelId
-  signal_count : Int
-  replay_count : Int
-  quality_report_count : Int
+  signal_count : Int32
+  replay_count : Int32
+  quality_report_count : Int32
   episode : @robot_data.RobotEpisodeManifest
   signals : Array[ImportedRobotEpisodeSignal]
   replays : Array[ImportedRobotEpisodeReplay]
   quality_reports : Array[ImportedRobotEpisodeQuality]
   materialization : RobotCatalogMaterialization
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_episode_directory_import_request(
@@ -62,7 +67,7 @@ pub fn robot_episode_directory_import_request(
   robot_id : @robot_data.RobotId,
   model_id : @robot_data.RobotModelId,
   imported_at_ms : Int64,
-  source_label? : String = "Robot episode directory import",
+  source_label~ : String = "Robot episode directory import",
 ) -> RobotEpisodeDirectoryImportRequest {
   {
     root,
@@ -393,7 +398,7 @@ pub fn import_robot_episode_directory(
       "payload",
       payload,
     )
-    signals.push({ source_path, relative_path, payload_path, signal })
+    signals.push({ source_path, relative_path, payload_path, signal, })
   }
   let replays : Array[ImportedRobotEpisodeReplay] = []
   for index in 0..<replay_files.length() {
@@ -424,7 +429,7 @@ pub fn import_robot_episode_directory(
       "robot-replay",
       payload,
     )
-    replays.push({ source_path, relative_path, payload_path, replay })
+    replays.push({ source_path, relative_path, payload_path, replay, })
   }
   let quality_reports : Array[ImportedRobotEpisodeQuality] = []
   for index in 0..<quality_files.length() {

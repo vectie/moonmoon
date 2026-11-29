@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarSourceCandidate {
   source_id : String
   title : String
@@ -13,7 +14,7 @@ pub(all) struct LunarSourceCandidate {
   intended_use : String
   review_status : LunarReviewStatus
   notes : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn first_trusted_square_lola_source_candidate() -> LunarSourceCandidate {

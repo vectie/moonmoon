@@ -8,47 +8,50 @@ pub type RobotSignalId = String
 pub type RobotReplayArtifactId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotSignalRef {
   signal_id : RobotSignalId
   frame_id : String
   channel : String
-  sample_count : Int
+  sample_count : Int32
   unit : String
   payload : RobotPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotReplayArtifact {
   artifact_id : RobotReplayArtifactId
   artifact_kind : String
   payload : RobotPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotEpisodeManifest {
   episode_id : RobotEpisodeId
   robot_id : RobotId
   session_id : String
   status : @data_core.DataStatus
   created_at_ms : Int64
-  frame_count : Int
+  frame_count : Int32
   model_refs : Array[RobotModelRef]
   signal_refs : Array[RobotSignalRef]
   replay_artifacts : Array[RobotReplayArtifact]
   quality_report_refs : Array[RobotPayloadRef]
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_signal_ref(
   signal_id : RobotSignalId,
   frame_id : String,
   channel : String,
-  sample_count : Int,
+  sample_count : Int32,
   unit : String,
   payload : RobotPayloadRef,
 ) -> RobotSignalRef {
-  { signal_id, frame_id, channel, sample_count, unit, payload }
+  { signal_id, frame_id, channel, sample_count, unit, payload, }
 }
 
 ///|
@@ -57,7 +60,7 @@ pub fn robot_replay_artifact(
   artifact_kind : String,
   payload : RobotPayloadRef,
 ) -> RobotReplayArtifact {
-  { artifact_id, artifact_kind, payload }
+  { artifact_id, artifact_kind, payload, }
 }
 
 ///|
@@ -67,7 +70,7 @@ pub fn robot_episode_manifest(
   session_id : String,
   status : @data_core.DataStatus,
   created_at_ms : Int64,
-  frame_count : Int,
+  frame_count : Int32,
   model_refs : Array[RobotModelRef],
   signal_refs : Array[RobotSignalRef],
   replay_artifacts : Array[RobotReplayArtifact],
@@ -151,7 +154,7 @@ pub fn robot_episode_dataset(
 pub fn robot_episode_version(
   episode : RobotEpisodeManifest,
   version_id : @data_core.DatasetVersionId,
-  parent_version_ids? : Array[@data_core.DatasetVersionId] = [],
+  parent_version_ids~ : Array[@data_core.DatasetVersionId] = [],
 ) -> @data_core.DatasetVersion {
   @data_core.dataset_version(
     version_id,

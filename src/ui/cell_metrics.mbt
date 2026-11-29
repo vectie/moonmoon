@@ -8,7 +8,7 @@ fn abs_double(value : Double) -> Double {
 }
 
 ///|
-fn clamp_int(value : Int, min_value : Int, max_value : Int) -> Int {
+fn clamp_int(value : Int32, min_value : Int32, max_value : Int32) -> Int32 {
   if value < min_value {
     min_value
   } else if value > max_value {
@@ -21,8 +21,8 @@ fn clamp_int(value : Int, min_value : Int, max_value : Int) -> Int {
 ///|
 fn terrain_cell_at(
   grid : @terrain.TerrainGrid,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> @core.TerrainCell? {
   if row < 0 || col < 0 || row >= grid.rows || col >= grid.cols {
     None
@@ -34,8 +34,8 @@ fn terrain_cell_at(
 ///|
 fn selected_cell(
   grid : @terrain.TerrainGrid,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> @core.TerrainCell {
   let bounded_row = clamp_int(row, 0, grid.rows - 1)
   let bounded_col = clamp_int(col, 0, grid.cols - 1)
@@ -134,6 +134,6 @@ fn default_selected_cell(grid : @terrain.TerrainGrid) -> @core.TerrainCell {
 }
 
 ///|
-fn cell_id(grid : @terrain.TerrainGrid, row : Int, col : Int) -> String {
+fn cell_id(grid : @terrain.TerrainGrid, row : Int32, col : Int32) -> String {
   "\{grid.tile_id}/r\{row}-c\{col}"
 }

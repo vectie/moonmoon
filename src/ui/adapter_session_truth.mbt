@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct AdapterSessionTruth {
   protocol : String
   simulation_operation : String
@@ -9,7 +10,7 @@ pub(all) struct AdapterSessionTruth {
   uncertainty_status : String
   evidence_root : String
   physical_readiness : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn adapter_session_truth() -> AdapterSessionTruth {

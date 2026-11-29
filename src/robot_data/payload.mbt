@@ -2,6 +2,7 @@
 pub type RobotPayloadRefId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotPayloadRef {
   ref_id : RobotPayloadRefId
   role : String
@@ -9,7 +10,7 @@ pub(all) struct RobotPayloadRef {
   content_type : String
   byte_count : Int64
   checksum : @data_core.DeclaredChecksum
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_payload_ref(
@@ -39,7 +40,7 @@ pub fn robot_payload_ref_with_checksum(
   byte_count : Int64,
   checksum : @data_core.DeclaredChecksum,
 ) -> RobotPayloadRef {
-  { ref_id, role, path, content_type, byte_count, checksum }
+  { ref_id, role, path, content_type, byte_count, checksum, }
 }
 
 ///|

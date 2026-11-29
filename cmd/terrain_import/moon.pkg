@@ -2,10 +2,8 @@ import {
   "vectie/moonmoon/src/terrain_import" @raster,
   "moonbitlang/core/env",
   "moonbitlang/core/encoding/utf8",
-  "moonbitlang/core/json",
   "moonbitlang/core/string",
   "moonbitlang/x/fs" @fsx,
-  "moonbitlang/x/sys",
 }
 
 supported_targets = "native"

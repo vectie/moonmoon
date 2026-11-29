@@ -225,6 +225,6 @@ pub fn compare_area_bundle(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid area comparison")
   }
-  fields["comparison_digest"] = identity.to_json()
+  fields["comparison_digest"] = Json(identity)
   result
 }

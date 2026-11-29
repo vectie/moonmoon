@@ -38,7 +38,7 @@ test "lunar product keeps domain details outside data_core projection" {
 ///|
 test "lunar records json round trip" {
   let tile = @lunar_data.first_trusted_square_tile_manifest()
-  let decoded : @lunar_data.LunarTileManifest = @json.from_json(tile.to_json())
+  let decoded : @lunar_data.LunarTileManifest = @json.from_json(Json(tile))
   assert_true(decoded == tile)
   assert_eq(decoded.terrain_dataset_id, "lro-lola-first-trusted-square-dem-v1")
   assert_eq(

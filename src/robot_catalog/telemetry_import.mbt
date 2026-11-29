@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotTelemetryDirectoryImportRequest {
   root : String
   source_dir : String
@@ -7,28 +8,30 @@ pub(all) struct RobotTelemetryDirectoryImportRequest {
   session_id : String
   imported_at_ms : Int64
   source_label : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ImportedRobotTelemetryPayload {
   source_path : String
   relative_path : String
   payload_path : String
   telemetry : @robot_data.RobotTelemetryPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotTelemetryDirectoryImportResult {
   root : String
   source_dir : String
   stream_id : @robot_data.RobotTelemetryStreamId
   robot_id : @robot_data.RobotId
   session_id : String
-  payload_count : Int
+  payload_count : Int32
   stream : @robot_data.RobotTelemetryStreamManifest
   payloads : Array[ImportedRobotTelemetryPayload]
   materialization : RobotCatalogMaterialization
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_telemetry_directory_import_request(
@@ -38,7 +41,7 @@ pub fn robot_telemetry_directory_import_request(
   robot_id : @robot_data.RobotId,
   session_id : String,
   imported_at_ms : Int64,
-  source_label? : String = "Robot telemetry directory import",
+  source_label~ : String = "Robot telemetry directory import",
 ) -> RobotTelemetryDirectoryImportRequest {
   {
     root,
@@ -173,7 +176,7 @@ pub fn import_robot_telemetry_directory(
       "payload",
       payload,
     )
-    payloads.push({ source_path, relative_path, payload_path, telemetry })
+    payloads.push({ source_path, relative_path, payload_path, telemetry, })
   }
   let stream = @robot_data.robot_telemetry_stream_manifest(
     request.stream_id,

@@ -74,7 +74,7 @@ fn has_rule(report : @data_core.ValidationReport, rule_id : String) -> Bool {
 fn count_for_kind(
   counts : Array[@data_validate.DataKindCount],
   kind : String,
-) -> Int {
+) -> Int32 {
   for count in counts {
     if count.kind == kind {
       return count.count

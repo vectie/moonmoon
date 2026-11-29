@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotTaskLabelDirectoryImportRequest {
   root : String
   source_dir : String
@@ -9,17 +10,19 @@ pub(all) struct RobotTaskLabelDirectoryImportRequest {
   model_id : @robot_data.RobotModelId
   imported_at_ms : Int64
   source_label : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ImportedRobotTaskLabelPayload {
   source_path : String
   relative_path : String
   payload_path : String
   task_label : @robot_data.RobotTaskLabelPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotTaskLabelDirectoryImportResult {
   root : String
   source_dir : String
@@ -28,11 +31,11 @@ pub(all) struct RobotTaskLabelDirectoryImportResult {
   alignment_id : @robot_data.RobotGaitAlignmentId
   robot_id : @robot_data.RobotId
   model_id : @robot_data.RobotModelId
-  payload_count : Int
+  payload_count : Int32
   task_label : @robot_data.RobotTaskLabelManifest
   payloads : Array[ImportedRobotTaskLabelPayload]
   materialization : RobotCatalogMaterialization
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_task_label_directory_import_request(
@@ -44,7 +47,7 @@ pub fn robot_task_label_directory_import_request(
   robot_id : @robot_data.RobotId,
   model_id : @robot_data.RobotModelId,
   imported_at_ms : Int64,
-  source_label? : String = "Robot task label directory import",
+  source_label~ : String = "Robot task label directory import",
 ) -> RobotTaskLabelDirectoryImportRequest {
   {
     root,
@@ -109,7 +112,7 @@ fn task_label_role(relative_path : String) -> String {
 }
 
 ///|
-fn task_label_line_count(body : String) -> Int {
+fn task_label_line_count(body : String) -> Int32 {
   if body.length() == 0 {
     0
   } else {
@@ -222,7 +225,7 @@ pub fn import_robot_task_label_directory(
       task_label_line_count(body),
       payload,
     )
-    payloads.push({ source_path, relative_path, payload_path, task_label })
+    payloads.push({ source_path, relative_path, payload_path, task_label, })
   }
   let task_label = @robot_data.robot_task_label_manifest(
     request.task_label_id,

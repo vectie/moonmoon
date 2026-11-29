@@ -1,12 +1,12 @@
 ///|
 priv struct Pds3Image {
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
   little_endian : Bool
   scale : Double
   offset : Double
-  missing : Int?
-  invalid : Int?
+  missing : Int32?
+  invalid : Int32?
 }
 
 ///|
@@ -221,7 +221,7 @@ fn pds3_label(
       need(value == expected, "Unsupported PDS3 " + key)
     }
   }
-  fn missing_code(key : String) -> Int? raise ImportError {
+  fn missing_code(key : String) -> Int32? raise ImportError {
     match image.get(key) {
       None => None
       Some(value) => {

@@ -1,20 +1,23 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotReadinessMetricView {
   metric_id : String
   label : String
-  value : Int
+  value : Int32
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotReadinessEvidenceView {
   evidence_id : String
   label : String
-  count : Int
+  count : Int32
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotReadinessViewModel {
   view_id : String
   root : String
@@ -22,19 +25,19 @@ pub(all) struct RobotReadinessViewModel {
   status : String
   ready : Bool
   validation_status : String
-  blocker_count : Int
-  warning_count : Int
-  data_ref_count : Int
+  blocker_count : Int32
+  warning_count : Int32
+  data_ref_count : Int32
   next_action : String
   summary : String
   validation_artifact_id : String
   validation_manifest_path : String
   metrics : Array[RobotReadinessMetricView]
   evidence : Array[RobotReadinessEvidenceView]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
-fn readiness_count_status(value : Int) -> String {
+fn readiness_count_status(value : Int32) -> String {
   if value > 0 {
     "ready"
   } else {
@@ -46,18 +49,18 @@ fn readiness_count_status(value : Int) -> String {
 fn readiness_metric(
   metric_id : String,
   label : String,
-  value : Int,
+  value : Int32,
 ) -> RobotReadinessMetricView {
-  { metric_id, label, value, status: readiness_count_status(value) }
+  { metric_id, label, value, status: readiness_count_status(value), }
 }
 
 ///|
 fn readiness_evidence(
   evidence_id : String,
   label : String,
-  count : Int,
+  count : Int32,
 ) -> RobotReadinessEvidenceView {
-  { evidence_id, label, count, status: readiness_count_status(count) }
+  { evidence_id, label, count, status: readiness_count_status(count), }
 }
 
 ///|
@@ -159,7 +162,7 @@ pub fn robot_readiness_catalog_json(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  Ok(view.to_json())
+  Ok(Json(view))
 }
 
 ///|
@@ -192,7 +195,7 @@ pub fn render_robot_readiness_html(view : RobotReadinessViewModel) -> String {
   let summary = html_escape(view.summary)
   let validation = html_escape(view.validation_status)
   let validation_path = html_escape(view.validation_manifest_path)
-  let view_json = view.to_json().stringify(indent=2)
+  let view_json = Json(view).stringify(indent=2)
   let html =
     $|<!doctype html>
     $|<html lang="en">

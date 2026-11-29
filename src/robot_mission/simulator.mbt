@@ -1,10 +1,12 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionPayload {
   mass_kg : Double
-  delivery_count : Int
-} derive(Debug, Eq, ToJson, FromJson)
+  delivery_count : Int32
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotArtifactBinding {
   robot_id : String
   robot_revision : String
@@ -18,20 +20,22 @@ pub(all) struct RobotArtifactBinding {
   validation_receipt_sha256 : String
   validation_status : String
   physical_transport_enabled : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionScenario {
   scenario_id : String
-  seed : Int
+  seed : Int32
   scenario_kind : String
   injected_faults : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct FaultCalibration {
   fault_id : String
-  severity : Int
+  severity : Int32
   observable : Bool
   recoverable : Bool
   retained_performance : Double
@@ -39,50 +43,56 @@ pub(all) struct FaultCalibration {
   recovery_action : String
   calibration_reference : String
   uncertainty_fraction : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DigitalTwinCalibration {
   contract_id : String
   testbed_reference : String
   authoritative_source : String
   qualified : Bool
   fault_models : Array[FaultCalibration]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionIdentity {
   authority : String
   payload : MissionPayload
   route_id : String
   source_route_id : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct IlluminationEvidence {
   terrain_available_energy_wh : Double
   longest_dark_hours : Double
   decision : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DustAndThermal {
   thermal_survival_power_w : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionEnvironment {
   terrain_source_path : String
   cell_size_m : Double
-  path_cells : Array[Array[Int]]
+  path_cells : Array[Array[Int32]]
   whole_grid_max_neighbor_grade_deg : Double
   whole_grid_status : String
   illumination : IlluminationEvidence
   dust_and_thermal : DustAndThermal
   calibration : DigitalTwinCalibration
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct Subsystem {
   id : String
   kind : String
@@ -91,15 +101,17 @@ pub(all) struct Subsystem {
   drive_power_w : Double?
   comms_power_w : Double?
   minimum_energy_margin_wh : Double?
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct NumericBound {
   min : Double
   max : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionConstraints {
   payload_mass_kg : NumericBound
   route_length_m : NumericBound
@@ -108,20 +120,22 @@ pub(all) struct MissionConstraints {
   commanded_speed_mps : NumericBound
   replay_count : NumericBound
   delivery_count : NumericBound
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PathCriteria {
   distance_m : Double
   waypoint_spacing_m : Double
-  waypoint_count : Int
+  waypoint_count : Int32
   commanded_speed_mps : Double
   drive_duration_s : Double
   maximum_measured_segment_slope_deg : Double
-  blocked_cell_count : Int
-} derive(Debug, Eq, ToJson, FromJson)
+  blocked_cell_count : Int32
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct EnergyCriteria {
   drive_energy_wh : Double
   comms_energy_wh : Double
@@ -130,37 +144,42 @@ pub(all) struct EnergyCriteria {
   bounded_required_energy_wh : Double
   verified_available_energy_wh : Double
   expected_margin_wh : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DeliveryCriteria {
   expected_payload_mass_kg : Double
-  expected_delivery_count : Int
+  expected_delivery_count : Int32
   final_state : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SafetyCriteria {
   fail_closed : Bool
   unverified_route_bypass_allowed : Bool
   physical_deployment_claim_allowed : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ReplayCriteria {
-  required_runs : Int
-} derive(Debug, Eq, ToJson, FromJson)
+  required_runs : Int32
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct VerificationCriteria {
   path : PathCriteria
   energy : EnergyCriteria
   delivery : DeliveryCriteria
   safety : SafetyCriteria
   replay : ReplayCriteria
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotMissionDesign {
   contract_id : String
   design_id : String
@@ -172,21 +191,23 @@ pub(all) struct RobotMissionDesign {
   subsystems : Array[Subsystem]
   constraints : MissionConstraints
   verification_criteria : VerificationCriteria
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SegmentEvidence {
-  from_row : Int
-  from_col : Int
-  to_row : Int
-  to_col : Int
+  from_row : Int32
+  from_col : Int32
+  to_row : Int32
+  to_col : Int32
   elevation_delta_m : Double
   distance_m : Double
   slope_deg : Double
   accepted : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct EnergyResult {
   drive_wh : Double
   comms_wh : Double
@@ -195,12 +216,13 @@ pub(all) struct EnergyResult {
   required_wh : Double
   available_wh : Double
   margin_wh : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct FaultResponseEvidence {
   fault_id : String
-  severity : Int
+  severity : Int32
   states : Array[String]
   outcome : String
   retained_performance : Double
@@ -208,9 +230,10 @@ pub(all) struct FaultResponseEvidence {
   recovery_action : String
   calibration_reference : String
   uncertainty_fraction : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotMissionResult {
   contract_id : String
   design_id : String
@@ -219,7 +242,7 @@ pub(all) struct RobotMissionResult {
   robot_revision : String
   artifact_binding_verified : Bool
   scenario_id : String
-  seed : Int
+  seed : Int32
   scenario_kind : String
   injected_faults : Array[String]
   fault_responses : Array[FaultResponseEvidence]
@@ -238,19 +261,19 @@ pub(all) struct RobotMissionResult {
   maximum_measured_segment_slope_deg : Double
   distance_m : Double
   waypoint_spacing_m : Double
-  waypoint_count : Int
+  waypoint_count : Int32
   duration_s : Double
   energy : EnergyResult
-  delivery_count : Int
+  delivery_count : Int32
   final_state : String
-  replay_count : Int
+  replay_count : Int32
   deterministic_replay_required : Bool
   blockers : Array[String]
   limitations : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
-fn close(a : Double, b : Double, tolerance? : Double = 0.000001) -> Bool {
+fn close(a : Double, b : Double, tolerance~ : Double = 0.000001) -> Bool {
   let delta = if a < b { b - a } else { a - b }
   delta <= tolerance
 }
@@ -268,7 +291,7 @@ fn add_blocker(
 
 ///|
 fn parse_dem(csv : String) -> Result[Map[String, Double], String] {
-  let elevations : Map[String, Double] = {}
+  let elevations : Map[String, Double] = Map([])
   let lines = csv.split("\n").map(line => line.to_owned()).collect()
   for index in 1..<lines.length() {
     let line = lines[index].trim()

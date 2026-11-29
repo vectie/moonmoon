@@ -2,9 +2,9 @@
 fn assessment_cells(
   text : String,
   grid : AsciiGrid,
-) -> Array[Int] raise ImportError {
+) -> Array[Int32] raise ImportError {
   need(text.length() <= 65536, "Path input exceeds 65536 characters")
-  let cells : Array[Int] = []
+  let cells : Array[Int32] = []
   let mut header_seen = false
   for line_index, raw in text.split("\n").collect() {
     let line = raw.trim()
@@ -189,7 +189,7 @@ pub fn assess_path_bundle(
     "ascent_m": ascent,
     "descent_m": descent,
     "max_absolute_grade_deg": if observed_distance > 0.0 {
-      peak_grade.to_json()
+      Json(peak_grade)
     } else {
       Json::null()
     },
@@ -263,6 +263,6 @@ pub fn assess_path_bundle(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid path assessment")
   }
-  fields["assessment_digest"] = identity.to_json()
+  fields["assessment_digest"] = Json(identity)
   result
 }

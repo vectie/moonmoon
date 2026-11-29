@@ -23,7 +23,7 @@ test "relief flat plane uses declared elevation and overhead light is azimuth in
   assert_true(
     !mesh_text(a, "relief_svg").contains("marker-end=\"url(#arrow)\""),
   )
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "physical_readiness"), Json(false))
 }
 
 ///|
@@ -71,10 +71,7 @@ test "relief scale changes normals but leaves source samples and vertices unchan
     field(relief_first(flat), "vertices_m"),
     field(relief_first(exaggerated), "vertices_m"),
   )
-  assert_eq(
-    field(relief_first(flat), "display_normal"),
-    [0.0, 0.0, 1.0].to_json(),
-  )
+  assert_eq(field(relief_first(flat), "display_normal"), Json([0.0, 0.0, 1.0]))
   assert_true(
     num(relief_first(actual), "diffuse") >
     num(relief_first(exaggerated), "diffuse"),
@@ -95,11 +92,11 @@ test "relief saddle follows the same explicit NW SE split as reference mesh" {
   let b = at(result, "faces", 1)
   assert_eq(
     field(a, "vertices_m"),
-    [[0.0, 2.0, 2.0], [0.0, 0.0, 0.0], [2.0, 0.0, 2.0]].to_json(),
+    Json([[0.0, 2.0, 2.0], [0.0, 0.0, 0.0], [2.0, 0.0, 2.0]]),
   )
   assert_eq(
     field(b, "vertices_m"),
-    [[0.0, 2.0, 2.0], [2.0, 0.0, 2.0], [2.0, 2.0, 0.0]].to_json(),
+    Json([[0.0, 2.0, 2.0], [2.0, 0.0, 2.0], [2.0, 2.0, 0.0]]),
   )
   assert_true(num(a, "diffuse") > 0.9)
   assert_eq(num(b, "diffuse"), 0.0)
@@ -114,7 +111,7 @@ test "relief nodata omits entire quad and remains visibly separate from darkness
   assert_eq(num(result, "complete_quads"), 1.0)
   assert_eq(num(result, "unknown_quads"), 1.0)
   assert_eq(num(result, "triangle_count"), 2.0)
-  assert_eq(field(result, "status"), "partial-surface".to_json())
+  assert_eq(field(result, "status"), Json("partial-surface"))
   assert_true(mesh_text(result, "faces_csv").contains("0,1,,unknown,,,,,,"))
   assert_true(
     mesh_text(result, "relief_svg").contains("fill=\"url(#unknown)\""),
@@ -134,7 +131,7 @@ test "relief one dimensional and all unknown grids report no surface" {
     ] {
     let result = @terrain_import.relief_bundle(bundle(text), 0.0, 45.0, 1.0)
     assert_eq(num(result, "triangle_count"), 0.0)
-    assert_eq(field(result, "status"), "no-surface".to_json())
+    assert_eq(field(result, "status"), Json("no-surface"))
     assert_true(
       mesh_text(result, "relief_svg").contains("No supported surface"),
     )
@@ -179,7 +176,7 @@ test "relief replay rejects changes to parameters source numeric output and disp
     ] {
     let tampered = @json.parse(original.stringify())
     guard tampered is Object(fields) else { fail("object") }
-    fields[key] = "changed".to_json()
+    fields[key] = Json("changed")
     try @terrain_import.reopen_relief_bundle(tampered.stringify()) catch {
       _ => ()
     } noraise {
@@ -190,7 +187,7 @@ test "relief replay rejects changes to parameters source numeric output and disp
     fields.get("parameters") is Some(Object(parameters)) else {
     fail("parameters")
   }
-  parameters["light_azimuth_deg"] = 135.0.to_json()
+  parameters["light_azimuth_deg"] = Json(135.0)
   try @terrain_import.reopen_relief_bundle(original.stringify()) catch {
     _ => ()
   } noraise {

@@ -155,7 +155,7 @@ pub fn render_html(view : TrustedSquareViewModel) -> String {
   let source_review = html_escape(view.source_panel.review_status)
   let view_json = render_json(view).stringify(indent=2)
   let motion_contract = traverse_motion_contract(view)
-  let motion_contract_json = motion_contract.to_json().stringify(indent=2)
+  let motion_contract_json = Json(motion_contract).stringify(indent=2)
   let html =
     $|<!doctype html>
     $|<html lang="en">

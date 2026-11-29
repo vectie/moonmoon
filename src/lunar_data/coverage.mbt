@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarCoverage {
   body : String
   south_deg : Double
@@ -8,7 +9,7 @@ pub(all) struct LunarCoverage {
   center_lat_deg : Double
   center_lon_deg : Double
   resolution_m : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn lunar_coverage(
@@ -19,7 +20,7 @@ pub fn lunar_coverage(
   center_lat_deg : Double,
   center_lon_deg : Double,
   resolution_m : Double,
-  body? : String = "Moon",
+  body~ : String = "Moon",
 ) -> LunarCoverage {
   {
     body,
@@ -34,6 +35,7 @@ pub fn lunar_coverage(
 }
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarCoordinateFrame {
   frame_id : String
   body : String
@@ -41,7 +43,7 @@ pub(all) struct LunarCoordinateFrame {
   projection : String
   radius_reference_m : Double
   notes : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn lro_lola_south_pole_frame() -> LunarCoordinateFrame {

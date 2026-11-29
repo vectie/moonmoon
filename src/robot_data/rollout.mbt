@@ -2,13 +2,15 @@
 pub type RobotRolloutId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotRolloutPayloadRef {
   role : String
-  line_count : Int
+  line_count : Int32
   payload : RobotPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotRolloutManifest {
   rollout_id : RobotRolloutId
   robot_id : RobotId
@@ -22,15 +24,15 @@ pub(all) struct RobotRolloutManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotRolloutPayloadRef]
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_rollout_payload_ref(
   role : String,
-  line_count : Int,
+  line_count : Int32,
   payload : RobotPayloadRef,
 ) -> RobotRolloutPayloadRef {
-  { role, line_count, payload }
+  { role, line_count, payload, }
 }
 
 ///|
@@ -128,7 +130,7 @@ pub fn robot_rollout_dataset(
 pub fn robot_rollout_version(
   rollout : RobotRolloutManifest,
   version_id : @data_core.DatasetVersionId,
-  parent_version_ids? : Array[@data_core.DatasetVersionId] = [],
+  parent_version_ids~ : Array[@data_core.DatasetVersionId] = [],
 ) -> @data_core.DatasetVersion {
   @data_core.dataset_version(
     version_id,

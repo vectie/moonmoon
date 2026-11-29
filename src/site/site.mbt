@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SiteDossier {
   site : @core.LunarSite
   datasets : Array[@terrain.TerrainSourceManifest]
@@ -20,7 +21,7 @@ pub(all) struct SiteDossier {
   summary : String
   blockers : Array[String]
   next_questions : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn pending_label(value : String) -> String {
@@ -119,7 +120,7 @@ pub fn first_trusted_square_site() -> @core.LunarSite {
       west_deg: 0.10,
       east_deg: 0.14,
     },
-    center: { latitude_deg: -89.88, longitude_deg: 0.12, radius_m: 1737400.0 },
+    center: { latitude_deg: -89.88, longitude_deg: 0.12, radius_m: 1737400.0, },
     purpose: "Software proof slice for lunar terrain, uncertainty, and robot traverse reasoning.",
   }
 }
@@ -551,7 +552,7 @@ pub fn first_trusted_square_markdown() -> String {
 
 ///|
 pub fn render_json(dossier : SiteDossier) -> Json {
-  dossier.to_json()
+  Json(dossier)
 }
 
 ///|

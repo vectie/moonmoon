@@ -1,8 +1,9 @@
 ///|
 /// A bounded local elevation raster. Row zero is the top (north) input row.
+#derive(Debug)
 pub struct AsciiGrid {
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
   origin_x : Double
   origin_y : Double
   origin_kind : String
@@ -10,12 +11,13 @@ pub struct AsciiGrid {
   nodata_value : Double
   nodata_declared : Bool
   values : Array[Double?]
-} derive(Debug)
+}
 
 ///|
+#derive(Debug)
 pub(all) suberror ImportError {
   InvalidRaster(String)
-} derive(Debug)
+}
 
 ///|
 fn need(condition : Bool, message : String) -> Unit raise ImportError {
@@ -39,7 +41,7 @@ fn number(value : String, label : String) -> Double raise ImportError {
 }
 
 ///|
-fn dimension(value : String, label : String) -> Int raise ImportError {
+fn dimension(value : String, label : String) -> Int32 raise ImportError {
   let parsed = @string.parse_int(value) catch {
     _ => raise InvalidRaster("Expected positive integer " + label)
   }
@@ -145,8 +147,8 @@ pub fn parse_ascii_grid(text : String) -> AsciiGrid raise ImportError {
 /// Exact cell-center coordinate in the input coordinate units, without reprojection.
 pub fn AsciiGrid::cell_center(
   self : AsciiGrid,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> (Double, Double) raise ImportError {
   need(
     row >= 0 && row < self.rows && col >= 0 && col < self.cols,

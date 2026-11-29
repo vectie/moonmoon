@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SiteCatalogEvidence {
   artifact : @data_core.ArtifactRef
   authority : String
@@ -6,18 +7,19 @@ pub(all) struct SiteCatalogEvidence {
   source_url : String
   ref_uris : Array[String]
   linked_source_ids : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SiteCatalogValidationEvidence {
   artifact : @data_core.ArtifactRef
   validation_status : @data_core.ValidationStatus
   ready : Bool
-  finding_count : Int
-  blocker_count : Int
-  warning_count : Int
+  finding_count : Int32
+  blocker_count : Int32
+  warning_count : Int32
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn ref_uris(refs : Array[@data_core.DataRef]) -> Array[String] {

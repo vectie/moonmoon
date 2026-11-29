@@ -56,7 +56,7 @@ pub fn contact_patch_wrench_assessment(@vectie/moonphys.ContactPatchLoadAssessme
 
 pub fn contact_torque(@geometry.Vec3, @geometry.Vec3, @geometry.Vec3) -> @geometry.Vec3
 
-pub fn heightfield(String, Int, Int, Double, Array[Double]) -> @vectie/moonphys.Heightfield
+pub fn heightfield(String, Int32, Int32, Double, Array[Double]) -> @vectie/moonphys.Heightfield
 
 pub fn heightfield_collision(@vectie/moonphys.Heightfield, @vectie/moonphys.RigidBodyState) -> @vectie/moonphys.HeightfieldCollision
 
@@ -122,9 +122,9 @@ pub fn resolve_heightfield_contact(@vectie/moonphys.Heightfield, @vectie/moonphy
 
 pub fn rigid_body_angular_state(String, @geometry.Basis3, @geometry.Vec3) -> @vectie/moonphys.RigidBodyAngularState
 
-pub fn rigid_body_heightfield_frame(Int, Double, @vectie/moonphys.Heightfield, @vectie/moonphys.MaterialContactModel, @vectie/moonphys.PhysicsEnvironment, @vectie/moonphys.RigidBodyState, Double, @geometry.Vec3) -> @vectie/moonphys.RigidBodyHeightfieldFrame
+pub fn rigid_body_heightfield_frame(Int32, Double, @vectie/moonphys.Heightfield, @vectie/moonphys.MaterialContactModel, @vectie/moonphys.PhysicsEnvironment, @vectie/moonphys.RigidBodyState, Double, @geometry.Vec3) -> @vectie/moonphys.RigidBodyHeightfieldFrame
 
-pub fn rigid_body_heightfield_trace(String, @vectie/moonphys.Heightfield, @vectie/moonphys.MaterialContactModel, @vectie/moonphys.PhysicsEnvironment, @vectie/moonphys.RigidBodyState, Double, Int, @geometry.Vec3, String) -> @vectie/moonphys.RigidBodyHeightfieldTrace
+pub fn rigid_body_heightfield_trace(String, @vectie/moonphys.Heightfield, @vectie/moonphys.MaterialContactModel, @vectie/moonphys.PhysicsEnvironment, @vectie/moonphys.RigidBodyState, Double, Int32, @geometry.Vec3, String) -> @vectie/moonphys.RigidBodyHeightfieldTrace
 
 pub fn rigid_body_heightfield_world(String, @vectie/moonphys.Heightfield, @vectie/moonphys.MaterialContactModel, @vectie/moonphys.PhysicsEnvironment, Array[@vectie/moonphys.RigidBodyWorldBody], constraints? : Array[@vectie/moonphys.RigidBodyWorldDistanceConstraint], motion_bodies? : Array[@vectie/moonphys.RigidBodyJointFrameBody], hinge_constraints? : Array[@vectie/moonphys.RigidBodyHingeJointConstraint]) -> @vectie/moonphys.RigidBodyHeightfieldWorld
 
@@ -148,7 +148,7 @@ pub fn rigid_body_heightfield_world_hinge_motor_replay_review_with_footprints(@v
 
 pub fn rigid_body_heightfield_world_hinge_motor_replay_review_with_targets(@vectie/moonphys.RigidBodyHeightfieldWorldHingeMotorTrace, Array[Array[@vectie/moonphys.SupportFootprint]], Array[@vectie/moonphys.RigidBodyWorldCenterOfMassTarget]) -> @vectie/moonphys.RigidBodyWorldReplayReview
 
-pub fn rigid_body_heightfield_world_hinge_motor_step(@vectie/moonphys.RigidBodyHeightfieldWorld, @vectie/moonphys.Heightfield, @vectie/moonphys.JointMotorFrame, frame_index? : Int, time_s? : Double) -> @vectie/moonphys.RigidBodyHeightfieldWorldHingeMotorStep
+pub fn rigid_body_heightfield_world_hinge_motor_step(@vectie/moonphys.RigidBodyHeightfieldWorld, @vectie/moonphys.Heightfield, @vectie/moonphys.JointMotorFrame, frame_index? : Int32, time_s? : Double) -> @vectie/moonphys.RigidBodyHeightfieldWorldHingeMotorStep
 
 pub fn rigid_body_heightfield_world_hinge_motor_support_trace(@vectie/moonphys.RigidBodyHeightfieldWorldHingeMotorTrace) -> @vectie/moonphys.RigidBodyWorldSupportTrace
 
@@ -166,7 +166,7 @@ pub fn rigid_body_heightfield_world_replay_review_with_footprints(@vectie/moonph
 
 pub fn rigid_body_heightfield_world_replay_review_with_targets(@vectie/moonphys.RigidBodyHeightfieldWorldTrace, Array[Array[@vectie/moonphys.SupportFootprint]], Array[@vectie/moonphys.RigidBodyWorldCenterOfMassTarget]) -> @vectie/moonphys.RigidBodyWorldReplayReview
 
-pub fn rigid_body_heightfield_world_step(@vectie/moonphys.RigidBodyHeightfieldWorld, @vectie/moonphys.Heightfield, Double, frame_index? : Int, time_s? : Double) -> @vectie/moonphys.RigidBodyHeightfieldWorldStep
+pub fn rigid_body_heightfield_world_step(@vectie/moonphys.RigidBodyHeightfieldWorld, @vectie/moonphys.Heightfield, Double, frame_index? : Int32, time_s? : Double) -> @vectie/moonphys.RigidBodyHeightfieldWorldStep
 
 pub fn rigid_body_heightfield_world_support_trace(@vectie/moonphys.RigidBodyHeightfieldWorldTrace) -> @vectie/moonphys.RigidBodyWorldSupportTrace
 
@@ -176,7 +176,7 @@ pub fn rigid_body_heightfield_world_support_trace_with_targets(@vectie/moonphys.
 
 pub fn rigid_body_heightfield_world_targeted_hinge_motor_trace(String, @vectie/moonphys.RigidBodyHeightfieldWorld, @vectie/moonphys.Heightfield, Array[@vectie/moonphys.JointMotorFrame], Array[Array[@vectie/moonphys.RigidBodyWorldBodyTarget]], note? : String) -> @vectie/moonphys.RigidBodyHeightfieldWorldHingeMotorTrace
 
-pub fn rigid_body_heightfield_world_trace(String, @vectie/moonphys.RigidBodyHeightfieldWorld, @vectie/moonphys.Heightfield, Double, Int, String) -> @vectie/moonphys.RigidBodyHeightfieldWorldTrace
+pub fn rigid_body_heightfield_world_trace(String, @vectie/moonphys.RigidBodyHeightfieldWorld, @vectie/moonphys.Heightfield, Double, Int32, String) -> @vectie/moonphys.RigidBodyHeightfieldWorldTrace
 
 pub fn rigid_body_heightfield_world_trace_envelope(@vectie/moonphys.RigidBodyHeightfieldWorldTrace) -> @vectie/moonphys.RigidBodyWorldTraceEnvelope
 

@@ -18,19 +18,21 @@ test "coordinate waypoints use corner cell centers and north-to-south source row
   let route = @terrain_import.route_coordinate_waypoints_bundle(
     source, csv, 0.0, 0.0,
   )
-  assert_eq(field(route, "waypoints_csv"), "row,col\n1,0\n0,2\n1,0\n".to_json())
-  assert_eq(field(route, "coordinate_waypoints_csv"), csv.to_json())
+  assert_eq(field(route, "waypoints_csv"), Json("row,col\n1,0\n0,2\n1,0\n"))
+  assert_eq(field(route, "coordinate_waypoints_csv"), Json(csv))
   assert_eq(
     field(route, "contract_id"),
-    "moonmoon.terrain-coordinate-waypoint-route.v1".to_json(),
+    Json("moonmoon.terrain-coordinate-waypoint-route.v1"),
   )
   assert_eq(num(field(route, "summary"), "horizontal_distance_m"), 60.0)
   assert_eq(
     field(route, "coordinate_mapping_csv"),
-    "stop,input_x,input_y,row,col,center_x,center_y\n0,-25,-15,1,0,-25,-15\n1,-5,-5,0,2,-5,-5\n2,-25,-15,1,0,-25,-15\n".to_json(),
+    Json(
+      "stop,input_x,input_y,row,col,center_x,center_y\n0,-25,-15,1,0,-25,-15\n1,-5,-5,0,2,-5,-5\n2,-25,-15,1,0,-25,-15\n",
+    ),
   )
-  assert_eq(field(route, "physical_readiness"), false.to_json())
-  assert_eq(field(route, "review_required"), true.to_json())
+  assert_eq(field(route, "physical_readiness"), Json(false))
+  assert_eq(field(route, "review_required"), Json(true))
   assert_eq(
     route,
     @terrain_import.route_coordinate_waypoints_bundle(source, csv, 0.0, 0.0),
@@ -47,12 +49,9 @@ test "coordinate waypoints preserve center origin and source frame" {
   let route = @terrain_import.route_coordinate_waypoints_bundle(
     source, "x,y\n-1e1,-2e1\n0,-10\n", 0.0, 0.0,
   )
-  assert_eq(field(route, "waypoints_csv"), "row,col\n1,0\n0,1\n".to_json())
-  assert_eq(
-    field(route, "coordinate_frame"),
-    "Declared local frame α".to_json(),
-  )
-  assert_eq(field(route, "horizontal_unit"), "m".to_json())
+  assert_eq(field(route, "waypoints_csv"), Json("row,col\n1,0\n0,1\n"))
+  assert_eq(field(route, "coordinate_frame"), Json("Declared local frame α"))
+  assert_eq(field(route, "horizontal_unit"), Json("m"))
   assert_eq(num(at(route, "coordinate_stops", 0), "input_x"), -10.0)
   assert_eq(num(at(route, "coordinate_stops", 1), "center_y"), -10.0)
 }
@@ -88,18 +87,15 @@ test "coordinate input keeps missing stops unknown and never joins across a gap"
   let route = @terrain_import.route_coordinate_waypoints_bundle(
     source, "x,y\n0,0\n10,0\n30,0\n50,0\n", 0.0, 0.0,
   )
-  assert_eq(field(route, "route_complete"), false.to_json())
+  assert_eq(field(route, "route_complete"), Json(false))
   assert_eq(field(route, "summary"), Json::null())
-  assert_eq(field(route, "connected_cells_text"), "0,0\n0,1\n".to_json())
-  assert_eq(field(at(route, "legs", 1), "status"), "no-path".to_json())
-  assert_eq(field(at(route, "legs", 2), "in_connected_path"), false.to_json())
+  assert_eq(field(route, "connected_cells_text"), Json("0,0\n0,1\n"))
+  assert_eq(field(at(route, "legs", 1), "status"), Json("no-path"))
+  assert_eq(field(at(route, "legs", 2), "in_connected_path"), Json(false))
   let missing = @terrain_import.route_coordinate_waypoints_bundle(
     source, "x,y\n20,0\n20,0\n30,0", 0.0, 0.0,
   )
-  assert_eq(
-    field(at(missing, "legs", 0), "status"),
-    "unknown-endpoints".to_json(),
-  )
+  assert_eq(field(at(missing, "legs", 0), "status"), Json("unknown-endpoints"))
   assert_eq(field(missing, "connected_summary"), Json::null())
 }
 
@@ -127,18 +123,12 @@ test "coordinate intake supports XYZ and revised terrain without changing source
     0.0,
     0.0,
   )
-  assert_eq(field(original_route, "route_complete"), true.to_json())
-  assert_eq(field(revised_route, "route_complete"), false.to_json())
-  assert_eq(
-    field(at(revised_route, "legs", 0), "status"),
-    "unknown-goal".to_json(),
-  )
+  assert_eq(field(original_route, "route_complete"), Json(true))
+  assert_eq(field(revised_route, "route_complete"), Json(false))
+  assert_eq(field(at(revised_route, "legs", 0), "status"), Json("unknown-goal"))
   assert_eq(field(original_route, "source_bundle"), source)
   assert_eq(field(revised_route, "source_bundle"), revised)
-  assert_eq(
-    field(revised_route, "waypoints_csv"),
-    "row,col\n1,0\n0,1\n".to_json(),
-  )
+  assert_eq(field(revised_route, "waypoints_csv"), Json("row,col\n1,0\n0,1\n"))
 }
 
 ///|
@@ -149,7 +139,7 @@ test "coordinate tolerance includes both exact boundaries and rejects just outsi
   let route = @terrain_import.route_coordinate_waypoints_bundle(
     source, "x,y\n-0.0000001,0.0000001\n0.0000001,-0.0000001\n", 0.0, 0.0,
   )
-  assert_eq(field(route, "waypoints_csv"), "row,col\n1,0\n1,0\n".to_json())
+  assert_eq(field(route, "waypoints_csv"), Json("row,col\n1,0\n1,0\n"))
   for
     csv in [
       "x,y\n-0.00000010000001,0\n0,0", "x,y\n0.00000010000001,0\n0,0", "x,y\n0,-0.00000010000001\n0,0",
@@ -167,7 +157,7 @@ test "coordinate tolerance scales with cell size without accepting arbitrary poi
   let route = @terrain_import.route_coordinate_waypoints_bundle(
     source, "x,y\n0.000000005,0\n0.1,0.1\n", 0.0, 0.0,
   )
-  assert_eq(field(route, "waypoints_csv"), "row,col\n1,0\n0,1\n".to_json())
+  assert_eq(field(route, "waypoints_csv"), Json("row,col\n1,0\n0,1\n"))
   assert_true(rejects_coordinates(source, "x,y\n0.00000002,0\n0.1,0.1"))
   assert_true(rejects_coordinates(source, "x,y\n0.05,0\n0.1,0.1"))
 }
@@ -263,7 +253,7 @@ test "coordinate route rejects invalid route preferences and tampered source evi
       (90.0, 0.0),
       (0.0, -1.0),
       (@double.infinity, 0.0),
-      (0.0, Double::nan()),
+      (0.0, @double.not_a_number),
     ] {
     let rejected = try {
       @terrain_import.route_coordinate_waypoints_bundle(
@@ -278,6 +268,6 @@ test "coordinate route rejects invalid route preferences and tampered source evi
   }
   let changed = @json.parse(source)
   guard changed is Object(fields) else { fail("Expected source object") }
-  fields["source_digest"] = "tampered".to_json()
+  fields["source_digest"] = Json("tampered")
   assert_true(rejects_coordinates(changed.stringify(), "x,y\n0,0\n1,0"))
 }

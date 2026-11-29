@@ -2,14 +2,16 @@
 pub type RobotTelemetryStreamId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotTelemetryPayloadRef {
   channel : String
-  sample_count : Int
+  sample_count : Int32
   unit : String
   payload : RobotPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotTelemetryStreamManifest {
   stream_id : RobotTelemetryStreamId
   robot_id : RobotId
@@ -21,16 +23,16 @@ pub(all) struct RobotTelemetryStreamManifest {
   created_at_ms : Int64
   payload_refs : Array[RobotTelemetryPayloadRef]
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_telemetry_payload_ref(
   channel : String,
-  sample_count : Int,
+  sample_count : Int32,
   unit : String,
   payload : RobotPayloadRef,
 ) -> RobotTelemetryPayloadRef {
-  { channel, sample_count, unit, payload }
+  { channel, sample_count, unit, payload, }
 }
 
 ///|
@@ -104,7 +106,7 @@ pub fn robot_telemetry_dataset(
 pub fn robot_telemetry_version(
   stream : RobotTelemetryStreamManifest,
   version_id : @data_core.DatasetVersionId,
-  parent_version_ids? : Array[@data_core.DatasetVersionId] = [],
+  parent_version_ids~ : Array[@data_core.DatasetVersionId] = [],
 ) -> @data_core.DatasetVersion {
   @data_core.dataset_version(
     version_id,

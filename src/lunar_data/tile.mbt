@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarTileManifest {
   tile_id : String
   terrain_dataset_id : String
@@ -7,7 +8,7 @@ pub(all) struct LunarTileManifest {
   terrain_extraction_id : String
   ephemeris_window_id : String
   review_status : LunarReviewStatus
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn first_trusted_square_tile_manifest() -> LunarTileManifest {

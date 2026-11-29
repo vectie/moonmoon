@@ -4,7 +4,7 @@ fn issue(
   path : String,
   message : String,
 ) -> @data_store.DataStoreIssue {
-  { code, path, message }
+  { code, path, message, }
 }
 
 ///|

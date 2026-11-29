@@ -99,7 +99,7 @@ fn main raise {
   ).unwrap()
   @fs.write_string_to_file(
     output_path,
-    evidence.to_json().stringify(indent=2) + "\n",
+    Json(evidence).stringify(indent=2) + "\n",
   )
   @fs.write_string_to_file(fixture_path, moonbit_fixture(evidence))
   println("generated \{output_path} and \{fixture_path}")

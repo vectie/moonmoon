@@ -30,10 +30,10 @@ test "corridor unions overlapping square windows and retains repeat occurrences"
   assert_eq(num(summary, "in_grid_cell_count"), 12.0)
   assert_eq(num(summary, "outside_grid_cell_count"), 0.0)
   assert_eq(num(summary, "estimated_shape_count"), 12.0)
-  assert_eq(field(summary, "shape_coverage_complete"), true.to_json())
-  assert_eq(field(result, "status"), "within-thresholds".to_json())
-  assert_eq(field(result, "input_path_text"), path.to_json())
-  assert_eq(field(result, "path_cells_text"), "4,3\n4,4\n4,4\n4,3\n".to_json())
+  assert_eq(field(summary, "shape_coverage_complete"), Json(true))
+  assert_eq(field(result, "status"), Json("within-thresholds"))
+  assert_eq(field(result, "input_path_text"), Json(path))
+  assert_eq(field(result, "path_cells_text"), Json("4,3\n4,4\n4,4\n4,3\n"))
   assert_eq(num(at(result, "stops", 3), "step"), 3.0)
   assert_eq(
     num(field(at(result, "stops", 3), "summary"), "in_grid_cell_count"),
@@ -41,7 +41,7 @@ test "corridor unions overlapping square windows and retains repeat occurrences"
   )
   assert_eq(num(at(result, "cells", 0), "row"), 3.0)
   assert_eq(num(at(result, "cells", 0), "col"), 2.0)
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "physical_readiness"), Json(false))
   assert_eq(
     result,
     @terrain_import.assess_corridor_bundle(source, path, 1, 0.0, 0.0),
@@ -53,7 +53,7 @@ test "corridor surface slope is distinct from centerline grade and equality meet
   let source = corridor_source("plane")
   let path = "3,4\n4,4\n5,4"
   let assessment = @terrain_import.assess_path_bundle(source, path, 1.0, 0.0)
-  assert_eq(field(assessment, "status"), "within-grade-cap".to_json())
+  assert_eq(field(assessment, "status"), Json("within-grade-cap"))
   let result = @terrain_import.assess_corridor_bundle(
     source, path, 1, 40.0, 0.0000000001,
   )
@@ -64,7 +64,7 @@ test "corridor surface slope is distinct from centerline grade and equality meet
   let equality = @terrain_import.assess_corridor_bundle(
     source, path, 1, 45.0, 0.0000000001,
   )
-  assert_eq(field(equality, "status"), "within-thresholds".to_json())
+  assert_eq(field(equality, "status"), Json("within-thresholds"))
 }
 
 ///|
@@ -75,8 +75,8 @@ test "widening corridor discovers off-centerline roughness and preserves previou
     source, path, 0, 89.0, 0.1,
   )
   let wide = @terrain_import.assess_corridor_bundle(source, path, 1, 89.0, 0.1)
-  assert_eq(field(narrow, "status"), "within-thresholds".to_json())
-  assert_eq(field(wide, "status"), "threshold-exceeded".to_json())
+  assert_eq(field(narrow, "status"), Json("within-thresholds"))
+  assert_eq(field(wide, "status"), Json("threshold-exceeded"))
   assert_eq(num(field(wide, "summary"), "roughness_exceeded_count"), 3.0)
   assert_eq(num(field(narrow, "summary"), "in_grid_cell_count"), 3.0)
   assert_true(
@@ -94,16 +94,16 @@ test "corridor distinguishes elevation and neighborhood coverage including outsi
   let summary = field(wide, "summary")
   assert_eq(num(summary, "unknown_elevation_count"), 0.0)
   assert_eq(num(summary, "unknown_shape_count"), 3.0)
-  assert_eq(field(summary, "elevation_coverage_complete"), true.to_json())
-  assert_eq(field(summary, "shape_coverage_complete"), false.to_json())
-  assert_eq(field(wide, "status"), "incomplete-coverage".to_json())
+  assert_eq(field(summary, "elevation_coverage_complete"), Json(true))
+  assert_eq(field(summary, "shape_coverage_complete"), Json(false))
+  assert_eq(field(wide, "status"), Json("incomplete-coverage"))
   let wider = @terrain_import.assess_corridor_bundle(
     source, path, 2, 89.0, 100.0,
   )
   assert_eq(num(field(wider, "summary"), "unknown_elevation_count"), 1.0)
   assert_eq(
     field(field(wider, "summary"), "elevation_coverage_complete"),
-    false.to_json(),
+    Json(false),
   )
 }
 
@@ -128,7 +128,7 @@ test "outside-grid union is not silently clipped or double counted" {
     num(field(at(result, "stops", 2), "summary"), "outside_grid_cell_count"),
     3.0,
   )
-  assert_eq(field(result, "status"), "incomplete-coverage".to_json())
+  assert_eq(field(result, "status"), Json("incomplete-coverage"))
   let tiny = bundle("ncols 1 nrows 1 xllcenter 0 yllcenter 0 cellsize 1 0")
   let single = @terrain_import.assess_corridor_bundle(tiny, "0,0", 0, 10.0, 1.0)
   assert_eq(
@@ -146,7 +146,9 @@ test "corridor rejects invalid path parameters units and tampered sources" {
   let source = corridor_source("flat")
   for path in ["", "1,1\n1,3", "1,1\n2,2", "9,1", "row,col\nrow,col"] {
     assert_true(
-      (try? @terrain_import.assess_corridor_bundle(source, path, 1, 15.0, 1.0))
+      (Ok(@terrain_import.assess_corridor_bundle(source, path, 1, 15.0, 1.0)) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }
@@ -161,9 +163,13 @@ test "corridor rejects invalid path parameters units and tampered sources" {
       (0, 10.0, 0.0 / 0.0),
     ] {
     assert_true(
-      (try? @terrain_import.assess_corridor_bundle(
-        source, "4,4", radius, slope, roughness,
-      ))
+      (Ok(
+        @terrain_import.assess_corridor_bundle(
+          source, "4,4", radius, slope, roughness,
+        ),
+      ) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }
@@ -172,22 +178,30 @@ test "corridor rejects invalid path parameters units and tampered sources" {
     "degrees", "Synthetic",
   ).stringify()
   assert_true(
-    (try? @terrain_import.assess_corridor_bundle(degrees, "0,0", 1, 15.0, 1.0))
+    (Ok(@terrain_import.assess_corridor_bundle(degrees, "0,0", 1, 15.0, 1.0)) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
   assert_true(
-    (try? @terrain_import.assess_corridor_bundle(
-      source.replace_all(old="sha256:", new="altered:"),
-      "4,4",
-      1,
-      15.0,
-      1.0,
-    ))
+    (Ok(
+      @terrain_import.assess_corridor_bundle(
+        source.replace_all(old="sha256:", new="altered:"),
+        "4,4",
+        1,
+        15.0,
+        1.0,
+      ),
+    ) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
   let huge = bundle("ncols 1 nrows 1 xllcenter 0 yllcenter 0 cellsize 1e308 0")
   assert_true(
-    (try? @terrain_import.assess_corridor_bundle(huge, "0,0", 8, 15.0, 1.0))
+    (Ok(@terrain_import.assess_corridor_bundle(huge, "0,0", 8, 15.0, 1.0)) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
 }
@@ -202,8 +216,8 @@ test "corridor reopens revisions and carries known exceedances alongside missing
     revised, "4,3\n4,4\n4,5", 1, 89.0, 0.1,
   )
   let summary = field(result, "summary")
-  assert_eq(field(result, "status"), "threshold-exceeded".to_json())
-  assert_eq(field(summary, "shape_coverage_complete"), false.to_json())
+  assert_eq(field(result, "status"), Json("threshold-exceeded"))
+  assert_eq(field(summary, "shape_coverage_complete"), Json(false))
   assert_eq(num(summary, "unknown_elevation_count"), 1.0)
   assert_true(num(summary, "roughness_exceeded_count") > 0.0)
   assert_eq(

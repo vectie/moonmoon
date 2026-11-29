@@ -1,13 +1,15 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarAcquisitionStep {
   step_id : String
   title : String
   action : String
   expected_evidence : String
   done_when : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarAcquisitionPlan {
   plan_id : String
   source_id : String
@@ -24,7 +26,7 @@ pub(all) struct LunarAcquisitionPlan {
   extracted_fixture_path : String
   trust_gate : String
   steps : Array[LunarAcquisitionStep]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn first_trusted_square_lola_acquisition_plan() -> LunarAcquisitionPlan {

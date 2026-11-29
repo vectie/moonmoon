@@ -3,10 +3,10 @@ name = "vectie/moonmoon-rabbita-moon"
 version = "0.1.0"
 
 import {
-  "moonbit-community/rabbita@0.12.4",
-  "moonbitlang/x@0.4.50",
+  "moonbit-community/rabbita@0.17.2",
+  "moonbitlang/x@0.5.9",
   "vectie/moonmoon@0.1.0",
-  "vectie/lepusa@0.1.0",
+  "vectie/lepusa@0.1.7",
 }
 
 readme = "README.md"

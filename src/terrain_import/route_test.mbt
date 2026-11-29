@@ -5,7 +5,7 @@ let detour = "ncols 7 nrows 5 xllcorner 100 yllcorner 200 cellsize 10\n0 0 0 0 0
 test "route finds shortest grade-limited detour with source coordinates and deterministic ties" {
   let source = bundle(detour)
   let result = @terrain_import.route_bundle(source, 2, 0, 2, 6, 20.0, 0.0)
-  assert_eq(field(result, "status"), "candidate-found".to_json())
+  assert_eq(field(result, "status"), Json("candidate-found"))
   let summary = field(result, "summary")
   assert_eq(num(summary, "horizontal_distance_m"), 100.0)
   assert_eq(num(summary, "ascent_m"), 0.0)
@@ -16,7 +16,7 @@ test "route finds shortest grade-limited detour with source coordinates and dete
   assert_eq(num(at(result, "path", 5), "row"), 0.0)
   assert_eq(field(at(result, "path", 0), "grade_deg"), Json::null())
   assert_eq(result, @terrain_import.route_bundle(source, 2, 0, 2, 6, 20.0, 0.0))
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "physical_readiness"), Json(false))
   let direct = @terrain_import.route_bundle(source, 2, 0, 2, 6, 60.0, 0.0)
   assert_eq(num(field(direct, "summary"), "horizontal_distance_m"), 60.0)
   assert_eq(num(field(direct, "summary"), "ascent_m"), 15.0)
@@ -60,10 +60,10 @@ test "nodata and grade barriers return no path without invented zero totals" {
       20.0,
       1.0,
     )
-    assert_eq(field(result, "status"), "no-path".to_json())
+    assert_eq(field(result, "status"), Json("no-path"))
     assert_eq(field(result, "summary"), Json::null())
-    assert_eq(field(result, "path"), ([] : Array[Json]).to_json())
-    assert_eq(field(result, "path_cells_text"), "".to_json())
+    assert_eq(field(result, "path"), Json(([] : Array[Json])))
+    assert_eq(field(result, "path_cells_text"), Json(""))
   }
   let diagonal = bundle(
     "ncols 2 nrows 2 xllcenter 0 yllcenter 0 cellsize 10 0 -9999 -9999 0",
@@ -73,7 +73,7 @@ test "nodata and grade barriers return no path without invented zero totals" {
       @terrain_import.route_bundle(diagonal, 0, 0, 1, 1, 80.0, 0.0),
       "status",
     ),
-    "no-path".to_json(),
+    Json("no-path"),
   )
   let same = @terrain_import.route_bundle(bundle(detour), 2, 0, 2, 0, 0.0, 0.0)
   assert_eq(num(field(same, "summary"), "cell_count"), 1.0)
@@ -83,15 +83,19 @@ test "nodata and grade barriers return no path without invented zero totals" {
 ///|
 test "route rejects unsupported units invalid endpoints preferences and overflowing cost" {
   assert_true(
-    (try? @terrain_import.route_bundle(
-      bundle(detour, unit="degrees"),
-      0,
-      0,
-      0,
-      6,
-      20.0,
-      0.0,
-    ))
+    (Ok(
+      @terrain_import.route_bundle(
+        bundle(detour, unit="degrees"),
+        0,
+        0,
+        0,
+        6,
+        20.0,
+        0.0,
+      ),
+    ) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
   for
@@ -104,21 +108,19 @@ test "route rejects unsupported units invalid endpoints preferences and overflow
       (0, 0, 20.0, -1.0),
     ] {
     assert_true(
-      (try? @terrain_import.route_bundle(
-        bundle(detour),
-        r,
-        c,
-        2,
-        6,
-        grade,
-        weight,
-      ))
+      (Ok(
+        @terrain_import.route_bundle(bundle(detour), r, c, 2, 6, grade, weight),
+      ) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }
   let rise = bundle("ncols 2 nrows 1 xllcenter 0 yllcenter 0 cellsize 10 0 10")
   assert_true(
-    (try? @terrain_import.route_bundle(rise, 0, 0, 0, 1, 60.0, 1.0e308))
+    (Ok(@terrain_import.route_bundle(rise, 0, 0, 0, 1, 60.0, 1.0e308)) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
 }
@@ -127,7 +129,7 @@ test "route rejects unsupported units invalid endpoints preferences and overflow
 test "route artifacts preserve exact ordered route and identity binds metadata" {
   let source = bundle("ncols 2 nrows 1 xllcenter 5 yllcenter 6 cellsize 10 2 3")
   let result = @terrain_import.route_bundle(source, 0, 0, 0, 1, 20.0, 2.0)
-  assert_eq(field(result, "path_cells_text"), "0,0\n0,1\n".to_json())
+  assert_eq(field(result, "path_cells_text"), Json("0,0\n0,1\n"))
   assert_true(
     field(result, "route_csv") is String(csv) &&
     csv.contains("1,0,1,15,6,3,10,1,"),
@@ -184,26 +186,38 @@ test "source tampering nonfinite preferences and goal bounds are rejected" {
       (20.0, 0.0 / 0.0),
     ] {
     assert_true(
-      (try? @terrain_import.route_bundle(source, 2, 0, 2, 6, grade, weight))
+      (Ok(@terrain_import.route_bundle(source, 2, 0, 2, 6, grade, weight)) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }
   assert_true(
-    (try? @terrain_import.route_bundle(source, 2, 0, 5, 0, 20.0, 0.0)) is Err(_),
+    (Ok(@terrain_import.route_bundle(source, 2, 0, 5, 0, 20.0, 0.0)) catch {
+      error => Err(error)
+    })
+    is Err(_),
   )
   assert_true(
-    (try? @terrain_import.route_bundle(source, 2, 0, 3, 2, 20.0, 0.0)) is Err(_),
+    (Ok(@terrain_import.route_bundle(source, 2, 0, 3, 2, 20.0, 0.0)) catch {
+      error => Err(error)
+    })
+    is Err(_),
   )
   assert_true(
-    (try? @terrain_import.route_bundle(
-      source.replace(old="\"sample_count\":34", new="\"sample_count\":35"),
-      2,
-      0,
-      2,
-      6,
-      20.0,
-      0.0,
-    ))
+    (Ok(
+      @terrain_import.route_bundle(
+        source.replace(old="\"sample_count\":34", new="\"sample_count\":35"),
+        2,
+        0,
+        2,
+        6,
+        20.0,
+        0.0,
+      ),
+    ) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
 }

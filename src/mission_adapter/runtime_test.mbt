@@ -93,7 +93,7 @@ test "mission dossier freezes two adapter sessions and reopens without live sour
   }
   @fsx.write_string_to_file(
     root + "/inputs/moonrobo-integration.json",
-    integration.to_json().stringify(indent=2),
+    Json(integration).stringify(indent=2),
   )
   let poor_energy = {
     ..design,
@@ -139,7 +139,7 @@ test "mission dossier freezes two adapter sessions and reopens without live sour
     }
     @fsx.write_string_to_file(
       root + "/" + run_ref,
-      run.to_json().stringify(indent=2),
+      Json(run).stringify(indent=2),
     )
     let refs = [run_ref, "evidence/mission-approval.json"]
     let request = {
@@ -187,9 +187,7 @@ test "mission dossier freezes two adapter sessions and reopens without live sour
   )
   ignore(@mission_adapter.save_study(root, revised))
   assert_true(revised.dossier_digest != envelope.dossier_digest)
-  let revised_study = @mission_adapter.decode_study(
-    revised.to_json().stringify(),
-  )
+  let revised_study = @mission_adapter.decode_study(Json(revised).stringify())
   assert_eq(revised_study.parent_digest, envelope.dossier_digest)
   assert_true(revised_study.review_required)
   assert_eq(revised_study.alternatives[1].session_id, "q11-c")
@@ -219,14 +217,18 @@ test "mission dossier freezes two adapter sessions and reopens without live sour
   @fsx.write_string_to_file(root + "/terrain/route.csv", "changed live source")
   assert_eq(@mission_adapter.decode_study(saved), reopened)
   assert_true(
-    (try? @mission_adapter.create_study(
-      root,
-      "local-study",
-      "r2",
-      envelope.dossier_digest,
-      site,
-      ["q11-a", "q11-b"],
-    ))
+    (Ok(
+      @mission_adapter.create_study(
+        root,
+        "local-study",
+        "r2",
+        envelope.dossier_digest,
+        site,
+        ["q11-a", "q11-b"],
+      ),
+    ) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
   @fsx.write_string_to_file(root + "/terrain/route.csv", test_dem())
@@ -248,7 +250,12 @@ test "mission dossier freezes two adapter sessions and reopens without live sour
     site,
     ["q11-a", "q11-b"],
   )
-  assert_true((try? @mission_adapter.save_study(root, replacement)) is Err(_))
+  assert_true(
+    (Ok(@mission_adapter.save_study(root, replacement)) catch {
+      error => Err(error)
+    })
+    is Err(_),
+  )
   assert_eq(@mission_adapter.save_study(root, interrupted), interrupted_ref)
   assert_eq(
     @mission_adapter.decode_study(
@@ -257,9 +264,17 @@ test "mission dossier freezes two adapter sessions and reopens without live sour
     "interrupted-study",
   )
   let changed = { ..reopened, site: { ..site, frame: "changed-frame", }, }
-  assert_true((try? @mission_adapter.validate_study(changed)) is Err(_))
+  assert_true(
+    (Ok(@mission_adapter.validate_study(changed)) catch { error => Err(error) })
+    is Err(_),
+  )
   let physical = { ..reopened, physical_readiness: true, }
-  assert_true((try? @mission_adapter.validate_study(physical)) is Err(_))
+  assert_true(
+    (Ok(@mission_adapter.validate_study(physical)) catch {
+      error => Err(error)
+    })
+    is Err(_),
+  )
   let lowered_replays = reopened.sources.map(source => {
     if source.artifact_ref == reopened.alternatives[0].replay_ref {
       let receipt : @mission_adapter.MissionReplayReceipt = @json.from_json(
@@ -267,19 +282,18 @@ test "mission dossier freezes two adapter sessions and reopens without live sour
       ) catch {
         _ => fail("invalid regression replay")
       }
-      let text = { ..receipt, required_replays: 1, }
-        .to_json()
-        .stringify(indent=2)
+      let text = Json({ ..receipt, required_replays: 1, }).stringify(indent=2)
       { ..source, text, digest: "sha256:" + study_hash(text), }
     } else {
       source
     }
   })
   assert_true(
-    (try? @mission_adapter.validate_study({
-      ..reopened,
-      sources: lowered_replays,
-    }))
+    (Ok(
+      @mission_adapter.validate_study({ ..reopened, sources: lowered_replays, }),
+    ) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
   let misleading_bridge = "{\"mode\":\"physical\",\"physical_transport_enabled\":true,\"design_id\":\"test-rover\",\"old\":{\"mode\":\"simulation-only\",\"physical_transport_enabled\": false}}"
@@ -295,21 +309,24 @@ test "mission dossier freezes two adapter sessions and reopens without live sour
     }
   })
   assert_true(
-    (try? @mission_adapter.validate_study({
-      ..reopened,
-      sources: misleading_sources,
-    }))
+    (Ok(
+      @mission_adapter.validate_study({
+        ..reopened,
+        sources: misleading_sources,
+      }),
+    ) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
   let corrupt = { ..envelope, dossier_json: envelope.dossier_json + " ", }
   assert_true(
-    (try? @mission_adapter.decode_study(corrupt.to_json().stringify()))
+    (Ok(@mission_adapter.decode_study(Json(corrupt).stringify())) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
-  @fsx.write_string_to_file(
-    root + "/site.json",
-    site.to_json().stringify(indent=2),
-  )
+  @fsx.write_string_to_file(root + "/site.json", Json(site).stringify(indent=2))
   @fsx.write_string_to_file(root + "/exact-export.json", result_source.text)
 }
 
@@ -520,7 +537,7 @@ fn prepare_test_workspace() -> Unit raise {
   }
   @fsx.write_string_to_file(
     root + "/inputs/moonrobo-integration.json",
-    integration.to_json().stringify(indent=2),
+    Json(integration).stringify(indent=2),
   )
   let run : @mission_adapter.RobotMissionRunRequest = {
     contract_id: "moonmoon.robot-mission-run-request.v1",
@@ -531,7 +548,7 @@ fn prepare_test_workspace() -> Unit raise {
   }
   @fsx.write_string_to_file(
     root + "/inputs/run.json",
-    run.to_json().stringify(indent=2),
+    Json(run).stringify(indent=2),
   )
   @fsx.write_string_to_file(
     root + "/evidence/mission-approval.json",
@@ -655,7 +672,7 @@ test "adapter v2 executes, replays, inspects, reconciles, and attests without ph
   }
   @fsx.write_string_to_file(
     root + "/inputs/result-ref.json",
-    result_ref.to_json().stringify(indent=2),
+    Json(result_ref).stringify(indent=2),
   )
   let inspection_inputs = [
     "inputs/result-ref.json", "evidence/mission-approval.json",

@@ -22,7 +22,7 @@ let pds_spec =
   #|{"contract_id":"moonmoon.pds3-grid.v1","tile_id":"pds-demo","coordinate_frame":"Synthetic local Cartesian frame","horizontal_unit":"m","source_note":"Synthetic Apache-2.0 fixture, not lunar observations","rows":3,"cols":4,"origin_x":100,"origin_y":200,"cell_size":5,"vertical_quantity":"elevation","vertical_datum":"Synthetic zero-height plane","uncertainty_note":"Synthetic exact codes; no acquired-data accuracy claim","row_order":"top-to-bottom","column_order":"left-to-right"}
 
 ///|
-fn pds_bytes(values : Array[Int], little? : Bool = false) -> Bytes {
+fn pds_bytes(values : Array[Int32], little~ : Bool = false) -> Bytes {
   Bytes::makei(values.length() * 2, i => {
     let v = values[i / 2] & 65535
     (if (i % 2 == 0) != little { v >> 8 } else { v & 255 }).to_byte()
@@ -30,7 +30,7 @@ fn pds_bytes(values : Array[Int], little? : Bool = false) -> Bytes {
 }
 
 ///|
-let pds_codes : Array[Int] = [-4, 0, 4, 8, 12, -32768, 20, 24, 28, 32, 36, 40]
+let pds_codes : Array[Int32] = [-4, 0, 4, 8, 12, -32768, 20, 24, 28, 32, 36, 40]
 
 ///|
 fn pds_field(value : Json, name : String) -> Json {
@@ -44,8 +44,8 @@ fn pds_field(value : Json, name : String) -> Json {
 fn rejects_pds(
   label : String,
   bytes : Bytes,
-  spec? : String = pds_spec,
-  name? : String = "DEMO.IMG",
+  spec~ : String = pds_spec,
+  name~ : String = "DEMO.IMG",
 ) -> Unit raise {
   try @terrain_import.import_pds3_bundle(label, bytes, name, spec) catch {
     @terrain_import.ImportError::InvalidRaster(_) => ()
@@ -69,19 +69,21 @@ test "PDS3 both endian layouts decode signed words and preserve exact sources" {
     pds_spec,
   )
   assert_eq(pds_field(a, "samples"), pds_field(b, "samples"))
-  assert_eq(pds_field(a, "source_text"), pds_label.to_json())
-  assert_eq(pds_field(a, "grid_specification_text"), pds_spec.to_json())
+  assert_eq(pds_field(a, "source_text"), Json(pds_label))
+  assert_eq(pds_field(a, "grid_specification_text"), Json(pds_spec))
   assert_eq(pds_field(a, "sample_count"), 11)
   assert_eq(pds_field(a, "nodata_count"), 1)
   assert_eq(pds_field(a, "minimum_elevation_m"), 98)
   assert_eq(pds_field(a, "maximum_elevation_m"), 120)
   assert_eq(
     pds_field(a, "image_hex"),
-    "fffc000000040008000c800000140018001c002000240028".to_json(),
+    Json("fffc000000040008000c800000140018001c002000240028"),
   )
   assert_eq(
     pds_field(a, "terrain_csv"),
-    "tile_id,row,col,elevation_m\npds-demo,0,0,98\npds-demo,0,1,100\npds-demo,0,2,102\npds-demo,0,3,104\npds-demo,1,0,106\npds-demo,1,2,110\npds-demo,1,3,112\npds-demo,2,0,114\npds-demo,2,1,116\npds-demo,2,2,118\npds-demo,2,3,120\n".to_json(),
+    Json(
+      "tile_id,row,col,elevation_m\npds-demo,0,0,98\npds-demo,0,1,100\npds-demo,0,2,102\npds-demo,0,3,104\npds-demo,1,0,106\npds-demo,1,2,110\npds-demo,1,3,112\npds-demo,2,0,114\npds-demo,2,1,116\npds-demo,2,2,118\npds-demo,2,3,120\n",
+    ),
   )
   assert_true(pds_field(a, "source_digest") != pds_field(b, "source_digest"))
   assert_eq(@terrain_import.reopen_bundle(a.stringify(indent=2)), a)
@@ -100,7 +102,7 @@ test "PDS3 signed endpoints remain values unless a special code declares otherwi
     "DEMO.IMG",
     pds_spec,
   )
-  assert_eq(pds_field(a, "minimum_elevation_m"), (-32768).to_json())
+  assert_eq(pds_field(a, "minimum_elevation_m"), Json(-32768))
   assert_eq(pds_field(a, "maximum_elevation_m"), 32767)
   assert_eq(pds_field(a, "nodata_count"), 0)
 }
@@ -345,7 +347,7 @@ test "PDS3 parses comments and CRLF while retaining raw label bytes" {
     "DEMO.IMG",
     pds_spec,
   )
-  assert_eq(pds_field(bundle, "source_text"), label.to_json())
+  assert_eq(pds_field(bundle, "source_text"), Json(label))
   assert_eq(pds_field(bundle, "sample_count"), 11)
   rejects_pds(
     pds_label.replace(old="UNIT = METER", new="UNIT = \"METER\nMETER\""),
@@ -386,24 +388,22 @@ test "PDS3 reopening recomputes bytes declaration report and every exported fiel
   )
   for
     (key, replacement) in [
-      ("image_hex", "fffz".to_json()),
-      ("image_hex", "0".to_json()),
-      ("source_digest", "sha256:changed".to_json()),
-      ("image_name", "OTHER.IMG".to_json()),
+      ("image_hex", Json("fffz")),
+      ("image_hex", Json("0")),
+      ("source_digest", Json("sha256:changed")),
+      ("image_name", Json("OTHER.IMG")),
       (
         "grid_specification_text",
-        pds_spec
-        .replace(old="\"origin_x\":100", new="\"origin_x\":101")
-        .to_json(),
+        Json(pds_spec.replace(old="\"origin_x\":100", new="\"origin_x\":101")),
       ),
       (
         "source_text",
-        pds_label.replace(old="OFFSET = 100", new="OFFSET = 0").to_json(),
+        Json(pds_label.replace(old="OFFSET = 100", new="OFFSET = 0")),
       ),
-      ("sample_count", (12).to_json()),
-      ("physical_readiness", true.to_json()),
-      ("import_report_markdown", "fabricated".to_json()),
-      ("decoded_samples_csv", "fabricated".to_json()),
+      ("sample_count", Json(12)),
+      ("physical_readiness", Json(true)),
+      ("import_report_markdown", Json("fabricated")),
+      ("decoded_samples_csv", Json("fabricated")),
     ] {
     let changed = @json.parse(original.stringify())
     guard changed is Object(fields) else { fail("object") }

@@ -778,7 +778,11 @@ fn start_renderer(model : Model) -> @rabbita.Cmd {
 #warnings("-alert_unstable")
 fn main {
   let model = init_model()
-  let app = @rabbita.new(@rabbita.static_cell(view(model)))
-  app.with_init(start_renderer(model))
-  app.mount("app")
+  @rabbita.new(() => {
+    let (state, _) = @rabbita.create_state_with_init(
+      init=_ => (false, start_renderer(model)),
+      update=(state, _message : Unit, _emit) => (state, @rabbita.none),
+    )
+    state.map(_ => view(model))
+  }).mount("app")
 }

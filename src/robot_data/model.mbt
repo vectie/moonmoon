@@ -5,6 +5,7 @@ pub type RobotId = String
 pub type RobotModelId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotModelRef {
   model_id : RobotModelId
   robot_id : RobotId
@@ -17,7 +18,7 @@ pub(all) struct RobotModelRef {
   citation : String
   created_at_ms : Int64
   payload : RobotPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_model_ref(

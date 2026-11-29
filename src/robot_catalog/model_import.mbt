@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotModelPackageImportRequest {
   root : String
   source_dir : String
@@ -6,30 +7,32 @@ pub(all) struct RobotModelPackageImportRequest {
   robot_id : @robot_data.RobotId
   imported_at_ms : Int64
   source_label : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ImportedRobotModelPayload {
   source_path : String
   relative_path : String
   payload_path : String
   data_ref : @data_core.DataRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotModelPackageImportResult {
   root : String
   source_dir : String
   model_id : @robot_data.RobotModelId
   robot_id : @robot_data.RobotId
   urdf_payload_path : String
-  asset_count : Int
+  asset_count : Int32
   source : @data_core.DataSource
   dataset : @data_core.DatasetManifest
   version : @data_core.DatasetVersion
   payloads : Array[ImportedRobotModelPayload]
   materialization : RobotCatalogMaterialization
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_model_package_import_request(
@@ -38,9 +41,9 @@ pub fn robot_model_package_import_request(
   model_id : @robot_data.RobotModelId,
   robot_id : @robot_data.RobotId,
   imported_at_ms : Int64,
-  source_label? : String = "Robot model package import",
+  source_label~ : String = "Robot model package import",
 ) -> RobotModelPackageImportRequest {
-  { root, source_dir, model_id, robot_id, imported_at_ms, source_label }
+  { root, source_dir, model_id, robot_id, imported_at_ms, source_label, }
 }
 
 ///|
@@ -49,7 +52,7 @@ fn import_issue(
   path : String,
   message : String,
 ) -> @data_store.DataStoreIssue {
-  { code, path, message }
+  { code, path, message, }
 }
 
 ///|
@@ -63,14 +66,14 @@ fn is_directory(path : String) -> Bool {
 fn read_sorted_names(
   path : String,
 ) -> Result[Array[String], @data_store.DataStoreIssue] {
-  let names = @fsx.read_dir(path) catch {
+  let names = (@fsx.read_dir(path) catch {
     _ =>
       return Err(
         import_issue(
           "read-robot-model-dir", path, "failed to read robot model source directory",
         ),
       )
-  }
+  }).to_owned()
   names.sort()
   Ok(names)
 }
@@ -330,7 +333,7 @@ pub fn import_robot_model_package(
       Ok(value) => value
       Err(error) => return Err(error)
     }
-    payloads.push({ source_path, relative_path, payload_path, data_ref })
+    payloads.push({ source_path, relative_path, payload_path, data_ref, })
   }
   let urdf = match find_urdf_payload(payloads) {
     Some(value) => value

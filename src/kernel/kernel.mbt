@@ -1,20 +1,23 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum ReadinessState {
   Ready
   NeedsEvidence
   Blocked
   Planned
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum BuildLane {
   DataLane
   TerrainLane
   MissionLane
   ViewerLane
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct KernelLayer {
   layer_id : String
   label : String
@@ -23,9 +26,10 @@ pub(all) struct KernelLayer {
   current_artifact : String
   readiness : ReadinessState
   next_output : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct EvidenceGate {
   gate_id : String
   label : String
@@ -34,21 +38,23 @@ pub(all) struct EvidenceGate {
   proof_artifact : String
   blocker : String
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct BuildTask {
   task_id : String
-  priority : Int
+  priority : Int32
   lane : BuildLane
   title : String
   outcome : String
   depends_on : Array[String]
   evidence : Array[String]
   done_when : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MoonMoonKernel {
   kernel_id : String
   product_name : String
@@ -58,7 +64,7 @@ pub(all) struct MoonMoonKernel {
   layers : Array[KernelLayer]
   evidence_gates : Array[EvidenceGate]
   build_queue : Array[BuildTask]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn readiness_state_label(state : ReadinessState) -> String {
@@ -339,7 +345,7 @@ pub fn render_markdown(kernel : MoonMoonKernel) -> String {
 
 ///|
 pub fn render_json(kernel : MoonMoonKernel) -> Json {
-  kernel.to_json()
+  Json(kernel)
 }
 
 ///|

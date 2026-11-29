@@ -9,7 +9,7 @@ test "reachability separates budget boundary disconnected and unknown destinatio
   assert_eq(num(summary, "over_budget_cells"), 1.0)
   assert_eq(num(summary, "not_connected_cells"), 4.0)
   assert_eq(num(summary, "unknown_cells"), 2.0)
-  assert_eq(field(at(result, "cells", 1), "status"), "within-budget".to_json())
+  assert_eq(field(at(result, "cells", 1), "status"), Json("within-budget"))
   assert_eq(num(at(result, "cells", 1), "minimum_cost_m_equivalent"), 10.0)
   assert_eq(num(at(result, "cells", 6), "remaining_budget_m_equivalent"), -10.0)
   assert_eq(
@@ -23,7 +23,7 @@ test "reachability separates budget boundary disconnected and unknown destinatio
   assert_eq(num(at(result, "cells", 0), "x_m"), 100.0)
   assert_eq(num(at(result, "cells", 0), "y_m"), 210.0)
   assert_eq(field(at(result, "cells", 0), "predecessor"), Json::null())
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "physical_readiness"), Json(false))
   assert_eq(
     result,
     @terrain_import.reachability_bundle(source, 0, 0, 0.0, 0.0, 10.0),
@@ -105,11 +105,11 @@ test "selected reach path feeds exact path and corridor assessment without sourc
   let route = field(selected, "route")
   let path = mesh_text(route, "path_cells_text")
   let assessment = @terrain_import.assess_path_bundle(source, path, 20.0, 0.0)
-  assert_eq(field(assessment, "coverage_complete"), true.to_json())
+  assert_eq(field(assessment, "coverage_complete"), Json(true))
   let corridor = @terrain_import.assess_corridor_bundle(
     source, path, 1, 30.0, 5.0,
   )
-  assert_eq(field(corridor, "physical_readiness"), false.to_json())
+  assert_eq(field(corridor, "physical_readiness"), Json(false))
   assert_eq(
     field(route, "source_bundle"),
     @terrain_import.reopen_bundle(source),
@@ -128,11 +128,11 @@ test "reach path refuses unknown disconnected over budget out of bounds and chan
   let result = @terrain_import.reachability_bundle(source, 0, 0, 0.0, 0.0, 10.0)
   for (row, col) in [(0, 2), (0, 3), (0, 4), (-1, 0), (0, 5)] {
     assert_true(
-      (try? @terrain_import.reachability_path_bundle(
-        result.stringify(),
-        row,
-        col,
-      ))
+      (Ok(
+        @terrain_import.reachability_path_bundle(result.stringify(), row, col),
+      ) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }
@@ -156,7 +156,10 @@ test "reach path refuses unknown disconnected over budget out of bounds and chan
       "not JSON",
     ] {
     assert_true(
-      (try? @terrain_import.reachability_path_bundle(changed, 0, 1)) is Err(_),
+      (Ok(@terrain_import.reachability_path_bundle(changed, 0, 1)) catch {
+        error => Err(error)
+      })
+      is Err(_),
     )
   }
   assert_eq(
@@ -184,32 +187,44 @@ test "reachability rejects invalid budget units start grade and overflowing cost
       (0, 0, 45.0, 1.0e308, 10.0),
     ] {
     assert_true(
-      (try? @terrain_import.reachability_bundle(
-        source, row, col, grade, weight, budget,
-      ))
+      (Ok(
+        @terrain_import.reachability_bundle(
+          source, row, col, grade, weight, budget,
+        ),
+      ) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }
   assert_true(
-    (try? @terrain_import.reachability_bundle(
-      bundle(text, unit="degrees"),
-      0,
-      0,
-      45.0,
-      0.0,
-      10.0,
-    ))
+    (Ok(
+      @terrain_import.reachability_bundle(
+        bundle(text, unit="degrees"),
+        0,
+        0,
+        45.0,
+        0.0,
+        10.0,
+      ),
+    ) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
   assert_true(
-    (try? @terrain_import.reachability_bundle(
-      bundle(text.replace(old="0 10", new="-9999 10")),
-      0,
-      0,
-      45.0,
-      0.0,
-      10.0,
-    ))
+    (Ok(
+      @terrain_import.reachability_bundle(
+        bundle(text.replace(old="0 10", new="-9999 10")),
+        0,
+        0,
+        45.0,
+        0.0,
+        10.0,
+      ),
+    ) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
 }

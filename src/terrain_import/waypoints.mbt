@@ -2,14 +2,14 @@
 fn waypoint_cells(
   csv : String,
   grid : AsciiGrid,
-) -> Array[Int] raise ImportError {
+) -> Array[Int32] raise ImportError {
   need(csv.length() <= 16384, "Waypoint CSV exceeds 16384 characters")
   let lines = csv.split("\n").collect()
   need(
     !lines.is_empty() && lines[0].trim() == "row,col",
     "Waypoint CSV must start with row,col (zero-based source grid coordinates)",
   )
-  let cells : Array[Int] = []
+  let cells : Array[Int32] = []
   for line_index in 1..<lines.length() {
     let line = lines[line_index].trim()
     if line.is_empty() {
@@ -93,14 +93,14 @@ fn route_waypoints_from_grid(
 ) -> Json raise ImportError {
   let stops = waypoint_cells(waypoints_csv, grid)
   let legs : Array[Json] = []
-  let connected : Array[Int] = []
-  let arrivals : Array[Int?] = Array::make(stops.length(), None)
+  let connected : Array[Int32] = []
+  let arrivals : Array[Int32?] = Array::make(stops.length(), None)
   let lines = [
     "leg,from_stop,to_stop,start_row,start_col,goal_row,goal_col,status,in_connected_path,cell_count,horizontal_distance_m,ascent_m,descent_m,objective_cost_m",
   ]
   let descriptions : Array[String] = []
   let mut connected_open = true
-  let mut first_failed : Int? = None
+  let mut first_failed : Int32? = None
   for leg in 0..<(stops.length() - 1) {
     let start = stops[leg]
     let goal = stops[leg + 1]
@@ -129,8 +129,8 @@ fn route_waypoints_from_grid(
     )
     let summary = route_field(trace, "summary")
     let included = connected_open && found
-    let mut start_step : Int? = None
-    let mut end_step : Int? = None
+    let mut start_step : Int32? = None
+    let mut end_step : Int32? = None
     if included {
       if connected.is_empty() {
         connected.push(start)
@@ -159,11 +159,11 @@ fn route_waypoints_from_grid(
       "status": status,
       "in_connected_path": included,
       "connected_start_step": match start_step {
-        Some(n) => n.to_json()
+        Some(n) => Json(n)
         None => Json::null()
       },
       "connected_end_step": match end_step {
-        Some(n) => n.to_json()
+        Some(n) => Json(n)
         None => Json::null()
       },
       "summary": summary,
@@ -207,7 +207,7 @@ fn route_waypoints_from_grid(
         "col": index % grid.cols,
         "elevation_m": nullable(grid.values[index]),
         "connected_path_step": match arrivals[stop] {
-          Some(n) => n.to_json()
+          Some(n) => Json(n)
           None => Json::null()
         },
       } : Json)
@@ -248,7 +248,7 @@ fn route_waypoints_from_grid(
     "status": status,
     "route_complete": complete,
     "first_failed_leg": match first_failed {
-      Some(n) => n.to_json()
+      Some(n) => Json(n)
       None => Json::null()
     },
     "summary": if complete {
@@ -273,6 +273,6 @@ fn route_waypoints_from_grid(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid internal waypoint result")
   }
-  fields["route_digest"] = identity.to_json()
+  fields["route_digest"] = Json(identity)
   result
 }

@@ -19,6 +19,6 @@ test "coordinate report digest binds input mapping normalized cells and full rou
   guard result is Object(fields) else { fail("Expected result object") }
   fields.remove("route_digest")
   assert_eq(identity, digest(result.stringify()))
-  fields["coordinate_frame"] = "Changed declaration".to_json()
+  fields["coordinate_frame"] = Json("Changed declaration")
   assert_true(identity != digest(result.stringify()))
 }

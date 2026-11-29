@@ -5,21 +5,24 @@ pub type RobotGaitClipId = String
 pub type RobotGaitAnnotationId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitClipPayloadRef {
   role : String
-  frame_count : Int
+  frame_count : Int32
   duration_s : Double
   payload : RobotPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitAnnotationPayloadRef {
   role : String
-  line_count : Int
+  line_count : Int32
   payload : RobotPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitClipManifest {
   clip_id : RobotGaitClipId
   robot_id : RobotId
@@ -31,9 +34,10 @@ pub(all) struct RobotGaitClipManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotGaitClipPayloadRef]
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitAnnotationManifest {
   annotation_id : RobotGaitAnnotationId
   robot_id : RobotId
@@ -46,25 +50,25 @@ pub(all) struct RobotGaitAnnotationManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotGaitAnnotationPayloadRef]
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_gait_clip_payload_ref(
   role : String,
-  frame_count : Int,
+  frame_count : Int32,
   duration_s : Double,
   payload : RobotPayloadRef,
 ) -> RobotGaitClipPayloadRef {
-  { role, frame_count, duration_s, payload }
+  { role, frame_count, duration_s, payload, }
 }
 
 ///|
 pub fn robot_gait_annotation_payload_ref(
   role : String,
-  line_count : Int,
+  line_count : Int32,
   payload : RobotPayloadRef,
 ) -> RobotGaitAnnotationPayloadRef {
-  { role, line_count, payload }
+  { role, line_count, payload, }
 }
 
 ///|
@@ -241,7 +245,7 @@ pub fn robot_gait_annotation_dataset(
 pub fn robot_gait_clip_version(
   clip : RobotGaitClipManifest,
   version_id : @data_core.DatasetVersionId,
-  parent_version_ids? : Array[@data_core.DatasetVersionId] = [],
+  parent_version_ids~ : Array[@data_core.DatasetVersionId] = [],
 ) -> @data_core.DatasetVersion {
   @data_core.dataset_version(
     version_id,
@@ -258,7 +262,7 @@ pub fn robot_gait_clip_version(
 pub fn robot_gait_annotation_version(
   annotation : RobotGaitAnnotationManifest,
   version_id : @data_core.DatasetVersionId,
-  parent_version_ids? : Array[@data_core.DatasetVersionId] = [],
+  parent_version_ids~ : Array[@data_core.DatasetVersionId] = [],
 ) -> @data_core.DatasetVersion {
   @data_core.dataset_version(
     version_id,

@@ -15,10 +15,10 @@ fn crop_nodata(values : Array[Double?]) -> Double {
 /// existing analysis, routing, editing and export commands. No resampling.
 pub fn crop_bundle(
   source_bundle : String,
-  start_row : Int,
-  start_col : Int,
-  rows : Int,
-  cols : Int,
+  start_row : Int32,
+  start_col : Int32,
+  rows : Int32,
+  cols : Int32,
   tile_id : String,
   reason : String,
 ) -> Json raise ImportError {
@@ -210,7 +210,7 @@ pub fn reopen_crop_bundle(text : String) -> Json raise ImportError {
     fields.get("window") is Some(Object(window)) else {
     raise InvalidRaster("Terrain crop needs its source bundle and window")
   }
-  fn index(name : String) -> Int raise ImportError {
+  fn index(name : String) -> Int32 raise ImportError {
     guard window.get(name) is Some(Number(value, ..)) else {
       raise InvalidRaster("Missing numeric crop window field " + name)
     }

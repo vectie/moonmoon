@@ -2,8 +2,8 @@
 fn build_grid(
   source_manifest : TerrainSourceManifest,
   tile_id : String,
-  rows : Int,
-  cols : Int,
+  rows : Int32,
+  cols : Int32,
   elevations : Array[Array[Double]],
 ) -> TerrainGrid {
   let provenance = terrain_source_provenance(source_manifest)

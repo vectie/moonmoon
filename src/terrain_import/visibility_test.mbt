@@ -14,8 +14,8 @@ test "visibility flat line retains exact source parameters clearances and determ
     "ncols 4 nrows 1 xllcorner 100 yllcorner 200 cellsize 10 0 0 0 0",
   )
   let result = @terrain_import.visibility_bundle(source, 0, 0, 0, 3, 2.0, 2.0)
-  assert_eq(field(result, "status"), "clear-in-model".to_json())
-  assert_eq(field(result, "coverage_complete"), true.to_json())
+  assert_eq(field(result, "status"), Json("clear-in-model"))
+  assert_eq(field(result, "coverage_complete"), Json(true))
   let summary = field(result, "summary")
   assert_eq(num(summary, "horizontal_distance_m"), 30.0)
   assert_eq(num(summary, "whole_line_minimum_clearance_m"), 2.0)
@@ -34,7 +34,7 @@ test "visibility flat line retains exact source parameters clearances and determ
     result,
     @terrain_import.visibility_bundle(source, 0, 0, 0, 3, 2.0, 2.0),
   )
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "physical_readiness"), Json(false))
   assert_true(
     field(result, "profile_svg") is String(svg) &&
     svg.contains("No physical readiness") &&
@@ -50,14 +50,14 @@ test "visibility ridge and height sensitivity distinguish obstruction grazing an
   let blocked = @terrain_import.visibility_bundle(source, 0, 0, 0, 2, 1.0, 1.0)
   let grazing = @terrain_import.visibility_bundle(source, 0, 0, 0, 2, 5.0, 5.0)
   let clear = @terrain_import.visibility_bundle(source, 0, 0, 0, 2, 6.0, 6.0)
-  assert_eq(field(blocked, "status"), "blocked-known-terrain".to_json())
+  assert_eq(field(blocked, "status"), Json("blocked-known-terrain"))
   assert_eq(
     num(field(blocked, "summary"), "whole_line_minimum_clearance_m"),
     -4.0,
   )
-  assert_eq(field(grazing, "status"), "grazing".to_json())
+  assert_eq(field(grazing, "status"), Json("grazing"))
   assert_eq(num(field(grazing, "summary"), "grazing_cells"), 1.0)
-  assert_eq(field(clear, "status"), "clear-in-model".to_json())
+  assert_eq(field(clear, "status"), Json("clear-in-model"))
   assert_eq(num(field(clear, "summary"), "whole_line_minimum_clearance_m"), 1.0)
   assert_true(
     field(blocked, "visibility_digest") != field(clear, "visibility_digest"),
@@ -68,7 +68,7 @@ test "visibility ridge and height sensitivity distinguish obstruction grazing an
       @terrain_import.visibility_bundle(flat, 0, 0, 0, 1, 0.0, 2.0),
       "status",
     ),
-    "grazing".to_json(),
+    Json("grazing"),
   )
 }
 
@@ -78,7 +78,7 @@ test "visibility checks full cell interval including endpoint terrain rather tha
     "ncols 2 nrows 1 xllcenter 0 yllcenter 0 cellsize 10 0 10",
   )
   let result = @terrain_import.visibility_bundle(source, 0, 0, 0, 1, 1.0, 1.0)
-  assert_eq(field(result, "status"), "blocked-known-terrain".to_json())
+  assert_eq(field(result, "status"), Json("blocked-known-terrain"))
   assert_eq(num(at(result, "cells", 1), "line_entry_elevation_m"), 6.0)
   assert_eq(num(at(result, "cells", 1), "line_exit_elevation_m"), 11.0)
   assert_eq(num(at(result, "cells", 1), "minimum_clearance_m"), -4.0)
@@ -96,8 +96,8 @@ test "visibility unknown cells withhold whole line clearance without erasing kno
     "ncols 4 nrows 1 xllcenter 0 yllcenter 0 cellsize 10 0 -9999 0 0",
   )
   let result = @terrain_import.visibility_bundle(source, 0, 0, 0, 3, 1.0, 1.0)
-  assert_eq(field(result, "status"), "incomplete-coverage".to_json())
-  assert_eq(field(result, "coverage_complete"), false.to_json())
+  assert_eq(field(result, "status"), Json("incomplete-coverage"))
+  assert_eq(field(result, "coverage_complete"), Json(false))
   assert_eq(
     field(field(result, "summary"), "whole_line_minimum_clearance_m"),
     Json::null(),
@@ -113,8 +113,8 @@ test "visibility unknown cells withhold whole line clearance without erasing kno
     1.0,
     1.0,
   )
-  assert_eq(field(blocked, "status"), "blocked-known-terrain".to_json())
-  assert_eq(field(blocked, "coverage_complete"), false.to_json())
+  assert_eq(field(blocked, "status"), Json("blocked-known-terrain"))
+  assert_eq(field(blocked, "coverage_complete"), Json(false))
   let off_line = bundle(
     "ncols 2 nrows 2 xllcenter 0 yllcenter 0 cellsize 10 0 0 -9999 -9999",
   )
@@ -123,7 +123,7 @@ test "visibility unknown cells withhold whole line clearance without erasing kno
       @terrain_import.visibility_bundle(off_line, 0, 0, 0, 1, 1.0, 1.0),
       "status",
     ),
-    "clear-in-model".to_json(),
+    Json("clear-in-model"),
   )
 }
 
@@ -138,8 +138,8 @@ test "visibility exact diagonal corner contacts cannot skip high or unknown adja
   assert_eq(num(summary, "corner_contacts"), 2.0)
   assert_eq(num(summary, "blocked_cells"), 1.0)
   assert_eq(num(summary, "unknown_cells"), 1.0)
-  assert_eq(field(result, "status"), "blocked-known-terrain".to_json())
-  assert_eq(field(at(result, "cells", 1), "contact"), "corner".to_json())
+  assert_eq(field(result, "status"), Json("blocked-known-terrain"))
+  assert_eq(field(at(result, "cells", 1), "contact"), Json("corner"))
   assert_eq(num(at(result, "cells", 1), "entry_fraction"), 0.5)
   assert_eq(num(at(result, "cells", 1), "exit_fraction"), 0.5)
   let reverse = @terrain_import.visibility_bundle(source, 1, 1, 0, 0, 1.0, 1.0)
@@ -188,7 +188,7 @@ test "visibility works on source revisions and joined mosaics with retained prov
     1.0,
     1.0,
   )
-  assert_eq(field(initial, "status"), "blocked-known-terrain".to_json())
+  assert_eq(field(initial, "status"), Json("blocked-known-terrain"))
   let revised = @terrain_import.revise_bundle(
     joined.stringify(),
     "row,col,expected_elevation_m,elevation_m\n0,2,5,unknown\n",
@@ -203,7 +203,7 @@ test "visibility works on source revisions and joined mosaics with retained prov
     1.0,
     1.0,
   )
-  assert_eq(field(changed, "status"), "incomplete-coverage".to_json())
+  assert_eq(field(changed, "status"), Json("incomplete-coverage"))
   assert_eq(field(changed, "source_bundle"), revised)
   assert_true(
     field(initial, "source_bundle_digest") !=
@@ -277,7 +277,7 @@ test "visibility maximum grid includes every diagonal corner without unbounded e
   )
   assert_eq(num(field(result, "summary"), "intersected_cells"), 190.0)
   assert_eq(num(field(result, "summary"), "corner_contacts"), 126.0)
-  assert_eq(field(result, "status"), "clear-in-model".to_json())
+  assert_eq(field(result, "status"), Json("clear-in-model"))
 }
 
 ///|

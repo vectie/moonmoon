@@ -1,8 +1,9 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotTelemetryCatalogDossier {
   root : String
   stream_id : @robot_data.RobotTelemetryStreamId
-  catalog_entry_count : Int
+  catalog_entry_count : Int32
   source_artifact : @data_core.ArtifactRef
   dataset_artifact : @data_core.ArtifactRef
   version_artifact : @data_core.ArtifactRef
@@ -11,13 +12,13 @@ pub(all) struct RobotTelemetryCatalogDossier {
   dataset : @data_core.DatasetManifest
   version : @data_core.DatasetVersion
   validation_status : @data_core.ValidationStatus
-  blocker_count : Int
-  warning_count : Int
-  telemetry_ref_count : Int
-  data_ref_count : Int
+  blocker_count : Int32
+  warning_count : Int32
+  telemetry_ref_count : Int32
+  data_ref_count : Int32
   telemetry_ref_uris : Array[String]
   data_ref_uris : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn telemetry_version_id(

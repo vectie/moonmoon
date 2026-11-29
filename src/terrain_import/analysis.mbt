@@ -9,7 +9,7 @@ priv struct CellEstimate {
 ///|
 fn nullable(value : Double?) -> Json {
   match value {
-    Some(number) => number.to_json()
+    Some(number) => Json(number)
     None => Json::null()
   }
 }
@@ -35,8 +35,8 @@ fn json_text(value : Json, name : String) -> String raise ImportError {
 ///|
 fn estimate_cell(
   grid : AsciiGrid,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
   threshold : Double,
 ) -> CellEstimate raise ImportError {
   fn unknown(status : String) -> CellEstimate {
@@ -101,7 +101,7 @@ fn estimate_cell(
 pub fn analyze_bundle(
   source_bundle : String,
   axis : String,
-  index : Int,
+  index : Int32,
   slope_threshold_deg : Double,
 ) -> Json raise ImportError {
   let source = reopen_bundle(source_bundle)
@@ -280,7 +280,7 @@ pub fn analyze_bundle(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid internal report")
   }
-  fields["analysis_digest"] = identity.to_json()
+  fields["analysis_digest"] = Json(identity)
   result
 }
 
@@ -289,7 +289,7 @@ pub fn analyze_bundle(
 pub fn analysis_json(
   source_bundle : String,
   axis : String,
-  index : Int,
+  index : Int32,
   slope_threshold_deg : Double,
 ) -> String {
   try {

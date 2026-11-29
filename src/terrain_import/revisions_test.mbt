@@ -53,8 +53,8 @@ test "ASCII revision keeps original and declares numeric sentinel as real value"
   )
   assert_eq(source.stringify(), original)
   assert_eq(revision_field(revised, "base_source_bundle"), source)
-  assert_eq(revision_field(revised, "origin_kind"), "corner".to_json())
-  assert_eq(revision_field(revised, "origin_x"), (100).to_json())
+  assert_eq(revision_field(revised, "origin_kind"), Json("corner"))
+  assert_eq(revision_field(revised, "origin_x"), Json(100))
   assert_eq(
     revision_field(revised, "coordinate_frame"),
     revision_field(source, "coordinate_frame"),
@@ -63,17 +63,19 @@ test "ASCII revision keeps original and declares numeric sentinel as real value"
     revision_field(revised, "source_note"),
     revision_field(source, "source_note"),
   )
-  assert_eq(revision_field(revised, "sample_count"), (8).to_json())
-  assert_eq(revision_field(revised, "nodata_count"), (1).to_json())
+  assert_eq(revision_field(revised, "sample_count"), Json(8))
+  assert_eq(revision_field(revised, "nodata_count"), Json(1))
   assert_eq(revision_field(revised, "nodata_value"), Json::null())
-  assert_eq(revision_field(revised, "minimum_elevation_m"), (-9999).to_json())
-  assert_eq(revision_field(revised, "changed_cells_in_revision"), (3).to_json())
-  assert_eq(revision_field(revised, "physical_readiness"), false.to_json())
-  assert_eq(revision_field(revised, "review_required"), true.to_json())
+  assert_eq(revision_field(revised, "minimum_elevation_m"), Json(-9999))
+  assert_eq(revision_field(revised, "changed_cells_in_revision"), Json(3))
+  assert_eq(revision_field(revised, "physical_readiness"), Json(false))
+  assert_eq(revision_field(revised, "review_required"), Json(true))
   assert_eq(@terrain_import.reopen_bundle(revised.stringify(indent=2)), revised)
   assert_eq(
     revision_field(revised, "terrain_csv"),
-    "tile_id,row,col,elevation_m\neditable,0,0,0\neditable,0,2,0\neditable,1,0,0\neditable,1,1,2.5\neditable,1,2,0\neditable,2,0,0\neditable,2,1,-9999\neditable,2,2,0\n".to_json(),
+    Json(
+      "tile_id,row,col,elevation_m\neditable,0,0,0\neditable,0,2,0\neditable,1,0,0\neditable,1,1,2.5\neditable,1,2,0\neditable,2,0,0\neditable,2,1,-9999\neditable,2,2,0\n",
+    ),
   )
 }
 
@@ -91,8 +93,8 @@ test "revision chain reopens and binds prior bundle without nested history" {
     "Withdraw declared addition",
   )
   assert_eq(revision_field(second, "base_source_bundle"), source)
-  assert_eq(revision_field(second, "revision_count"), (2).to_json())
-  assert_eq(revision_field(second, "changed_cells_in_history"), (2).to_json())
+  assert_eq(revision_field(second, "revision_count"), Json(2))
+  assert_eq(revision_field(second, "changed_cells_in_history"), Json(2))
   assert_eq(
     revision_field(second, "terrain_csv"),
     revision_field(source, "terrain_csv"),
@@ -137,7 +139,7 @@ test "editable full sheet accepts unchanged rows but checks their preconditions"
     edited,
     "One declared cell change",
   )
-  assert_eq(revision_field(revised, "changed_cells_in_revision"), (1).to_json())
+  assert_eq(revision_field(revised, "changed_cells_in_revision"), Json(1))
   let stale = template.replace(old="0,0,0,0", new="0,0,0,2")
   reject_revision(revised, stale, "Stale unchanged center must not be ignored")
 }
@@ -187,14 +189,14 @@ test "XYZ revisions fill and mask coverage consumed by existing analysis routes"
   assert_eq(revision_field(analysis, "source_bundle"), filled)
   assert_eq(
     revision_field(revision_field(analysis, "grid_summary"), "estimated_cells"),
-    (1).to_json(),
+    Json(1),
   )
   assert_eq(
     revision_field(
       revision_field(analysis, "profile_summary"),
       "known_segments",
     ),
-    (2).to_json(),
+    Json(2),
   )
   let route = @terrain_import.route_bundle(
     filled.stringify(),
@@ -208,7 +210,7 @@ test "XYZ revisions fill and mask coverage consumed by existing analysis routes"
   assert_eq(revision_field(route, "source_bundle"), filled)
   assert_eq(
     revision_field(revision_field(route, "summary"), "horizontal_distance_m"),
-    (20).to_json(),
+    Json(20),
   )
   let masked = @terrain_import.revise_bundle(
     filled.stringify(),
@@ -226,7 +228,7 @@ test "XYZ revisions fill and mask coverage consumed by existing analysis routes"
   )
   assert_eq(
     revision_field(revision_field(detour, "summary"), "horizontal_distance_m"),
-    (40).to_json(),
+    Json(40),
   )
   let masked_analysis = @terrain_import.analyze_bundle(
     masked.stringify(),
@@ -239,14 +241,14 @@ test "XYZ revisions fill and mask coverage consumed by existing analysis routes"
       revision_field(masked_analysis, "grid_summary"),
       "estimated_cells",
     ),
-    (0).to_json(),
+    Json(0),
   )
   assert_eq(
     revision_field(
       revision_field(masked_analysis, "profile_summary"),
       "unknown_segments",
     ),
-    (2).to_json(),
+    Json(2),
   )
   let waypoint = @terrain_import.route_waypoints_bundle(
     masked.stringify(),
@@ -254,7 +256,7 @@ test "XYZ revisions fill and mask coverage consumed by existing analysis routes"
     10.0,
     0.0,
   )
-  assert_eq(revision_field(waypoint, "route_complete"), false.to_json())
+  assert_eq(revision_field(waypoint, "route_complete"), Json(false))
   assert_eq(@terrain_import.reopen_bundle(masked.stringify()), masked)
 }
 
@@ -268,37 +270,41 @@ test "revision reopen rejects altered history parent original values and authori
   )
   for
     (key, value) in [
-      ("terrain_csv", "changed".to_json()),
-      ("source_text", "changed".to_json()),
-      ("source_digest", "sha256:changed".to_json()),
-      ("parent_bundle_digest", "sha256:changed".to_json()),
-      ("base_source_bundle_digest", "sha256:changed".to_json()),
-      ("changes_csv", "changed".to_json()),
-      ("changes_csv_digest", "sha256:changed".to_json()),
-      ("revision_count", (2).to_json()),
-      ("physical_readiness", true.to_json()),
+      ("terrain_csv", Json("changed")),
+      ("source_text", Json("changed")),
+      ("source_digest", Json("sha256:changed")),
+      ("parent_bundle_digest", Json("sha256:changed")),
+      ("base_source_bundle_digest", Json("sha256:changed")),
+      ("changes_csv", Json("changed")),
+      ("changes_csv_digest", Json("sha256:changed")),
+      ("revision_count", Json(2)),
+      ("physical_readiness", Json(true)),
       ("base_source_bundle", revised),
       (
         "revisions",
-        (
-          [
-            {
-              "edits_csv": revision_header + "1,1,0,2\n",
-              "reason": "Synthetic",
-            },
-          ] : Array[Json]).to_json(),
+        Json(
+          (
+            [
+              {
+                "edits_csv": revision_header + "1,1,0,2\n",
+                "reason": "Synthetic",
+              },
+            ] : Array[Json]),
+        ),
       ),
       (
         "revisions",
-        (
-          [
-            {
-              "edits_csv": revision_header + "1,1,0,1\n",
-              "reason": "Changed declaration",
-            },
-          ] : Array[Json]).to_json(),
+        Json(
+          (
+            [
+              {
+                "edits_csv": revision_header + "1,1,0,1\n",
+                "reason": "Changed declaration",
+              },
+            ] : Array[Json]),
+        ),
       ),
-      ("revisions", ([] : Array[Json]).to_json()),
+      ("revisions", Json(([] : Array[Json]))),
     ] {
     let changed = @json.parse(revised.stringify())
     guard changed is Object(fields) else { abort("Expected object") }
@@ -319,7 +325,7 @@ test "revised degree grid stays inspection only" {
     revision_header + "1,1,0,1\n",
     "Synthetic",
   )
-  assert_eq(revision_field(revised, "horizontal_unit"), "degrees".to_json())
+  assert_eq(revision_field(revised, "horizontal_unit"), Json("degrees"))
   assert_eq(@terrain_import.reopen_bundle(revised.stringify()), revised)
   try
     @terrain_import.analyze_bundle(revised.stringify(), "row", 1, 10.0)
@@ -340,7 +346,7 @@ test "revision history is bounded to 32 entries" {
       "Synthetic revision \{i + 1}",
     )
   }
-  assert_eq(revision_field(source, "revision_count"), (32).to_json())
+  assert_eq(revision_field(source, "revision_count"), Json(32))
   assert_eq(@terrain_import.reopen_bundle(source.stringify()), source)
   reject_revision(source, revision_header + "1,1,32,33\n", "Too many revisions")
 }
@@ -363,10 +369,7 @@ test "revision cumulative changes bound includes cells revised more than once" {
     edits.join("\n"),
     "Synthetic maximum-size edit",
   )
-  assert_eq(
-    revision_field(revised, "changed_cells_in_history"),
-    (4096).to_json(),
-  )
+  assert_eq(revision_field(revised, "changed_cells_in_history"), Json(4096))
   assert_eq(@terrain_import.reopen_bundle(revised.stringify(indent=2)), revised)
   reject_revision(revised, revision_header + "0,0,1,2\n", "One more change")
 }
@@ -379,10 +382,10 @@ test "revision CRLF input keeps raw text and accepts finite scientific values" {
     edits,
     "Synthetic Unicode declaration: 月",
   )
-  assert_eq(revision_field(revised, "maximum_elevation_m"), (25).to_json())
+  assert_eq(revision_field(revised, "maximum_elevation_m"), Json(25))
   guard revision_field(revised, "revisions") is Array(entries) else {
     abort("Expected history")
   }
-  assert_eq(revision_field(entries[0], "edits_csv"), edits.to_json())
+  assert_eq(revision_field(entries[0], "edits_csv"), Json(edits))
   assert_eq(@terrain_import.reopen_bundle(revised.stringify()), revised)
 }

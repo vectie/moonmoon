@@ -146,7 +146,7 @@ fn main raise {
   let timeline = @lunar_ephemeris.compute_first_trusted_square_observer_timeline(
     @fs.read_file_to_bytes(path),
   ).unwrap()
-  let output = timeline.to_json().stringify(indent=2) + "\n"
+  let output = Json(timeline).stringify(indent=2) + "\n"
   @fs.write_string_to_file(json_path, output)
   @fs.write_string_to_file(
     power_path,

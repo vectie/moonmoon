@@ -2,12 +2,12 @@
 // Exact fractions only describe grid intersection, not measured terrain. With
 // at most 4096 cells, all doubled-coordinate cross products fit in Int.
 priv struct SightFraction {
-  numerator : Int
-  denominator : Int
+  numerator : Int32
+  denominator : Int32
 }
 
 ///|
-fn sight_compare(a : SightFraction, b : SightFraction) -> Int {
+fn sight_compare(a : SightFraction, b : SightFraction) -> Int32 {
   a.numerator * b.denominator - b.numerator * a.denominator
 }
 
@@ -25,8 +25,8 @@ fn sight_elevation(start : Double, end : Double, t : Double) -> Double {
 
 ///|
 priv struct SightCell {
-  row : Int
-  col : Int
+  row : Int32
+  col : Int32
   entry : SightFraction
   exit : SightFraction
   elevation : Double?
@@ -38,12 +38,12 @@ priv struct SightCell {
 // Clip against closed squares. A corner touch deliberately includes all cells
 // meeting there, including zero-length contacts; no diagonal gap is skipped.
 fn sight_interval(
-  start_row : Int,
-  start_col : Int,
-  end_row : Int,
-  end_col : Int,
-  row : Int,
-  col : Int,
+  start_row : Int32,
+  start_col : Int32,
+  end_row : Int32,
+  end_col : Int32,
+  row : Int32,
+  col : Int32,
 ) -> (SightFraction, SightFraction)? {
   let mut entry = { numerator: 0, denominator: 1, }
   let mut exit = { numerator: 1, denominator: 1, }
@@ -88,10 +88,10 @@ fn sight_interval(
 /// contacts. This is a bounded geometric model, not a radio or solar forecast.
 pub fn visibility_bundle(
   source_bundle : String,
-  observer_row : Int,
-  observer_col : Int,
-  target_row : Int,
-  target_col : Int,
+  observer_row : Int32,
+  observer_col : Int32,
+  target_row : Int32,
+  target_col : Int32,
   observer_height_m : Double,
   target_height_m : Double,
 ) -> Json raise ImportError {
@@ -310,6 +310,6 @@ pub fn visibility_bundle(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid visibility result")
   }
-  fields["visibility_digest"] = identity.to_json()
+  fields["visibility_digest"] = Json(identity)
   result
 }

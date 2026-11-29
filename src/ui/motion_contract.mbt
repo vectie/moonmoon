@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TraverseMotionContract {
   contract_id : String
   site_id : String
@@ -10,7 +11,7 @@ pub(all) struct TraverseMotionContract {
   simulation_status : String
   status : String
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn simulation_status_for_decision(decision : String) -> String {
@@ -66,5 +67,5 @@ pub fn first_trusted_square_motion_contract() -> TraverseMotionContract {
 
 ///|
 pub fn first_trusted_square_motion_contract_json() -> Json {
-  first_trusted_square_motion_contract().to_json()
+  Json(first_trusted_square_motion_contract())
 }

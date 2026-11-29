@@ -2,8 +2,8 @@
 fn rejects_path(
   source : String,
   path : String,
-  grade? : Double = 45.0,
-  weight? : Double = 0.0,
+  grade~ : Double = 45.0,
+  weight~ : Double = 0.0,
 ) -> Bool {
   try {
     @terrain_import.assess_path_bundle(source, path, grade, weight) |> ignore
@@ -18,9 +18,9 @@ test "submitted ridge path is assessed exactly rather than replaced by gentler s
   let source = bundle(detour)
   let input = "row,col\n2,0\n2,1\n2,2\n2,3\n2,4\n2,5\n2,6\n"
   let result = @terrain_import.assess_path_bundle(source, input, 20.0, 4.0)
-  assert_eq(field(result, "status"), "grade-exceeded".to_json())
-  assert_eq(field(result, "coverage_complete"), true.to_json())
-  assert_eq(field(result, "grade_screening"), "exceeded".to_json())
+  assert_eq(field(result, "status"), Json("grade-exceeded"))
+  assert_eq(field(result, "coverage_complete"), Json(true))
+  assert_eq(field(result, "grade_screening"), Json("exceeded"))
   assert_eq(num(field(result, "coverage"), "grade_exceeded_segment_count"), 2.0)
   let summary = field(result, "summary")
   assert_eq(num(summary, "horizontal_distance_m"), 60.0)
@@ -31,13 +31,13 @@ test "submitted ridge path is assessed exactly rather than replaced by gentler s
   assert_eq(num(at(result, "path", 3), "elevation_m"), 15.0)
   let optimized = @terrain_import.route_bundle(source, 2, 0, 2, 6, 20.0, 4.0)
   assert_eq(num(field(optimized, "summary"), "horizontal_distance_m"), 100.0)
-  assert_eq(field(result, "input_path_text"), input.to_json())
+  assert_eq(field(result, "input_path_text"), Json(input))
   assert_eq(
     result,
     @terrain_import.assess_path_bundle(source, input, 20.0, 4.0),
   )
-  assert_eq(field(result, "review_required"), true.to_json())
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "review_required"), Json(true))
+  assert_eq(field(result, "physical_readiness"), Json(false))
 }
 
 ///|
@@ -61,8 +61,8 @@ test "path assessment directly reuses route exports with matching complete accou
         field(field(route, "summary"), key),
       )
     }
-    assert_eq(field(assessment, "status"), "within-grade-cap".to_json())
-    assert_eq(field(assessment, "path_cells_text"), path.to_json())
+    assert_eq(field(assessment, "status"), Json("within-grade-cap"))
+    assert_eq(field(assessment, "path_cells_text"), Json(path))
   }
 }
 
@@ -73,7 +73,7 @@ test "path grade equality directional cost and source center orientation are exp
   )
   let up = @terrain_import.assess_path_bundle(source, "0,0\n0,1", 45.0, 2.0)
   let down = @terrain_import.assess_path_bundle(source, "0,1\n0,0", 45.0, 2.0)
-  assert_eq(field(up, "grade_screening"), "within-threshold".to_json())
+  assert_eq(field(up, "grade_screening"), Json("within-threshold"))
   assert_eq(num(field(up, "summary"), "objective_cost_m"), 30.0)
   assert_eq(num(field(down, "summary"), "objective_cost_m"), 10.0)
   assert_eq(num(at(up, "path", 1), "grade_deg"), 45.0)
@@ -83,7 +83,7 @@ test "path grade equality directional cost and source center orientation are exp
   let exceeded = @terrain_import.assess_path_bundle(
     source, "0,0\n0,1", 44.9999, 0.0,
   )
-  assert_eq(field(exceeded, "status"), "grade-exceeded".to_json())
+  assert_eq(field(exceeded, "status"), Json("grade-exceeded"))
 }
 
 ///|
@@ -94,9 +94,9 @@ test "unknown incident segments stay unknown while later known segments are sepa
   let result = @terrain_import.assess_path_bundle(
     source, "0,0\n0,1\n0,2\n0,3\n0,4", 20.0, 2.0,
   )
-  assert_eq(field(result, "status"), "incomplete-coverage".to_json())
+  assert_eq(field(result, "status"), Json("incomplete-coverage"))
   assert_eq(field(result, "summary"), Json::null())
-  assert_eq(field(result, "grade_screening"), "exceeded".to_json())
+  assert_eq(field(result, "grade_screening"), Json("exceeded"))
   assert_eq(num(field(result, "coverage"), "unknown_point_count"), 1.0)
   assert_eq(num(field(result, "coverage"), "unknown_segment_count"), 2.0)
   assert_eq(num(field(result, "coverage"), "known_segment_count"), 2.0)
@@ -118,18 +118,18 @@ test "unknown incident segments stay unknown while later known segments are sepa
     )
     assert_eq(
       field(at(result, "path", step), "segment_status"),
-      "unknown-elevation".to_json(),
+      Json("unknown-elevation"),
     )
   }
   assert_eq(
     field(at(result, "path", 4), "segment_status"),
-    "grade-exceeded".to_json(),
+    Json("grade-exceeded"),
   )
   assert_eq(num(at(result, "path", 4), "path_distance_m"), 40.0)
   let unknown_screen = @terrain_import.assess_path_bundle(
     source, "0,0\n0,1\n0,2\n0,3\n0,4", 60.0, 0.0,
   )
-  assert_eq(field(unknown_screen, "grade_screening"), "unknown".to_json())
+  assert_eq(field(unknown_screen, "grade_screening"), Json("unknown"))
 }
 
 ///|
@@ -139,16 +139,13 @@ test "stationary repeats and return visits retain order with no invented grade o
   )
   let input = "\r\n row,col\r\n 0,0 \r\n0,0\r\n\r\n0,1\r\n0,0\r\n"
   let result = @terrain_import.assess_path_bundle(source, input, 45.0, 1.0)
-  assert_eq(field(result, "input_path_text"), input.to_json())
-  assert_eq(field(result, "path_cells_text"), "0,0\n0,0\n0,1\n0,0\n".to_json())
+  assert_eq(field(result, "input_path_text"), Json(input))
+  assert_eq(field(result, "path_cells_text"), Json("0,0\n0,0\n0,1\n0,0\n"))
   assert_eq(num(field(result, "coverage"), "point_count"), 4.0)
   assert_eq(num(field(result, "coverage"), "stationary_segment_count"), 1.0)
   assert_eq(num(field(result, "summary"), "horizontal_distance_m"), 20.0)
   assert_eq(num(field(result, "summary"), "objective_cost_m"), 30.0)
-  assert_eq(
-    field(at(result, "path", 1), "segment_status"),
-    "stationary".to_json(),
-  )
+  assert_eq(field(at(result, "path", 1), "segment_status"), Json("stationary"))
   assert_eq(field(at(result, "path", 1), "grade_deg"), Json::null())
   assert_eq(num(at(result, "path", 1), "segment_3d_distance_m"), 0.0)
 }
@@ -171,7 +168,7 @@ test "single known and unknown cells plus repeated unknowns have honest empty mo
   for input in ["0,1", "0,1\n0,1\n0,1"] {
     let unknown = @terrain_import.assess_path_bundle(source, input, 0.0, 0.0)
     assert_eq(field(unknown, "summary"), Json::null())
-    assert_eq(field(unknown, "grade_screening"), "unknown".to_json())
+    assert_eq(field(unknown, "grade_screening"), Json("unknown"))
     assert_eq(
       field(
         field(unknown, "observed_segments_summary"),
@@ -211,13 +208,13 @@ test "source revisions reassess identical submitted cells without mutating eithe
     20.0,
     0.0,
   )
-  assert_eq(field(a, "status"), "within-grade-cap".to_json())
-  assert_eq(field(b, "status"), "grade-exceeded".to_json())
-  assert_eq(field(c, "status"), "incomplete-coverage".to_json())
+  assert_eq(field(a, "status"), Json("within-grade-cap"))
+  assert_eq(field(b, "status"), Json("grade-exceeded"))
+  assert_eq(field(c, "status"), Json("incomplete-coverage"))
   assert_eq(field(c, "summary"), Json::null())
   for value in [a, b, c] {
-    assert_eq(field(value, "input_path_text"), path.to_json())
-    assert_eq(field(value, "path_cells_text"), path.to_json())
+    assert_eq(field(value, "input_path_text"), Json(path))
+    assert_eq(field(value, "path_cells_text"), Json(path))
   }
   assert_true(field(a, "assessment_digest") != field(b, "assessment_digest"))
   assert_true(field(b, "assessment_digest") != field(c, "assessment_digest"))

@@ -4,8 +4,8 @@ priv struct XyzSpecification {
   coordinate_frame : String
   horizontal_unit : String
   source_note : String
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
   origin_x : Double
   origin_y : Double
   cell_size : Double
@@ -41,7 +41,7 @@ fn xyz_specification(text : String) -> XyzSpecification raise ImportError {
     need(finite(value), "Nonfinite XYZ grid field " + name)
     value
   }
-  fn size(name : String) -> Int raise ImportError {
+  fn size(name : String) -> Int32 raise ImportError {
     let value = numeric(name)
     need(
       value >= 1.0 && value <= 4096.0 && @math.floor(value) == value,
@@ -88,9 +88,9 @@ fn xyz_index(
   coordinate : Double,
   origin : Double,
   spacing : Double,
-  size : Int,
+  size : Int32,
   label : String,
-) -> Int raise ImportError {
+) -> Int32 raise ImportError {
   let offset = (coordinate - origin) / spacing
   need(finite(offset), "XYZ coordinate offset overflows for " + label)
   let nearest = @math.round(offset)
@@ -194,19 +194,19 @@ pub fn import_xyz_bundle(
   guard bundle is Object(fields) else {
     raise InvalidRaster("Invalid internal XYZ bundle")
   }
-  fields["contract_id"] = "moonmoon.terrain-xyz-import.v1".to_json()
-  fields["format"] = "xyz-csv-regular-grid".to_json()
+  fields["contract_id"] = Json("moonmoon.terrain-xyz-import.v1")
+  fields["format"] = Json("xyz-csv-regular-grid")
   fields["nodata_value"] = Json::null()
-  fields["grid_specification_text"] = specification_text.to_json()
-  fields["grid_specification_digest"] = digest(specification_text).to_json()
-  fields["coordinate_tolerance_cells"] = 0.0000001.to_json()
-  fields["limitations"] = [
+  fields["grid_specification_text"] = Json(specification_text)
+  fields["grid_specification_digest"] = Json(digest(specification_text))
+  fields["coordinate_tolerance_cells"] = Json(0.0000001)
+  fields["limitations"] = Json([
     "User-supplied source, grid declaration and coordinate frame are unverified.",
     "Elevation values must already be metres; no vertical conversion is performed.",
     "Absent CSV cells are unknown and omitted from terrain CSV; no numeric missing-value sentinel is used.",
     "Input order is ignored; coordinates map to declared centers within 1e-7 cell units. Duplicate cells are rejected.",
     "No reprojection, interpolation, mission acceptance or physical authority.",
-  ].to_json()
+  ])
   bundle
 }
 

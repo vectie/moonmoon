@@ -1,6 +1,6 @@
 ///|
 fn issue(code : String, path : String, message : String) -> AdapterRuntimeIssue {
-  { code, path, message }
+  { code, path, message, }
 }
 
 ///|

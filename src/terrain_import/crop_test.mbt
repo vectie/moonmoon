@@ -16,11 +16,11 @@ test "crop maps an interior window to original centers and reopens ordinary impo
   assert_eq(num(terrain, "cols"), 2.0)
   assert_eq(num(terrain, "origin_x"), 103.0)
   assert_eq(num(terrain, "origin_y"), -19.0)
-  assert_eq(field(terrain, "origin_kind"), "center".to_json())
+  assert_eq(field(terrain, "origin_kind"), Json("center"))
   assert_eq(num(result, "known_samples"), 3.0)
   assert_eq(num(result, "unknown_samples"), 1.0)
   assert_eq(num(result, "excluded_cells"), 8.0)
-  assert_eq(field(result, "status"), "partial-coverage".to_json())
+  assert_eq(field(result, "status"), Json("partial-coverage"))
   assert_eq(
     mesh_text(result, "cells_csv"),
     "row,col,source_row,source_col,x,y,elevation_m,coverage\n0,0,1,1,103,-17,,unknown\n0,1,1,2,105,-17,0,known\n1,0,2,1,103,-19,10,known\n1,1,2,2,105,-19,-1,known\n",
@@ -36,7 +36,7 @@ test "crop maps an interior window to original centers and reopens ordinary impo
     ),
     result,
   )
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "physical_readiness"), Json(false))
 }
 
 ///|
@@ -82,7 +82,7 @@ test "crop supports one-cell unknown strips and degree geometry without metric c
     assert_eq(num(result, "known_samples"), known.to_double())
     assert_eq(@terrain_import.reopen_crop_bundle(result.stringify()), result)
     if known == 0 {
-      assert_eq(field(result, "status"), "unknown-only".to_json())
+      assert_eq(field(result, "status"), Json("unknown-only"))
     }
   }
   let source = bundle(
@@ -93,7 +93,7 @@ test "crop supports one-cell unknown strips and degree geometry without metric c
     source, 0, 1, 2, 2, "degrees", "No reprojection",
   )
   let terrain = field(result, "terrain_bundle").stringify()
-  assert_eq(field(result, "horizontal_unit"), "degrees".to_json())
+  assert_eq(field(result, "horizontal_unit"), Json("degrees"))
   assert_eq(num(field(result, "terrain_bundle"), "origin_x"), 20.5)
   try @terrain_import.analyze_bundle(terrain, "row", 0, 10.0) catch {
     _ => ()
@@ -134,7 +134,7 @@ test "crop accepts XYZ revisions mosaics and feeds existing route and editing" {
   )
   let terrain = field(result, "terrain_bundle").stringify()
   let route = @terrain_import.route_bundle(terrain, 0, 0, 1, 2, 20.0, 1.0)
-  assert_eq(field(route, "status"), "candidate-found".to_json())
+  assert_eq(field(route, "status"), Json("candidate-found"))
   let revised = @terrain_import.revise_bundle(
     terrain, "row,col,expected_elevation_m,elevation_m\n0,0,0,1\n", "Declared change",
   )
@@ -201,7 +201,7 @@ test "crop replay rejects modified selection maps source and ordinary terrain im
     ] {
     let altered = @json.parse(result.stringify())
     guard altered is Object(fields) else { fail("Expected crop object") }
-    fields[key] = "Changed".to_json()
+    fields[key] = Json("Changed")
     try @terrain_import.reopen_crop_bundle(altered.stringify()) catch {
       _ => ()
     } noraise {
@@ -210,7 +210,7 @@ test "crop replay rejects modified selection maps source and ordinary terrain im
   }
   let altered = @json.parse(crop_fixture())
   guard altered is Object(fields) else { fail("Expected source") }
-  fields["samples"] = ([] : Array[Json]).to_json()
+  fields["samples"] = Json(([] : Array[Json]))
   try
     @terrain_import.crop_bundle(
       altered.stringify(),

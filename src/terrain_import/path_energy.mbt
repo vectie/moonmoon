@@ -83,7 +83,7 @@ pub fn path_energy_bundle(
   guard energy_field(assessment, "path") is Array(path) else {
     raise InvalidRaster("Missing assessed path")
   }
-  let complete = energy_field(assessment, "coverage_complete") == true.to_json()
+  let complete = energy_field(assessment, "coverage_complete") == Json(true)
   let records : Array[Json] = []
   let csv_lines = [
     "step,row,col,x_m,y_m,elevation_m,segment_status,segment_time_s,drive_wh,ascent_wh,auxiliary_wh,segment_consumption_wh,cumulative_consumption_wh,remaining_energy_wh,reserve_margin_wh",
@@ -94,8 +94,8 @@ pub fn path_energy_bundle(
   let mut known_auxiliary = 0.0
   let mut elapsed = 0.0
   let mut cumulative : Double? = Some(0.0)
-  let mut first_insufficient : Int? = None
-  let mut first_reserve : Int? = None
+  let mut first_insufficient : Int32? = None
+  let mut first_reserve : Int32? = None
   for step, point in path {
     let span = if step == 0 {
       0.0
@@ -274,10 +274,10 @@ pub fn path_energy_bundle(
       Json::null()
     },
     "first_known_prefix_insufficient_step": first_insufficient
-    .map(value => value.to_json())
+    .map(value => Json(value))
     .unwrap_or(Json::null()),
     "first_known_prefix_below_reserve_step": first_reserve
-    .map(value => value.to_json())
+    .map(value => Json(value))
     .unwrap_or(Json::null()),
     "segments": records,
     "segments_csv": csv,
@@ -295,6 +295,6 @@ pub fn path_energy_bundle(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid path energy result")
   }
-  fields["energy_digest"] = identity.to_json()
+  fields["energy_digest"] = Json(identity)
   result
 }

@@ -8,13 +8,14 @@ pub type DatasetId = String
 pub type TileId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum ClaimKind {
   Measured
   Derived
   Simulated
   Assumed
   Unknown
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn claim_kind_label(kind : ClaimKind) -> String {
@@ -28,6 +29,7 @@ pub fn claim_kind_label(kind : ClaimKind) -> String {
 }
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct Provenance {
   dataset_id : DatasetId
   source_title : String
@@ -36,31 +38,35 @@ pub(all) struct Provenance {
   product_type : String
   claim_kind : ClaimKind
   generated_by : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct Uncertainty {
   confidence : Double
   label : String
   note : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarCoordinate {
   latitude_deg : Double
   longitude_deg : Double
   radius_m : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarBounds {
   south_deg : Double
   north_deg : Double
   west_deg : Double
   east_deg : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarSite {
   site_id : SiteId
   name : String
@@ -68,17 +74,18 @@ pub(all) struct LunarSite {
   bounds : LunarBounds
   center : LunarCoordinate
   purpose : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TerrainCell {
   tile_id : TileId
-  row : Int
-  col : Int
+  row : Int32
+  col : Int32
   elevation_m : Double
   provenance : Provenance
   uncertainty : Uncertainty
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn confidence_label(confidence : Double) -> String {
@@ -95,7 +102,7 @@ pub fn confidence_label(confidence : Double) -> String {
 
 ///|
 pub fn uncertainty(confidence : Double, note : String) -> Uncertainty {
-  { confidence, label: confidence_label(confidence), note }
+  { confidence, label: confidence_label(confidence), note, }
 }
 
 ///|

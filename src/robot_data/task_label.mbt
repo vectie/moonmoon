@@ -2,13 +2,15 @@
 pub type RobotTaskLabelId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotTaskLabelPayloadRef {
   role : String
-  line_count : Int
+  line_count : Int32
   payload : RobotPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotTaskLabelManifest {
   task_label_id : RobotTaskLabelId
   robot_id : RobotId
@@ -22,15 +24,15 @@ pub(all) struct RobotTaskLabelManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotTaskLabelPayloadRef]
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_task_label_payload_ref(
   role : String,
-  line_count : Int,
+  line_count : Int32,
   payload : RobotPayloadRef,
 ) -> RobotTaskLabelPayloadRef {
-  { role, line_count, payload }
+  { role, line_count, payload, }
 }
 
 ///|
@@ -129,7 +131,7 @@ pub fn robot_task_label_dataset(
 pub fn robot_task_label_version(
   task_label : RobotTaskLabelManifest,
   version_id : @data_core.DatasetVersionId,
-  parent_version_ids? : Array[@data_core.DatasetVersionId] = [],
+  parent_version_ids~ : Array[@data_core.DatasetVersionId] = [],
 ) -> @data_core.DatasetVersion {
   @data_core.dataset_version(
     version_id,

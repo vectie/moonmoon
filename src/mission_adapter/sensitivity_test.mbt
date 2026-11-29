@@ -1,7 +1,7 @@
 ///|
 fn sensitivity_draft(
-  count : Int,
-  robot? : String = "",
+  count : Int32,
+  robot~ : String = "",
 ) -> @mission_adapter.SensitivityMissionDraft raise {
   let single = authoring_draft(robot~)
   let variants : Array[@mission_adapter.MissionDraftVariant] = [
@@ -48,7 +48,7 @@ fn sensitivity_draft(
     parent_digest: single.parent_digest,
     base_session_id: single.base_session_id,
     robot_envelope_json: single.robot_envelope_json,
-    variants: variants[:count].to_array(),
+    variants: variants[:count].to_owned(),
     review_required: true,
     physical_execution_allowed: false,
   }
@@ -58,13 +58,13 @@ fn sensitivity_draft(
 fn sensitivity_envelope(
   draft : @mission_adapter.SensitivityMissionDraft,
 ) -> String {
-  let draft_json = draft.to_json().stringify(indent=2) + "\n"
+  let draft_json = Json(draft).stringify(indent=2) + "\n"
   let envelope : @mission_adapter.MissionDraftEnvelope = {
     contract_id: "moonmoon.mission-draft-envelope.v2",
     draft_digest: "sha256:" + study_hash(draft_json),
     draft_json,
   }
-  envelope.to_json().stringify(indent=2) + "\n"
+  Json(envelope).stringify(indent=2) + "\n"
 }
 
 ///|
@@ -75,7 +75,7 @@ test "sensitivity reference plus two and four variants preserves independent act
     assert_eq(@mission_adapter.decode_sensitivity_draft(text), draft)
     let root = authoring_new_root("sensitivity-" + count.to_string())
     let result = @mission_adapter.run_mission_draft(text, root)
-    let study = @mission_adapter.decode_study(result.to_json().stringify())
+    let study = @mission_adapter.decode_study(Json(result).stringify())
     assert_eq(study.alternatives.length(), count + 1)
     assert_eq(study.parent_digest, draft.parent_digest)
     assert_true(study.review_required)
@@ -123,7 +123,12 @@ test "sensitivity reference plus two and four variants preserves independent act
       count,
     )
     assert_eq(authoring_parent_text(), draft.parent_envelope_json)
-    assert_true((try? @mission_adapter.run_mission_draft(text, root)) is Err(_))
+    assert_true(
+      (Ok(@mission_adapter.run_mission_draft(text, root)) catch {
+        error => Err(error)
+      })
+      is Err(_),
+    )
     let repeated = @mission_adapter.run_mission_draft(
       text,
       authoring_new_root("sensitivity-replay-" + count.to_string()),
@@ -145,7 +150,7 @@ test "sensitivity robot adoption clears qualifications and fault models for ever
     sensitivity_envelope(draft),
     root,
   )
-  let study = @mission_adapter.decode_study(envelope.to_json().stringify())
+  let study = @mission_adapter.decode_study(Json(envelope).stringify())
   let parent = @mission_adapter.decode_study(draft.parent_envelope_json)
   assert_true(
     study.alternatives[0].baseline_digest !=
@@ -226,9 +231,17 @@ test "sensitivity count identity field and envelope byte bounds reject before ou
     let root = authoring_new_root("sensitivity-invalid")
     let text = sensitivity_envelope(invalid)
     assert_true(
-      (try? @mission_adapter.decode_sensitivity_draft(text)) is Err(_),
+      (Ok(@mission_adapter.decode_sensitivity_draft(text)) catch {
+        error => Err(error)
+      })
+      is Err(_),
     )
-    assert_true((try? @mission_adapter.run_mission_draft(text, root)) is Err(_))
+    assert_true(
+      (Ok(@mission_adapter.run_mission_draft(text, root)) catch {
+        error => Err(error)
+      })
+      is Err(_),
+    )
     assert_false(@fsx.path_exists(root))
   }
   let max_id = {
@@ -242,16 +255,28 @@ test "sensitivity count identity field and envelope byte bounds reject before ou
   let text = sensitivity_envelope(draft)
   let oversized = text + " ".repeat(16777217)
   assert_true(
-    (try? @mission_adapter.decode_sensitivity_draft(oversized)) is Err(_),
-  )
-  assert_true(
-    (try? @mission_adapter.run_mission_draft(
-      oversized,
-      authoring_new_root("sensitivity-oversize"),
-    ))
+    (Ok(@mission_adapter.decode_sensitivity_draft(oversized)) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
-  assert_true((try? @mission_adapter.decode_mission_draft(text)) is Err(_))
+  assert_true(
+    (Ok(
+      @mission_adapter.run_mission_draft(
+        oversized,
+        authoring_new_root("sensitivity-oversize"),
+      ),
+    ) catch {
+      error => Err(error)
+    })
+    is Err(_),
+  )
+  assert_true(
+    (Ok(@mission_adapter.decode_mission_draft(text)) catch {
+      error => Err(error)
+    })
+    is Err(_),
+  )
 }
 
 ///|
@@ -288,7 +313,7 @@ test "sensitivity keeps frozen source count per-file and total byte limits" {
       ],
       total,
     ] {
-    let dossier_json = { ..parent, sources, }.to_json().stringify()
+    let dossier_json = Json({ ..parent, sources, }).stringify()
     let envelope : @mission_adapter.StudyEnvelope = {
       contract_id: "moonmoon.mission-study-envelope.v1",
       dossier_digest: "sha256:" + study_hash(dossier_json),
@@ -296,15 +321,16 @@ test "sensitivity keeps frozen source count per-file and total byte limits" {
     }
     let invalid = {
       ..draft,
-      parent_envelope_json: envelope.to_json().stringify(),
+      parent_envelope_json: Json(envelope).stringify(),
       parent_digest: envelope.dossier_digest,
     }
     let root = authoring_new_root("sensitivity-sources")
     assert_true(
-      (try? @mission_adapter.run_mission_draft(
-        sensitivity_envelope(invalid),
-        root,
-      ))
+      (Ok(
+        @mission_adapter.run_mission_draft(sensitivity_envelope(invalid), root),
+      ) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
     assert_false(@fsx.path_exists(root))

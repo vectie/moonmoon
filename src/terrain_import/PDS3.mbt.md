@@ -16,7 +16,7 @@ test "PDS3 literal conversion and replay" {
     label, image, "ONE.IMG", declaration,
   )
   guard bundle is Object(fields) else { fail("Expected bundle") }
-  assert_eq(fields.get("minimum_elevation_m"), Some((98).to_json()))
+  assert_eq(fields.get("minimum_elevation_m"), Some(Json(98)))
   assert_eq(@terrain_import.reopen_bundle(bundle.stringify()), bundle)
 }
 ```

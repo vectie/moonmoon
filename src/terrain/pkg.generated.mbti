@@ -10,7 +10,7 @@ import {
 // Values
 pub fn analyze(TerrainGrid) -> TerrainMetrics
 
-pub fn first_trusted_square_fixture_json() -> Json
+pub fn first_trusted_square_fixture_json() -> @json.Json
 
 pub fn first_trusted_square_fixture_markdown() -> String
 
@@ -58,7 +58,7 @@ pub fn grid_fingerprint(TerrainGrid) -> String
 
 pub fn hazard_label(HazardClass) -> String
 
-pub fn render_grid_json(TerrainGrid) -> Json
+pub fn render_grid_json(TerrainGrid) -> @json.Json
 
 pub fn render_grid_markdown(TerrainGrid) -> String
 
@@ -77,35 +77,40 @@ pub fn validate_grid_source(TerrainGrid) -> TerrainFixtureValidation
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum HazardClass {
   Clear
   Caution
   Blocked
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TerrainFixtureValidation {
   dataset_id : String
   expected_fingerprint : String
   actual_fingerprint : String
   status : TerrainFixtureValidationStatus
   note : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum TerrainFixtureValidationStatus {
   Verified
   FingerprintMismatch
   MissingFingerprint
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TerrainGrid {
   tile_id : String
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
   cell_size_m : Double
   source_manifest : TerrainSourceManifest
   cells : Array[@core.TerrainCell]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TerrainMetrics {
   min_elevation_m : Double
   max_elevation_m : Double
@@ -116,14 +121,16 @@ pub(all) struct TerrainMetrics {
   hazard_reason : String
   provenance : @core.Provenance
   uncertainty : @core.Uncertainty
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum TerrainSourceChecksumKind {
   InlineFixtureFingerprint
   Sha256
   UnknownChecksumKind
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct TerrainSourceManifest {
   dataset_id : String
   title : String
@@ -142,24 +149,25 @@ pub(all) struct TerrainSourceManifest {
   citation : String
   review_status : TerrainSourceReviewStatus
   notes : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum TerrainSourceReviewStatus {
   AcceptedForSoftwareProof
   NeedsSourceUpgrade
   NeedsHumanReview
   Rejected
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) enum TerrainSourceTrust {
   Authoritative
   CuratedFixture
   DerivedProduct
   Experimental
   UnknownTrust
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

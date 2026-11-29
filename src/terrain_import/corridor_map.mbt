@@ -1,11 +1,11 @@
 ///|
 fn corridor_svg(
   grid : AsciiGrid,
-  path : Array[Int],
+  path : Array[Int32],
   selected : Array[Bool],
   estimates : Array[CellEstimate?],
   roughness_limit : Double,
-  outside : Int,
+  outside : Int32,
 ) -> String {
   let size = (720.0 / grid.cols.to_double()).min(520.0 / grid.rows.to_double())
   let left = (860.0 - grid.cols.to_double() * size) / 2.0

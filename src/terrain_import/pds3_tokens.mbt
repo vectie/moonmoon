@@ -4,9 +4,9 @@
 // rounding, allocating an expanded exponent or overflowing an integer.
 fn pds3_exact_integer(
   text : String,
-  maximum : Int,
+  maximum : Int32,
   label : String,
-) -> Int raise ImportError {
+) -> Int32 raise ImportError {
   let token = text.trim().to_owned()
   let mut i = 0
   let mut negative = false
@@ -14,7 +14,7 @@ fn pds3_exact_integer(
     negative = token[i] == 45
     i += 1
   }
-  let digits : Array[Int] = []
+  let digits : Array[Int32] = []
   let mut fractional = 0
   while i < token.length() && token[i] >= 48 && token[i] <= 57 {
     digits.push(token[i].to_int() - 48)
@@ -88,7 +88,10 @@ fn pds3_json_space(c : UInt16) -> Bool {
 }
 
 ///|
-fn pds3_json_string_end(text : String, start : Int) -> Int raise ImportError {
+fn pds3_json_string_end(
+  text : String,
+  start : Int32,
+) -> Int32 raise ImportError {
   need(
     start < text.length() && text[start] == 34,
     "PDS3 declaration requires a quoted key or value",

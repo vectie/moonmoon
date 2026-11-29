@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TerrainRemediationEvidence {
   evidence_id : String
   route_id : String
@@ -9,11 +10,11 @@ pub(all) struct TerrainRemediationEvidence {
   output_path : String
   method_id : String
   generated_by : String
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
   cell_size_m : Double
-  edge_count : Int
-  blocking_edge_count : Int
+  edge_count : Int32
+  blocking_edge_count : Int32
   max_neighbor_delta_m : Double
   max_neighbor_grade : Double
   roughness_m : Double
@@ -25,7 +26,7 @@ pub(all) struct TerrainRemediationEvidence {
   decision : TraverseDecision
   reasons : Array[String]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn first_trusted_square_northeast_stepout_terrain_remediation() -> TerrainRemediationEvidence {
@@ -34,7 +35,7 @@ pub fn first_trusted_square_northeast_stepout_terrain_remediation() -> TerrainRe
 
 ///|
 pub fn first_trusted_square_northeast_stepout_terrain_remediation_json() -> Json {
-  first_trusted_square_northeast_stepout_terrain_remediation().to_json()
+  Json(first_trusted_square_northeast_stepout_terrain_remediation())
 }
 
 ///|

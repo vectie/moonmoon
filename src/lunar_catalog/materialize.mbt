@@ -1,22 +1,24 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct FirstTrustedSquareCatalogMaterialization {
   root : String
   catalog_path : String
   validation_report_path : String
-  source_count : Int
-  dataset_count : Int
-  catalog_entry_count : Int
+  source_count : Int32
+  dataset_count : Int32
+  catalog_entry_count : Int32
   validation_status : @data_core.ValidationStatus
-  blocker_count : Int
-  warning_count : Int
-} derive(Debug, Eq, ToJson, FromJson)
+  blocker_count : Int32
+  warning_count : Int32
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct FirstTrustedSquareCatalogIngest {
   materialization : FirstTrustedSquareCatalogMaterialization
   sources : Array[CatalogedLunarSource]
   datasets : Array[CatalogedLunarDataset]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn issue(
@@ -24,7 +26,7 @@ fn issue(
   path : String,
   message : String,
 ) -> @data_store.DataStoreIssue {
-  { code, path, message }
+  { code, path, message, }
 }
 
 ///|
@@ -223,5 +225,5 @@ pub fn ingest_first_trusted_square_catalog(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  Ok({ materialization, sources, datasets })
+  Ok({ materialization, sources, datasets, })
 }

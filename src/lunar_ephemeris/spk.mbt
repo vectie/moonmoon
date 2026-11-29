@@ -1,5 +1,5 @@
 ///|
-fn le_i32(data : Bytes, offset : Int) -> Int {
+fn le_i32(data : Bytes, offset : Int32) -> Int32 {
   data[offset].to_int() |
   (data[offset + 1].to_int() << 8) |
   (data[offset + 2].to_int() << 16) |
@@ -7,7 +7,7 @@ fn le_i32(data : Bytes, offset : Int) -> Int {
 }
 
 ///|
-fn le_f64(data : Bytes, offset : Int) -> Double {
+fn le_f64(data : Bytes, offset : Int32) -> Double {
   let mut bits = 0UL
   for index in 0..<8 {
     bits = bits | (data[offset + index].to_int().to_uint64() << (index * 8))
@@ -16,12 +16,12 @@ fn le_f64(data : Bytes, offset : Int) -> Double {
 }
 
 ///|
-fn supported_target(target : Int) -> Bool {
+fn supported_target(target : Int32) -> Bool {
   target == 3 || target == 10 || target == 301
 }
 
 ///|
-fn parse_segment(data : Bytes, summary_offset : Int) -> SpkSegment? {
+fn parse_segment(data : Bytes, summary_offset : Int32) -> SpkSegment? {
   let target = le_i32(data, summary_offset + 16)
   let data_type = le_i32(data, summary_offset + 28)
   if data_type != 2 || !supported_target(target) {
@@ -82,13 +82,13 @@ fn parse_de440s(data : Bytes) -> Result[SpkKernel, String] {
       return Err("kernel is missing required target \{target}")
     }
   }
-  Ok({ data, segments })
+  Ok({ data, segments, })
 }
 
 ///|
 fn SpkKernel::segment_at(
   self : SpkKernel,
-  target : Int,
+  target : Int32,
   ephemeris_time_s : Double,
 ) -> SpkSegment {
   for segment in self.segments {
@@ -104,9 +104,9 @@ fn SpkKernel::segment_at(
 ///|
 fn chebyshev_axis(
   data : Bytes,
-  record_offset : Int,
-  coefficient_count : Int,
-  axis : Int,
+  record_offset : Int32,
+  coefficient_count : Int32,
+  axis : Int32,
   x : Double,
 ) -> Double {
   let coefficient_offset = record_offset + (2 + axis * coefficient_count) * 8
@@ -125,7 +125,7 @@ fn chebyshev_axis(
 ///|
 fn SpkKernel::position(
   self : SpkKernel,
-  target : Int,
+  target : Int32,
   ephemeris_time_s : Double,
 ) -> Vector3 {
   let segment = self.segment_at(target, ephemeris_time_s)

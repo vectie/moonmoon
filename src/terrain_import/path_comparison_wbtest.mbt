@@ -27,5 +27,10 @@ test "comparison rejects overflowing cross-source deltas" {
     "ncols 1 nrows 1 xllcenter 0 yllcenter 0 cellsize 1 1e308", "sample", "Synthetic",
     "m", "Synthetic",
   ).stringify()
-  assert_true((try? compare_path_bundle(a, b, "0,0", 45.0, 0.0)) is Err(_))
+  assert_true(
+    (Ok(compare_path_bundle(a, b, "0,0", 45.0, 0.0)) catch {
+      error => Err(error)
+    })
+    is Err(_),
+  )
 }

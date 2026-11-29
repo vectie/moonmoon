@@ -143,21 +143,23 @@ fn simulate_scenario(
         "initial_energy_wh": initial_energy_wh,
         "reserve_energy_wh": reserve_energy_wh,
         "seed": seed,
-        "steps": steps.to_json(),
+        "steps": Json(steps),
       },
-      "hazard_script": steps
-      .map(step => {
-        let step_fields = object(step, "scenario step")
-        let recovery = match step_fields.get("recovery") {
-          Some(String(value)) => Json::string(value)
-          _ => Json::string("")
-        }
-        (
-          { "hazard": bool_field(step_fields, "hazard"), "recovery": recovery } :
-          Json)
-      })
-      .to_json(),
-      "trace": traces.to_json(),
+      "hazard_script": Json(
+        steps.map(step => {
+          let step_fields = object(step, "scenario step")
+          let recovery = match step_fields.get("recovery") {
+            Some(String(value)) => Json::string(value)
+            _ => Json::string("")
+          }
+          (
+            {
+              "hazard": bool_field(step_fields, "hazard"),
+              "recovery": recovery,
+            } : Json)
+        }),
+      ),
+      "trace": Json(traces),
     } : Json)
 }
 
@@ -225,23 +227,23 @@ pub fn attest(
         "scenario_id": string_field(fields, "scenario_id"),
         "kind": string_field(fields, "kind"),
         "seed": seed,
-        "steps": array_field(fields, "steps").to_json(),
+        "steps": Json(array_field(fields, "steps")),
       } : Json)
   })
   let executed_model : Json = {
     "initial_energy_wh": initial_energy_wh,
     "reserve_energy_wh": reserve_energy_wh,
-    "scenarios": executed_scenarios.to_json(),
+    "scenarios": Json(executed_scenarios),
   }
   let final_artifact : Json = {
     "contract_id": "moonmoon.scenario-evidence.v1",
     "product_id": "moonmoon",
     "operation": "simulate-mission",
     "simulation_model": executed_model,
-    "scenario_results": first.to_json(),
+    "scenario_results": Json(first),
     "deterministic_replay": true,
-    "model_limitations": limitations.to_json(),
-    "uncertainty": uncertainty.to_json(),
+    "model_limitations": Json(limitations),
+    "uncertainty": Json(uncertainty),
     "physical_deployment": false,
     "physical_readiness": false,
     "claim_ceiling": "scenario-qualified",

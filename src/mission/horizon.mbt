@@ -1,7 +1,7 @@
 ///|
 priv struct HorizonCandidate {
-  row : Int
-  col : Int
+  row : Int32
+  col : Int32
   elevation_m : Double
   distance_m : Double
   horizon_angle_deg : Double
@@ -9,7 +9,7 @@ priv struct HorizonCandidate {
 
 ///|
 priv struct RouteSolarExposure {
-  evaluated_sample_count : Int
+  evaluated_sample_count : Int32
   spherical_sunlit_hours : Double
   terrain_sunlit_hours : Double
   terrain_shadowed_hours : Double
@@ -22,8 +22,8 @@ priv struct RouteSolarExposure {
 ///|
 fn horizon_cell(
   grid : @terrain.TerrainGrid,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> @core.TerrainCell {
   grid.cells[row * grid.cols + col]
 }
@@ -63,7 +63,7 @@ fn horizon_artifact_path(route_id : String) -> String {
 }
 
 ///|
-fn horizon_sector_label(sector : Int) -> String {
+fn horizon_sector_label(sector : Int32) -> String {
   match sector {
     0 => "N"
     1 => "NE"
@@ -77,7 +77,7 @@ fn horizon_sector_label(sector : Int) -> String {
 }
 
 ///|
-fn horizon_sector(azimuth_deg : Double) -> Int {
+fn horizon_sector(azimuth_deg : Double) -> Int32 {
   let shifted = azimuth_deg + 22.5
   let sector = (shifted / 45.0).to_int()
   if sector >= 8 {
@@ -89,7 +89,7 @@ fn horizon_sector(azimuth_deg : Double) -> Int {
 
 ///|
 fn horizon_sample(
-  sector : Int,
+  sector : Int32,
   candidate : HorizonCandidate,
 ) -> HorizonAzimuthSample {
   {
@@ -105,7 +105,7 @@ fn horizon_sample(
 }
 
 ///|
-fn empty_horizon_sample(sector : Int) -> HorizonAzimuthSample {
+fn empty_horizon_sample(sector : Int32) -> HorizonAzimuthSample {
   {
     sector_id: "sector-\{sector}",
     label: horizon_sector_label(sector),
@@ -137,8 +137,8 @@ fn route_solar_exposure(
 fn route_solar_exposure_range(
   horizons : Array[HorizonAzimuthSample],
   solar_track : @lunar_ephemeris.SolarGeometryTrack,
-  sample_offset : Int,
-  requested_sample_count : Int,
+  sample_offset : Int32,
+  requested_sample_count : Int32,
 ) -> RouteSolarExposure {
   let track_sample_count = solar_track.sun_altitude_deg
     .length()

@@ -2,15 +2,16 @@
 pub type RobotQualityReportId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotQualityReport {
   report_id : RobotQualityReportId
   episode_id : RobotEpisodeId
   status : @data_core.ValidationStatus
   generated_at_ms : Int64
-  accepted_frame_count : Int
-  rejected_frame_count : Int
+  accepted_frame_count : Int32
+  rejected_frame_count : Int32
   findings : Array[@data_core.ValidationFinding]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_quality_report(
@@ -18,9 +19,9 @@ pub fn robot_quality_report(
   episode_id : RobotEpisodeId,
   status : @data_core.ValidationStatus,
   generated_at_ms : Int64,
-  accepted_frame_count : Int,
-  rejected_frame_count : Int,
-  findings? : Array[@data_core.ValidationFinding] = [],
+  accepted_frame_count : Int32,
+  rejected_frame_count : Int32,
+  findings~ : Array[@data_core.ValidationFinding] = [],
 ) -> RobotQualityReport {
   {
     report_id,

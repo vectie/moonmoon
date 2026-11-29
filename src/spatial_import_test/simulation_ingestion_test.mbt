@@ -8,7 +8,7 @@ fn fixture() -> String raise {
 ///|
 fn ingest(
   text : String,
-  parent? : String = "sha256:29ba21e38344f5e9cfcb47953c19b9a8e9023995fbba8951a9a5972e8f069c06",
+  parent~ : String = "sha256:29ba21e38344f5e9cfcb47953c19b9a8e9023995fbba8951a9a5972e8f069c06",
 ) -> Result[
   @spatial_import.SimulationSpatialInput,
   @spatial_import.SimulationImportIssue,

@@ -1,21 +1,24 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum HazardClass {
   Clear
   Caution
   Blocked
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TerrainGrid {
   tile_id : String
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
   cell_size_m : Double
   source_manifest : TerrainSourceManifest
   cells : Array[@core.TerrainCell]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TerrainMetrics {
   min_elevation_m : Double
   max_elevation_m : Double
@@ -26,23 +29,25 @@ pub(all) struct TerrainMetrics {
   hazard_reason : String
   provenance : @core.Provenance
   uncertainty : @core.Uncertainty
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum TerrainFixtureValidationStatus {
   Verified
   FingerprintMismatch
   MissingFingerprint
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TerrainFixtureValidation {
   dataset_id : @core.DatasetId
   expected_fingerprint : String
   actual_fingerprint : String
   status : TerrainFixtureValidationStatus
   note : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn hazard_label(hazard : HazardClass) -> String {
@@ -74,7 +79,7 @@ fn abs_double(value : Double) -> Double {
 }
 
 ///|
-fn cell_at(grid : TerrainGrid, row : Int, col : Int) -> @core.TerrainCell? {
+fn cell_at(grid : TerrainGrid, row : Int32, col : Int32) -> @core.TerrainCell? {
   if row < 0 || col < 0 || row >= grid.rows || col >= grid.cols {
     None
   } else {
@@ -256,7 +261,7 @@ pub fn first_trusted_square_fixture_markdown() -> String {
 
 ///|
 pub fn render_grid_json(grid : TerrainGrid) -> Json {
-  grid.to_json()
+  Json(grid)
 }
 
 ///|

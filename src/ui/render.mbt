@@ -72,7 +72,7 @@ pub fn first_trusted_square_markdown() -> String {
 
 ///|
 pub fn render_json(view : TrustedSquareViewModel) -> Json {
-  view.to_json()
+  Json(view)
 }
 
 ///|

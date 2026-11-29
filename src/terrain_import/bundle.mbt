@@ -55,7 +55,7 @@ fn grid_bundle(
       "x": x,
       "y": y,
       "elevation_m": match value {
-        Some(v) => v.to_json()
+        Some(v) => Json(v)
         None => Json::null()
       },
     })
@@ -80,11 +80,11 @@ fn grid_bundle(
     "sample_count": count,
     "nodata_count": grid.values.length() - count,
     "minimum_elevation_m": match min {
-      Some(v) => v.to_json()
+      Some(v) => Json(v)
       None => Json::null()
     },
     "maximum_elevation_m": match max {
-      Some(v) => v.to_json()
+      Some(v) => Json(v)
       None => Json::null()
     },
     "source_note": source_note,

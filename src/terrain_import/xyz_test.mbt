@@ -26,35 +26,37 @@ fn rejects_xyz(text : String, specification : String) -> Unit raise {
 test "XYZ intake maps unordered observations and preserves both raw inputs" {
   let csv = "x,y,elevation_m\r\n120,220,6\r\n100,200,-9999\r\n110,210,0\r\n"
   let bundle = @terrain_import.import_xyz_bundle(csv, xyz_spec)
-  assert_eq(xyz_value(bundle, "source_text"), csv.to_json())
-  assert_eq(xyz_value(bundle, "grid_specification_text"), xyz_spec.to_json())
+  assert_eq(xyz_value(bundle, "source_text"), Json(csv))
+  assert_eq(xyz_value(bundle, "grid_specification_text"), Json(xyz_spec))
   assert_eq(
     xyz_value(bundle, "contract_id"),
-    "moonmoon.terrain-xyz-import.v1".to_json(),
+    Json("moonmoon.terrain-xyz-import.v1"),
   )
   assert_eq(
     xyz_value(bundle, "terrain_csv"),
-    "tile_id,row,col,elevation_m\npoints,0,2,6\npoints,1,1,0\npoints,2,0,-9999\n".to_json(),
+    Json(
+      "tile_id,row,col,elevation_m\npoints,0,2,6\npoints,1,1,0\npoints,2,0,-9999\n",
+    ),
   )
-  assert_eq(xyz_value(bundle, "sample_count"), (3).to_json())
-  assert_eq(xyz_value(bundle, "nodata_count"), (6).to_json())
+  assert_eq(xyz_value(bundle, "sample_count"), Json(3))
+  assert_eq(xyz_value(bundle, "nodata_count"), Json(6))
   assert_eq(xyz_value(bundle, "nodata_value"), Json::null())
-  assert_eq(xyz_value(bundle, "minimum_elevation_m"), (-9999).to_json())
-  assert_eq(xyz_value(bundle, "physical_readiness"), false.to_json())
+  assert_eq(xyz_value(bundle, "minimum_elevation_m"), Json(-9999))
+  assert_eq(xyz_value(bundle, "physical_readiness"), Json(false))
   assert_eq(@terrain_import.reopen_bundle(bundle.stringify(indent=2)), bundle)
 }
 
 ///|
 test "XYZ empty coverage keeps the explicitly declared extent" {
   let bundle = @terrain_import.import_xyz_bundle("x,y,elevation_m\n", xyz_spec)
-  assert_eq(xyz_value(bundle, "rows"), (3).to_json())
-  assert_eq(xyz_value(bundle, "cols"), (3).to_json())
-  assert_eq(xyz_value(bundle, "sample_count"), (0).to_json())
-  assert_eq(xyz_value(bundle, "nodata_count"), (9).to_json())
+  assert_eq(xyz_value(bundle, "rows"), Json(3))
+  assert_eq(xyz_value(bundle, "cols"), Json(3))
+  assert_eq(xyz_value(bundle, "sample_count"), Json(0))
+  assert_eq(xyz_value(bundle, "nodata_count"), Json(9))
   assert_eq(xyz_value(bundle, "minimum_elevation_m"), Json::null())
   assert_eq(
     xyz_value(bundle, "terrain_csv"),
-    "tile_id,row,col,elevation_m\n".to_json(),
+    Json("tile_id,row,col,elevation_m\n"),
   )
 }
 
@@ -69,7 +71,7 @@ test "XYZ coordinate tolerance handles decimal notation without interpolation" {
   )
   assert_eq(
     xyz_value(bundle, "terrain_csv"),
-    "tile_id,row,col,elevation_m\npoints,0,2,100\npoints,2,0,-2\n".to_json(),
+    Json("tile_id,row,col,elevation_m\npoints,0,2,100\npoints,2,0,-2\n"),
   )
   rejects_xyz("x,y,elevation_m\n0.1000001,-0.2,2\n", spec)
 }
@@ -126,11 +128,11 @@ test "XYZ downstream analysis and routing retain complete source identity" {
   assert_eq(xyz_value(analysis, "source_bundle"), source)
   assert_eq(
     xyz_value(xyz_value(analysis, "grid_summary"), "estimated_cells"),
-    (1).to_json(),
+    Json(1),
   )
   assert_eq(
     xyz_value(xyz_value(analysis, "profile_summary"), "known_segments"),
-    (2).to_json(),
+    Json(2),
   )
   let route = @terrain_import.route_bundle(
     source.stringify(),
@@ -142,14 +144,14 @@ test "XYZ downstream analysis and routing retain complete source identity" {
     0.0,
   )
   assert_eq(xyz_value(route, "source_bundle"), source)
-  assert_eq(xyz_value(route, "status"), "candidate-found".to_json())
+  assert_eq(xyz_value(route, "status"), Json("candidate-found"))
   let waypoints = @terrain_import.route_waypoints_bundle(
     source.stringify(),
     "row,col\n2,0\n0,2\n",
     30.0,
     0.0,
   )
-  assert_eq(xyz_value(waypoints, "route_complete"), true.to_json())
+  assert_eq(xyz_value(waypoints, "route_complete"), Json(true))
 }
 
 ///|
@@ -164,11 +166,11 @@ test "XYZ missing cells remain unknown in analysis and waypoint outputs" {
   )
   assert_eq(
     xyz_value(xyz_value(analysis, "profile_summary"), "known_segments"),
-    (0).to_json(),
+    Json(0),
   )
   assert_eq(
     xyz_value(xyz_value(analysis, "profile_summary"), "unknown_segments"),
-    (2).to_json(),
+    Json(2),
   )
   let waypoints = @terrain_import.route_waypoints_bundle(
     source.stringify(),
@@ -176,7 +178,7 @@ test "XYZ missing cells remain unknown in analysis and waypoint outputs" {
     30.0,
     0.0,
   )
-  assert_eq(xyz_value(waypoints, "route_complete"), false.to_json())
+  assert_eq(xyz_value(waypoints, "route_complete"), Json(false))
 }
 
 ///|
@@ -184,16 +186,16 @@ test "XYZ reopen rejects altered source declaration metadata and samples" {
   let source = @terrain_import.import_xyz_bundle(xyz_plane, xyz_spec)
   for
     (key, replacement) in [
-      ("source_text", (xyz_plane + "100,200,7\n").to_json()),
+      ("source_text", Json(xyz_plane + "100,200,7\n")),
       (
         "grid_specification_text",
-        xyz_spec.replace(old="\"rows\":3", new="\"rows\":4").to_json(),
+        Json(xyz_spec.replace(old="\"rows\":3", new="\"rows\":4")),
       ),
-      ("grid_specification_digest", "sha256:changed".to_json()),
-      ("source_digest", "sha256:changed".to_json()),
-      ("terrain_csv", "wrong".to_json()),
-      ("sample_count", (8).to_json()),
-      ("physical_readiness", true.to_json()),
+      ("grid_specification_digest", Json("sha256:changed")),
+      ("source_digest", Json("sha256:changed")),
+      ("terrain_csv", Json("wrong")),
+      ("sample_count", Json(8)),
+      ("physical_readiness", Json(true)),
     ] {
     let changed = @json.parse(source.stringify())
     guard changed is Object(fields) else { abort("Expected object") }

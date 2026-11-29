@@ -1,8 +1,7 @@
 ///|
 #warnings("-alert_unstable")
 test "mission run controls retain comparison Book and honest native progress" {
-  let page = @rabbita.static_cell(mission_study_panel())
-  let html = @rabbita.render_to_string(page)
+  let html = mission_study_panel().render_to_string()
   assert_true(html.contains("Run digital mission"))
   assert_true(html.contains("Cancel native run"))
   assert_true(html.contains("Reconnect to retained run"))

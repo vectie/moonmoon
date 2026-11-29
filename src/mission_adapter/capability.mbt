@@ -178,7 +178,7 @@ fn add_required_issue(
 }
 
 ///|
-fn claim_rank(value : String) -> Int? {
+fn claim_rank(value : String) -> Int32? {
   match value {
     "" => Some(0)
     "observation" => Some(0)

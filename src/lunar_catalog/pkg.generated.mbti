@@ -23,6 +23,7 @@ pub fn materialize_first_trusted_square_catalog(String, Int64) -> Result[FirstTr
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CatalogedLunarDataset {
   artifact : @data_core.ArtifactRef
   dataset_id : String
@@ -31,50 +32,53 @@ pub(all) struct CatalogedLunarDataset {
   authority : String
   source_url : String
   source_ids : Array[String]
-  data_ref_count : Int
+  data_ref_count : Int32
   data_ref_uris : Array[String]
   coverage : @lunar_data.LunarCoverage
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CatalogedLunarSource {
   artifact : @data_core.ArtifactRef
   source_id : String
   authority : String
   label : String
   source_url : String
-  source_ref_count : Int
+  source_ref_count : Int32
   source_ref_uris : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CatalogedLunarValidation {
   artifact : @data_core.ArtifactRef
   validation_status : @data_core.ValidationStatus
   ready : Bool
-  finding_count : Int
-  blocker_count : Int
-  warning_count : Int
+  finding_count : Int32
+  blocker_count : Int32
+  warning_count : Int32
   summary : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct FirstTrustedSquareCatalogIngest {
   materialization : FirstTrustedSquareCatalogMaterialization
   sources : Array[CatalogedLunarSource]
   datasets : Array[CatalogedLunarDataset]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct FirstTrustedSquareCatalogMaterialization {
   root : String
   catalog_path : String
   validation_report_path : String
-  source_count : Int
-  dataset_count : Int
-  catalog_entry_count : Int
+  source_count : Int32
+  dataset_count : Int32
+  catalog_entry_count : Int32
   validation_status : @data_core.ValidationStatus
-  blocker_count : Int
-  warning_count : Int
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+  blocker_count : Int32
+  warning_count : Int32
+}
 
 // Type aliases
 
 // Traits
-

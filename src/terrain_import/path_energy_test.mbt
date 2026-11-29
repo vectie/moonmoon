@@ -16,7 +16,7 @@ fn energy_assumptions() -> Json {
 ///|
 fn energy_with(name : String, value : Json) -> String {
   let config = energy_assumptions()
-  guard config is Object(fields)
+  guard! config is Object(fields)
   fields[name] = value
   config.stringify()
 }
@@ -42,8 +42,8 @@ test "path energy sums drive ascent auxiliary and locates reserve shortfall" {
   let source = bundle(energy_grid)
   let config = energy_assumptions().stringify()
   let result = @terrain_import.path_energy_bundle(source, energy_path, config)
-  assert_eq(field(result, "status"), "below-reserve".to_json())
-  assert_eq(field(result, "coverage_complete"), true.to_json())
+  assert_eq(field(result, "status"), Json("below-reserve"))
+  assert_eq(field(result, "coverage_complete"), Json(true))
   assert_eq(num(result, "geometric_travel_time_s"), 20.0)
   assert_eq(num(field(result, "observed_segments"), "drive_wh"), 20.0)
   assert_eq(num(field(result, "observed_segments"), "ascent_wh"), 20.0)
@@ -55,10 +55,10 @@ test "path energy sums drive ascent auxiliary and locates reserve shortfall" {
   assert_eq(field(result, "first_known_prefix_insufficient_step"), Json::null())
   assert_eq(num(at(result, "segments", 1), "segment_consumption_wh"), 31.0)
   assert_eq(num(at(result, "segments", 2), "segment_consumption_wh"), 11.0)
-  assert_eq(field(result, "assumptions_text"), config.to_json())
-  assert_eq(field(result, "input_path_text"), energy_path.to_json())
-  assert_eq(field(result, "grade_screening"), "within-threshold".to_json())
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "assumptions_text"), Json(config))
+  assert_eq(field(result, "input_path_text"), Json(energy_path))
+  assert_eq(field(result, "grade_screening"), Json("within-threshold"))
+  assert_eq(field(result, "physical_readiness"), Json(false))
   assert_eq(
     result,
     @terrain_import.path_energy_bundle(source, energy_path, config),
@@ -71,15 +71,15 @@ test "negative battery is retained and changing speed only changes declared auxi
   let depleted = @terrain_import.path_energy_bundle(
     source,
     energy_path,
-    energy_with("initial_energy_wh", (20).to_json()),
+    energy_with("initial_energy_wh", Json(20)),
   )
-  assert_eq(field(depleted, "status"), "insufficient-energy".to_json())
+  assert_eq(field(depleted, "status"), Json("insufficient-energy"))
   assert_eq(num(field(depleted, "summary"), "remaining_energy_wh"), -22.0)
   assert_eq(num(depleted, "first_known_prefix_insufficient_step"), 1.0)
   let faster = @terrain_import.path_energy_bundle(
     source,
     energy_path,
-    energy_with("cruise_speed_mps", (2).to_json()),
+    energy_with("cruise_speed_mps", Json(2)),
   )
   assert_eq(num(faster, "geometric_travel_time_s"), 10.0)
   assert_eq(num(field(faster, "summary"), "consumption_wh"), 41.0)
@@ -102,15 +102,15 @@ test "reverse path has no descent energy credit and grade screening remains sepa
   let down = @terrain_import.path_energy_bundle(
     source,
     "0,2\n0,1\n0,0",
-    energy_with("max_grade_deg", (20).to_json()),
+    energy_with("max_grade_deg", Json(20)),
   )
   assert_eq(num(field(up, "summary"), "consumption_wh"), 62.0)
   assert_eq(num(field(down, "summary"), "consumption_wh"), 22.0)
-  assert_eq(field(down, "status"), "within-declared-budget".to_json())
-  assert_eq(field(down, "grade_screening"), "exceeded".to_json())
+  assert_eq(field(down, "status"), Json("within-declared-budget"))
+  assert_eq(field(down, "grade_screening"), Json("exceeded"))
   assert_eq(
     field(at(down, "segments", 1), "segment_status"),
-    "grade-exceeded".to_json(),
+    Json("grade-exceeded"),
   )
 }
 
@@ -122,9 +122,9 @@ test "energy gap withholds downstream balance while disconnected known energy is
   let result = @terrain_import.path_energy_bundle(
     source,
     "0,0\n0,1\n0,2\n0,3\n0,4",
-    energy_with("reserve_wh", (0).to_json()),
+    energy_with("reserve_wh", Json(0)),
   )
-  assert_eq(field(result, "status"), "incomplete-coverage".to_json())
+  assert_eq(field(result, "status"), Json("incomplete-coverage"))
   assert_eq(field(result, "summary"), Json::null())
   assert_eq(num(result, "geometric_travel_time_s"), 40.0)
   assert_eq(num(field(result, "observed_segments"), "consumption_wh"), 42.0)
@@ -151,16 +151,16 @@ test "known energy alone proves insufficiency across gaps without invented cross
   let result = @terrain_import.path_energy_bundle(
     source,
     path,
-    energy_with("initial_energy_wh", (40).to_json()),
+    energy_with("initial_energy_wh", Json(40)),
   )
-  assert_eq(field(result, "status"), "insufficient-energy".to_json())
-  assert_eq(field(result, "coverage_complete"), false.to_json())
+  assert_eq(field(result, "status"), Json("insufficient-energy"))
+  assert_eq(field(result, "coverage_complete"), Json(false))
   assert_eq(field(result, "summary"), Json::null())
   assert_eq(field(result, "first_known_prefix_insufficient_step"), Json::null())
   let prefix = @terrain_import.path_energy_bundle(
     source,
     path,
-    energy_with("initial_energy_wh", (10).to_json()),
+    energy_with("initial_energy_wh", Json(10)),
   )
   assert_eq(num(prefix, "first_known_prefix_insufficient_step"), 1.0)
 }
@@ -171,9 +171,9 @@ test "stationary points no dwell and exact reserve equality are explicit" {
   let stationary = @terrain_import.path_energy_bundle(
     source,
     "0,0\n0,0",
-    energy_with("reserve_wh", (50).to_json()),
+    energy_with("reserve_wh", Json(50)),
   )
-  assert_eq(field(stationary, "status"), "within-declared-budget".to_json())
+  assert_eq(field(stationary, "status"), Json("within-declared-budget"))
   assert_eq(num(field(stationary, "summary"), "consumption_wh"), 0.0)
   assert_eq(num(field(stationary, "summary"), "reserve_margin_wh"), 0.0)
   assert_eq(num(stationary, "geometric_travel_time_s"), 0.0)
@@ -184,43 +184,43 @@ test "stationary points no dwell and exact reserve equality are explicit" {
   let below = @terrain_import.path_energy_bundle(
     source,
     "0,0",
-    energy_with("reserve_wh", (51).to_json()),
+    energy_with("reserve_wh", Json(51)),
   )
-  assert_eq(field(below, "status"), "below-reserve".to_json())
+  assert_eq(field(below, "status"), Json("below-reserve"))
   assert_eq(num(below, "first_known_prefix_below_reserve_step"), 0.0)
   let unknown = @terrain_import.path_energy_bundle(
     bundle("ncols 1 nrows 1 xllcenter 0 yllcenter 0 cellsize 10 -9999"),
     "0,0",
     energy_assumptions().stringify(),
   )
-  assert_eq(field(unknown, "status"), "incomplete-coverage".to_json())
+  assert_eq(field(unknown, "status"), Json("incomplete-coverage"))
   assert_eq(field(unknown, "summary"), Json::null())
   let zero_rates = energy_assumptions()
-  guard zero_rates is Object(zero_fields)
+  guard! zero_rates is Object(zero_fields)
   for
     name in [
       "drive_wh_per_m", "ascent_wh_per_m", "auxiliary_power_w", "initial_energy_wh",
       "reserve_wh",
     ] {
-    zero_fields[name] = (0).to_json()
+    zero_fields[name] = Json(0)
   }
   let free_model = @terrain_import.path_energy_bundle(
     source,
     energy_path,
     zero_rates.stringify(),
   )
-  assert_eq(field(free_model, "status"), "within-declared-budget".to_json())
+  assert_eq(field(free_model, "status"), Json("within-declared-budget"))
   assert_eq(num(field(free_model, "summary"), "consumption_wh"), 0.0)
   let exact = energy_assumptions()
-  guard exact is Object(exact_fields)
-  exact_fields["initial_energy_wh"] = (42).to_json()
-  exact_fields["reserve_wh"] = (0).to_json()
+  guard! exact is Object(exact_fields)
+  exact_fields["initial_energy_wh"] = Json(42)
+  exact_fields["reserve_wh"] = Json(0)
   let equality = @terrain_import.path_energy_bundle(
     source,
     energy_path,
     exact.stringify(),
   )
-  assert_eq(field(equality, "status"), "within-declared-budget".to_json())
+  assert_eq(field(equality, "status"), Json("within-declared-budget"))
   assert_eq(num(field(equality, "summary"), "remaining_energy_wh"), 0.0)
 }
 
@@ -228,15 +228,15 @@ test "stationary points no dwell and exact reserve equality are explicit" {
 test "energy directly consumes existing route export without changing the path" {
   let source = bundle(detour)
   let route = @terrain_import.route_bundle(source, 2, 0, 2, 6, 20.0, 4.0)
-  guard field(route, "path_cells_text") is String(path)
+  guard! field(route, "path_cells_text") is String(path)
   let result = @terrain_import.path_energy_bundle(
     source,
     path,
     energy_assumptions().stringify(),
   )
-  assert_eq(field(result, "path_cells_text"), path.to_json())
+  assert_eq(field(result, "path_cells_text"), Json(path))
   assert_eq(num(field(result, "summary"), "consumption_wh"), 110.0)
-  assert_eq(field(result, "status"), "insufficient-energy".to_json())
+  assert_eq(field(result, "status"), Json("insufficient-energy"))
   assert_eq(num(result, "first_known_prefix_insufficient_step"), 5.0)
 }
 
@@ -248,17 +248,17 @@ test "energy rejects malformed incomplete misspelled negative and impossible ass
       "invalid",
       "{}",
       "[]",
-      energy_with("cruise_speed_mps", (0).to_json()),
-      energy_with("reserve_wh", (-1).to_json()),
-      energy_with("drive_wh_per_m", (-1).to_json()),
-      energy_with("ascent_wh_per_m", (-1).to_json()),
-      energy_with("initial_energy_wh", (-1).to_json()),
-      energy_with("auxiliary_power_w", (-1).to_json()),
-      energy_with("max_grade_deg", (90).to_json()),
-      energy_with("drive_wh_per_meter", (1).to_json()),
-      energy_with("drive_wh_per_m", "1".to_json()),
-      energy_with("assumption_note", "".to_json()),
-      energy_with("contract_id", "v2".to_json()),
+      energy_with("cruise_speed_mps", Json(0)),
+      energy_with("reserve_wh", Json(-1)),
+      energy_with("drive_wh_per_m", Json(-1)),
+      energy_with("ascent_wh_per_m", Json(-1)),
+      energy_with("initial_energy_wh", Json(-1)),
+      energy_with("auxiliary_power_w", Json(-1)),
+      energy_with("max_grade_deg", Json(90)),
+      energy_with("drive_wh_per_meter", Json(1)),
+      energy_with("drive_wh_per_m", Json("1")),
+      energy_with("assumption_note", Json("")),
+      energy_with("contract_id", Json("v2")),
     ] {
     assert_true(energy_rejects(source, energy_path, config))
   }
@@ -269,9 +269,9 @@ test "energy rejects overflow and detected time or rate underflow" {
   let source = bundle(energy_grid)
   for
     config in [
-      energy_with("drive_wh_per_m", 1.0e308.to_json()),
-      energy_with("ascent_wh_per_m", 1.0e308.to_json()),
-      energy_with("cruise_speed_mps", 1.0e-308.to_json()),
+      energy_with("drive_wh_per_m", Json(1.0e308)),
+      energy_with("ascent_wh_per_m", Json(1.0e308)),
+      energy_with("cruise_speed_mps", Json(1.0e-308)),
     ] {
     assert_true(energy_rejects(source, energy_path, config))
   }
@@ -282,14 +282,14 @@ test "energy rejects overflow and detected time or rate underflow" {
     energy_rejects(
       tiny,
       "0,0\n0,1",
-      energy_with("cruise_speed_mps", 1.0e308.to_json()),
+      energy_with("cruise_speed_mps", Json(1.0e308)),
     ),
   )
   assert_true(
     energy_rejects(
       tiny,
       "0,0\n0,1",
-      energy_with("drive_wh_per_m", 1.0e-200.to_json()),
+      energy_with("drive_wh_per_m", Json(1.0e-200)),
     ),
   )
 }
@@ -304,10 +304,10 @@ test "energy rejects skipped path tampered source and degree grid before estimat
   ).stringify()
   assert_true(energy_rejects(degrees, energy_path, config))
   let changed = @json.parse(source)
-  guard changed is Object(fields)
-  fields["coordinate_frame"] = "Tampered".to_json()
+  guard! changed is Object(fields)
+  fields["coordinate_frame"] = Json("Tampered")
   // Frame is declaration-bound and recomputation permits a changed declaration;
   // alter a derived field instead to verify integrity rejection.
-  fields["sample_count"] = (999).to_json()
+  fields["sample_count"] = Json(999)
   assert_true(energy_rejects(changed.stringify(), energy_path, config))
 }

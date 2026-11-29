@@ -1,11 +1,12 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RouteMissionWindowCandidate {
   route_id : String
   route_label : String
   time_start_utc : String
   time_end_utc : String
-  sample_offset : Int
-  window_hours : Int
+  sample_offset : Int32
+  window_hours : Int32
   spherical_sunlit_hours : Double
   terrain_sunlit_hours : Double
   terrain_shadowed_hours : Double
@@ -16,24 +17,25 @@ pub(all) struct RouteMissionWindowCandidate {
   meets_illumination_constraint : Bool
   decision : TraverseDecision
   reasons : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionWindowSearchEvidence {
   evidence_id : String
   site_id : String
   selected_route_id : String
-  selected_candidate_index : Int
+  selected_candidate_index : Int32
   source_path : String
   orientation_source_path : String
   search_start_utc : String
   search_end_utc : String
-  window_hours : Int
-  stride_hours : Int
-  windows_per_route : Int
+  window_hours : Int32
+  stride_hours : Int32
+  windows_per_route : Int32
   generated_by : String
   candidates : Array[RouteMissionWindowCandidate]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn mission_window_iso_timestamp(unix_seconds : Int64) -> String {
@@ -49,8 +51,8 @@ fn mission_window_candidate(
   route : RouteCandidate,
   exposure : RouteSolarExposure,
   search_start_unix_s : Int64,
-  sample_offset : Int,
-  window_hours : Int,
+  sample_offset : Int32,
+  window_hours : Int32,
   constraint : IlluminationConstraint,
 ) -> RouteMissionWindowCandidate {
   let enough_sunlight = exposure.terrain_sunlit_hours >=
@@ -78,11 +80,10 @@ fn mission_window_candidate(
     route_id: route.route_id,
     route_label: route.label,
     time_start_utc: mission_window_iso_timestamp(
-      search_start_unix_s + Int64::from_int(sample_offset) * 3600L,
+      search_start_unix_s + sample_offset.to_int64() * 3600L,
     ),
     time_end_utc: mission_window_iso_timestamp(
-      search_start_unix_s +
-      Int64::from_int(sample_offset + window_hours) * 3600L,
+      search_start_unix_s + (sample_offset + window_hours).to_int64() * 3600L,
     ),
     sample_offset,
     window_hours,
@@ -131,8 +132,8 @@ fn best_route_mission_window(
   route : RouteCandidate,
   solar_track : @lunar_ephemeris.SolarGeometryTrack,
   search_start_unix_s : Int64,
-  window_hours : Int,
-  stride_hours : Int,
+  window_hours : Int32,
+  stride_hours : Int32,
   constraint : IlluminationConstraint,
 ) -> RouteMissionWindowCandidate {
   let horizons = route.illumination.local_horizon.azimuth_samples
@@ -167,8 +168,8 @@ pub fn rank_route_mission_windows(
   routes : Array[RouteCandidate],
   solar_track : @lunar_ephemeris.SolarGeometryTrack,
   search_start_unix_s : Int64,
-  window_hours : Int,
-  stride_hours : Int,
+  window_hours : Int32,
+  stride_hours : Int32,
   source_path : String,
   orientation_source_path : String,
   constraint : IlluminationConstraint,
@@ -209,7 +210,7 @@ pub fn rank_route_mission_windows(
     orientation_source_path,
     search_start_utc: mission_window_iso_timestamp(search_start_unix_s),
     search_end_utc: mission_window_iso_timestamp(
-      search_start_unix_s + Int64::from_int(sample_count) * 3600L,
+      search_start_unix_s + sample_count.to_int64() * 3600L,
     ),
     window_hours,
     stride_hours,

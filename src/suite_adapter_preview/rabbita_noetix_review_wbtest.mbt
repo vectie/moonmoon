@@ -4,7 +4,7 @@ fn fixture_vec3(
   y : Double,
   z : Double,
 ) -> SuiteAdapterLiveNoetixVec3 {
-  { x, y, z }
+  { x, y, z, }
 }
 
 ///|
@@ -45,7 +45,7 @@ fn fixture_motion_sample(phase : Double) -> SuiteAdapterAuthoredMotionSample {
 
 ///|
 fn fixture_contact_frame(
-  frame_index : Int,
+  frame_index : Int32,
   phase : Double,
   time_s : Double,
 ) -> SuiteAdapterLiveNoetixContactFrame {
@@ -136,7 +136,7 @@ fn fixture_contact_frame(
 
 ///|
 fn fixture_motor_frame(
-  frame_index : Int,
+  frame_index : Int32,
   phase_start : Double,
   phase_end : Double,
   time_s : Double,
@@ -239,7 +239,7 @@ fn fixture_live_contract() -> SuiteAdapterLiveNoetixContract {
           position_rad: 0.0,
         },
       ],
-      joint_curve_params: [{ name: "fixture_curve", value: 1.0 }],
+      joint_curve_params: [{ name: "fixture_curve", value: 1.0, }],
       authored_joint_samples: [
         fixture_joint_sample(0.0),
         fixture_joint_sample(0.5),
@@ -346,7 +346,7 @@ test "Rabbita Noetix evidence feeds compiled Moonphys review" {
 test "MoonRobo live contract JSON ingestion builds suite payload explicitly" {
   let payload = try
     moonrobo_noetix_suite_adapter_payload_from_live_json(
-      fixture_live_contract().to_json(),
+      Json(fixture_live_contract()),
     )
   catch {
     _ => {
@@ -397,10 +397,10 @@ test "MoonRobo live contract JSON ingestion builds suite payload explicitly" {
 ///|
 test "MoonRobo live contract JSON text ingestion reports blockers" {
   let blocked = fixture_live_contract()
-  let blocked = { ..blocked, target_payload_type: "wrong.Payload" }
+  let blocked = { ..blocked, target_payload_type: "wrong.Payload", }
   let payload = try
     moonrobo_noetix_suite_adapter_payload_from_live_json_text(
-      blocked.to_json().stringify(),
+      Json(blocked).stringify(),
     )
   catch {
     _ => {

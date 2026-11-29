@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarEphemerisWindow {
   window_id : String
   source_id : String
@@ -9,7 +10,7 @@ pub(all) struct LunarEphemerisWindow {
   time_basis : String
   review_status : LunarReviewStatus
   notes : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn observer_timeline_path() -> String {

@@ -18,7 +18,7 @@ fn revision_cell(value : Double?) -> String {
 fn apply_revision_edits(
   grid : AsciiGrid,
   text : String,
-) -> (Int, String) raise ImportError {
+) -> (Int32, String) raise ImportError {
   need(text.length() <= 262144, "Revision CSV exceeds 256 KiB character limit")
   let lines = text.split("\n").collect()
   need(
@@ -40,7 +40,7 @@ fn apply_revision_edits(
     let fields = line.split(",").map(v => v.trim().to_owned()).collect()
     let label = "Revision CSV line " + (i + 1).to_string()
     need(fields.length() == 4, label + " needs four fields")
-    fn index(text : String, size : Int) -> Int raise ImportError {
+    fn index(text : String, size : Int32) -> Int32 raise ImportError {
       let value = @string.parse_int(text) catch {
         _ => raise InvalidRaster(label + " needs integer row and column")
       }
@@ -153,26 +153,26 @@ fn build_revision_bundle(
     guard current is Object(fields) else {
       raise InvalidRaster("Invalid internal terrain revision")
     }
-    fields["contract_id"] = "moonmoon.terrain-revision.v1".to_json()
-    fields["format"] = "declared-cell-revisions".to_json()
+    fields["contract_id"] = Json("moonmoon.terrain-revision.v1")
+    fields["format"] = Json("declared-cell-revisions")
     fields["nodata_value"] = Json::null()
-    fields["nodata_declared"] = false.to_json()
+    fields["nodata_declared"] = Json(false)
     fields["base_source_bundle"] = base
-    fields["base_source_bundle_digest"] = base_digest.to_json()
-    fields["parent_bundle_digest"] = parent_digest.to_json()
-    fields["revisions"] = history.copy().to_json()
-    fields["revision_count"] = history.length().to_json()
-    fields["changed_cells_in_revision"] = changed.to_json()
-    fields["changed_cells_in_history"] = total_changes.to_json()
-    fields["changes_csv"] = changes_csv.to_json()
-    fields["changes_csv_digest"] = digest(changes_csv).to_json()
-    fields["limitations"] = [
+    fields["base_source_bundle_digest"] = Json(base_digest)
+    fields["parent_bundle_digest"] = Json(parent_digest)
+    fields["revisions"] = Json(history.copy())
+    fields["revision_count"] = Json(history.length())
+    fields["changed_cells_in_revision"] = Json(changed)
+    fields["changed_cells_in_history"] = Json(total_changes)
+    fields["changes_csv"] = Json(changes_csv)
+    fields["changes_csv_digest"] = Json(digest(changes_csv))
+    fields["limitations"] = Json([
       "Original inputs and caller-declared revisions are retained; no measurement or terrain truth is authenticated.",
       "A numeric revision is a caller-declared value in metres, not a validated observation. Unknown cells remain absent from terrain CSV.",
       "Source frame, extent, cell geometry and units are unchanged. No reprojection, interpolation or vertical conversion is performed.",
       "Each CSV checks expected previous values. Revision reasons are user declarations, not independent review or approval.",
       "No mission acceptance, robot suitability or physical authority.",
-    ].to_json()
+    ])
   }
   need(
     current.stringify(indent=2).length() + 1 <= 4194304,

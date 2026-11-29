@@ -1,28 +1,32 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum TerrainSourceTrust {
   Authoritative
   CuratedFixture
   DerivedProduct
   Experimental
   UnknownTrust
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum TerrainSourceReviewStatus {
   AcceptedForSoftwareProof
   NeedsSourceUpgrade
   NeedsHumanReview
   Rejected
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum TerrainSourceChecksumKind {
   InlineFixtureFingerprint
   Sha256
   UnknownChecksumKind
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TerrainSourceManifest {
   dataset_id : @core.DatasetId
   title : String
@@ -41,7 +45,7 @@ pub(all) struct TerrainSourceManifest {
   citation : String
   review_status : TerrainSourceReviewStatus
   notes : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn review_status_from_lunar(

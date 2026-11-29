@@ -5,7 +5,7 @@ fn visibility_svg(
   end_z : Double,
   distance : Double,
   status : String,
-  unknown : Int,
+  unknown : Int32,
 ) -> String raise ImportError {
   let mut low = start_z.min(end_z)
   let mut high = start_z.max(end_z)

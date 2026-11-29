@@ -2,31 +2,33 @@
 pub type CatalogId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CatalogEntry {
   artifact_kind : String
   artifact_id : ArtifactId
   manifest_path : String
   status : DataStatus
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DataCatalog {
   catalog_id : CatalogId
   root : String
   generated_at_ms : Int64
   entries : Array[CatalogEntry]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn catalog_entry(
   artifact_kind : String,
   artifact_id : ArtifactId,
   manifest_path : String,
-  status? : DataStatus = UnknownStatus,
-  summary? : String = "",
+  status~ : DataStatus = UnknownStatus,
+  summary~ : String = "",
 ) -> CatalogEntry {
-  { artifact_kind, artifact_id, manifest_path, status, summary }
+  { artifact_kind, artifact_id, manifest_path, status, summary, }
 }
 
 ///|
@@ -34,9 +36,9 @@ pub fn data_catalog(
   root : String,
   generated_at_ms : Int64,
   entries : Array[CatalogEntry],
-  catalog_id? : CatalogId = "data-catalog-v1",
+  catalog_id~ : CatalogId = "data-catalog-v1",
 ) -> DataCatalog {
-  { catalog_id, root, generated_at_ms, entries }
+  { catalog_id, root, generated_at_ms, entries, }
 }
 
 ///|

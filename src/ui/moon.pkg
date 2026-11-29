@@ -6,5 +6,4 @@ import {
   "vectie/moonmoon/src/site",
   "vectie/moonmoon/src/site_catalog",
   "vectie/moonmoon/src/terrain",
-  "moonbitlang/core/json",
 }

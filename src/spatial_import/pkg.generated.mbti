@@ -3,6 +3,7 @@ package "vectie/moonmoon/src/spatial_import"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitlang/core/json",
 }
 
 // Values
@@ -11,11 +12,13 @@ pub fn ingest_moonmold_simulation(String, expected_engineering_digest~ : String)
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct SimulationImportIssue {
   code : String
   message : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug, @json.ToJson)
 pub(all) struct SimulationSpatialInput {
   artifact_id : String
   artifact_digest : String
@@ -32,9 +35,8 @@ pub(all) struct SimulationSpatialInput {
   declared_losses : Array[String]
   authority_envelope_id : String
   evidence_claim : String
-} derive(Eq, ToJson, @debug.Debug)
+}
 
 // Type aliases
 
 // Traits
-

@@ -4,7 +4,7 @@ fn catalog_issue(
   path : String,
   message : String,
 ) -> DataStoreIssue {
-  { code, path, message }
+  { code, path, message, }
 }
 
 ///|
@@ -166,14 +166,14 @@ fn collect_entries(
   if !@fsx.path_exists(dir) {
     return Ok(())
   }
-  let names = @fsx.read_dir(dir) catch {
+  let names = (@fsx.read_dir(dir) catch {
     _ =>
       return Err(
         catalog_issue(
           "read-manifest-dir", dir, "failed to read manifest directory",
         ),
       )
-  }
+  }).to_owned()
   names.sort()
   for name in names {
     if name.has_suffix(".json") {

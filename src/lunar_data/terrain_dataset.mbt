@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarTerrainDatasetRecord {
   dataset_id : String
   title : String
@@ -7,7 +8,7 @@ pub(all) struct LunarTerrainDatasetRecord {
   inline_fingerprint : String
   citation : String
   notes : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn lola_terrain_dataset(

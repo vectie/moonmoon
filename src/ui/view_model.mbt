@@ -1,9 +1,10 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CatalogBackedViewIssue {
   code : String
   path : String
   message : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn catalog_backed_view_issue(
@@ -11,14 +12,14 @@ fn catalog_backed_view_issue(
   path : String,
   message : String,
 ) -> CatalogBackedViewIssue {
-  { code, path, message }
+  { code, path, message, }
 }
 
 ///|
 pub fn from_site_dossier_with_selection(
   dossier : @site.SiteDossier,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> TrustedSquareViewModel {
   let grid = @terrain.first_trusted_square_grid()
   let metrics = @terrain.analyze(grid)
@@ -92,8 +93,8 @@ pub fn first_trusted_square_view_model_from_catalog_root(
 
 ///|
 pub fn first_trusted_square_view_model_at(
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> TrustedSquareViewModel {
   from_site_dossier_with_selection(
     @site.first_trusted_square_dossier(),
@@ -105,8 +106,8 @@ pub fn first_trusted_square_view_model_at(
 ///|
 pub fn first_trusted_square_view_model_from_catalog_root_at(
   root : String,
-  row : Int,
-  col : Int,
+  row : Int32,
+  col : Int32,
 ) -> Result[TrustedSquareViewModel, CatalogBackedViewIssue] {
   let dossier = match
     @site_catalog.first_trusted_square_dossier_from_catalog_root(root) {

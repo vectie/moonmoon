@@ -3,8 +3,8 @@
 /// a combined budget. This is a digital grid study, never an energy allowance.
 pub fn roundtrip_bundle(
   source_bundle : String,
-  start_row : Int,
-  start_col : Int,
+  start_row : Int32,
+  start_col : Int32,
   max_grade_deg : Double,
   uphill_weight : Double,
   budget_m_equivalent : Double,
@@ -119,7 +119,7 @@ pub fn roundtrip_bundle(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid round-trip output")
   }
-  fields["roundtrip_digest"] = digest(result.stringify()).to_json()
+  fields["roundtrip_digest"] = Json(digest(result.stringify()))
   need(
     result.stringify(indent=2).length() + 1 <= 8388608,
     "Round-trip bundle exceeds 8 MiB",
@@ -132,8 +132,8 @@ pub fn roundtrip_bundle(
 /// Each route remains independently reusable by existing path assessment tools.
 pub fn roundtrip_path_bundle(
   exploration_text : String,
-  goal_row : Int,
-  goal_col : Int,
+  goal_row : Int32,
+  goal_col : Int32,
 ) -> Json raise ImportError {
   need(exploration_text.length() <= 8388608, "Round-trip bundle exceeds 8 MiB")
   let saved = @json.parse(exploration_text) catch {
@@ -151,7 +151,7 @@ pub fn roundtrip_path_bundle(
     need(finite(v), "Round-trip parameters must be finite")
     v
   }
-  fn index(key : String) -> Int raise ImportError {
+  fn index(key : String) -> Int32 raise ImportError {
     let v = value(key)
     need(
       v >= 0.0 && v < 4096.0 && v == v.floor(),

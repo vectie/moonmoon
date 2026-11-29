@@ -1,20 +1,21 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotCatalogRootDossier {
   root : String
-  catalog_entry_count : Int
+  catalog_entry_count : Int32
   validation_artifact : @data_core.ArtifactRef
   validation_status : @data_core.ValidationStatus
-  blocker_count : Int
-  warning_count : Int
-  model_count : Int
-  episode_count : Int
-  telemetry_stream_count : Int
-  gait_clip_count : Int
-  gait_annotation_count : Int
-  gait_alignment_count : Int
-  task_label_count : Int
-  rollout_count : Int
-  data_ref_count : Int
+  blocker_count : Int32
+  warning_count : Int32
+  model_count : Int32
+  episode_count : Int32
+  telemetry_stream_count : Int32
+  gait_clip_count : Int32
+  gait_annotation_count : Int32
+  gait_alignment_count : Int32
+  task_label_count : Int32
+  rollout_count : Int32
+  data_ref_count : Int32
   source_ids : Array[String]
   model_ids : Array[@robot_data.RobotModelId]
   episode_ids : Array[@robot_data.RobotEpisodeId]
@@ -32,7 +33,7 @@ pub(all) struct RobotCatalogRootDossier {
   gait_alignment_dossiers : Array[RobotGaitAlignmentCatalogDossier]
   task_label_dossiers : Array[RobotTaskLabelCatalogDossier]
   rollout_dossiers : Array[RobotRolloutCatalogDossier]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn model_dataset_prefix() -> String {

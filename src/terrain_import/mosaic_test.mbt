@@ -28,7 +28,7 @@ test "mosaic joins adjacent clips and feeds routing and shape analysis across se
   assert_eq(num(at(joined, "samples", 2), "y"), 20.0)
   assert_eq(
     field(joined, "source_bundles"),
-    [@json.parse(left), @json.parse(right)].to_json(),
+    Json([@json.parse(left), @json.parse(right)]),
   )
   assert_eq(@terrain_import.reopen_bundle(joined.stringify(indent=2)), joined)
   assert_eq(join_mosaic(left, right), joined)
@@ -45,7 +45,7 @@ test "mosaic joins adjacent clips and feeds routing and shape analysis across se
     10.0,
     0.0,
   )
-  assert_eq(field(route, "status"), "candidate-found".to_json())
+  assert_eq(field(route, "status"), Json("candidate-found"))
   assert_eq(num(field(route, "summary"), "horizontal_distance_m"), 30.0)
   let analysis = @terrain_import.analyze_bundle(
     joined.stringify(),
@@ -54,7 +54,7 @@ test "mosaic joins adjacent clips and feeds routing and shape analysis across se
     10.0,
   )
   assert_eq(num(field(analysis, "grid_summary"), "estimated_cells"), 2.0)
-  assert_eq(field(joined, "physical_readiness"), false.to_json())
+  assert_eq(field(joined, "physical_readiness"), Json(false))
 }
 
 ///|
@@ -100,7 +100,7 @@ test "mosaic gaps remain unknown in saved coverage profile and routing" {
   )
   assert_eq(
     field(field(profile, "profile_summary"), "complete_elevation_coverage"),
-    false.to_json(),
+    Json(false),
   )
   assert_eq(num(field(profile, "profile_summary"), "unknown_segments"), 2.0)
   let route = @terrain_import.route_bundle(
@@ -112,7 +112,7 @@ test "mosaic gaps remain unknown in saved coverage profile and routing" {
     80.0,
     0.0,
   )
-  assert_eq(field(route, "status"), "no-path".to_json())
+  assert_eq(field(route, "status"), Json("no-path"))
 }
 
 ///|
@@ -218,14 +218,14 @@ test "mosaic reopen rejects altered outputs provenance and nested source graphs"
     ] {
     let altered = @json.parse(original)
     guard altered is Object(fields) else { fail("Expected object") }
-    fields[key] = "tampered".to_json()
+    fields[key] = Json("tampered")
     assert_true(
       @terrain_import.reopen_json(altered.stringify()).contains("\"ok\":false"),
     )
   }
   let altered = @json.parse(original)
   guard altered is Object(fields) else { fail("Expected object") }
-  fields["source_bundles"] = [@json.parse(left), @json.parse(left)].to_json()
+  fields["source_bundles"] = Json([@json.parse(left), @json.parse(left)])
   assert_true(
     @terrain_import.reopen_json(altered.stringify()).contains("\"ok\":false"),
   )

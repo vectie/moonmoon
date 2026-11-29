@@ -9,8 +9,7 @@ test "mission path keeps blocked motion at the evidence gate" {
 #warnings("-alert_unstable")
 test "mission path renders next action denial and physical boundary" {
   let model = init_model()
-  let page = @rabbita.static_cell(mission_path(model))
-  let html = @rabbita.render_to_string(page)
+  let html = mission_path(model).render_to_string()
   inspect(html.contains("Choose a safe route window"), content="true")
   inspect(html.contains("Review blockers"), content="true")
   inspect(

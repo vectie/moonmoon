@@ -9,11 +9,11 @@ test "contours trace known analytic plane in source metre coordinates" {
   for line in lines {
     for key in ["start_m", "end_m"] {
       guard field(line, key) is Array(point) else { fail("point") }
-      assert_eq(point[0], 101.0.to_json())
+      assert_eq(point[0], Json(101.0))
     }
   }
-  assert_eq(field(result, "status"), "sampled-contours".to_json())
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "status"), Json("sampled-contours"))
+  assert_eq(field(result, "physical_readiness"), Json(false))
 }
 
 ///|
@@ -38,7 +38,7 @@ test "contours preserve nodata neighborhoods and single row no-surface" {
   assert_eq(num(result, "complete_quads"), 1.0)
   assert_eq(num(result, "unknown_quads"), 1.0)
   assert_eq(num(result, "segment_count"), 2.0)
-  assert_eq(field(result, "status"), "partial-coverage".to_json())
+  assert_eq(field(result, "status"), Json("partial-coverage"))
   assert_true(mesh_text(result, "contour_svg").contains("Grey: unknown"))
   assert_eq(
     field(
@@ -48,7 +48,7 @@ test "contours preserve nodata neighborhoods and single row no-surface" {
       ),
       "status",
     ),
-    "no-surface".to_json(),
+    Json("no-surface"),
   )
 }
 
@@ -171,9 +171,9 @@ test "contours retain real isolated equal-vertex contacts and representable near
     "ncols 2 nrows 2 xllcenter 1 yllcenter 1 cellsize 1 0 1 1 1",
   )
   let contact = @terrain_import.contour_bundle(source, [0.0])
-  assert_eq(field(contact, "status"), "no-crossings".to_json())
+  assert_eq(field(contact, "status"), Json("no-crossings"))
   assert_eq(num(contact, "segment_count"), 0.0)
   let nearby = @terrain_import.contour_bundle(source, [1.0e-8])
-  assert_eq(field(nearby, "status"), "sampled-contours".to_json())
+  assert_eq(field(nearby, "status"), Json("sampled-contours"))
   assert_eq(num(nearby, "segment_count"), 2.0)
 }

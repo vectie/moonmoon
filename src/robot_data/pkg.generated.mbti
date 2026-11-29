@@ -14,7 +14,7 @@ pub fn robot_episode_dataset(RobotEpisodeManifest) -> @data_core.DatasetManifest
 
 pub fn robot_episode_lineage(RobotEpisodeManifest, String) -> @data_core.LineageManifest
 
-pub fn robot_episode_manifest(String, String, String, @data_core.DataStatus, Int64, Int, Array[RobotModelRef], Array[RobotSignalRef], Array[RobotReplayArtifact], Array[RobotPayloadRef], String) -> RobotEpisodeManifest
+pub fn robot_episode_manifest(String, String, String, @data_core.DataStatus, Int64, Int32, Array[RobotModelRef], Array[RobotSignalRef], Array[RobotReplayArtifact], Array[RobotPayloadRef], String) -> RobotEpisodeManifest
 
 pub fn robot_episode_source_ids(RobotEpisodeManifest) -> Array[String]
 
@@ -30,7 +30,7 @@ pub fn robot_gait_alignment_lineage(RobotGaitAlignmentManifest, String) -> @data
 
 pub fn robot_gait_alignment_manifest(String, String, String, String, String, String, String, String, @data_core.DataStatus, Int64, Array[RobotModelRef], Array[RobotGaitAlignmentPayloadRef], String) -> RobotGaitAlignmentManifest
 
-pub fn robot_gait_alignment_payload_ref(String, Int, RobotPayloadRef) -> RobotGaitAlignmentPayloadRef
+pub fn robot_gait_alignment_payload_ref(String, Int32, RobotPayloadRef) -> RobotGaitAlignmentPayloadRef
 
 pub fn robot_gait_alignment_source_ids(RobotGaitAlignmentManifest) -> Array[String]
 
@@ -46,7 +46,7 @@ pub fn robot_gait_annotation_lineage(RobotGaitAnnotationManifest, String) -> @da
 
 pub fn robot_gait_annotation_manifest(String, String, String, String, String, String, @data_core.DataStatus, Int64, Array[RobotModelRef], Array[RobotGaitAnnotationPayloadRef], String) -> RobotGaitAnnotationManifest
 
-pub fn robot_gait_annotation_payload_ref(String, Int, RobotPayloadRef) -> RobotGaitAnnotationPayloadRef
+pub fn robot_gait_annotation_payload_ref(String, Int32, RobotPayloadRef) -> RobotGaitAnnotationPayloadRef
 
 pub fn robot_gait_annotation_source_ids(RobotGaitAnnotationManifest) -> Array[String]
 
@@ -62,7 +62,7 @@ pub fn robot_gait_clip_lineage(RobotGaitClipManifest, String) -> @data_core.Line
 
 pub fn robot_gait_clip_manifest(String, String, String, String, String, @data_core.DataStatus, Int64, Array[RobotModelRef], Array[RobotGaitClipPayloadRef], String) -> RobotGaitClipManifest
 
-pub fn robot_gait_clip_payload_ref(String, Int, Double, RobotPayloadRef) -> RobotGaitClipPayloadRef
+pub fn robot_gait_clip_payload_ref(String, Int32, Double, RobotPayloadRef) -> RobotGaitClipPayloadRef
 
 pub fn robot_gait_clip_source_ids(RobotGaitClipManifest) -> Array[String]
 
@@ -84,7 +84,7 @@ pub fn robot_payload_ref(String, String, String, String, Int64, String) -> Robot
 
 pub fn robot_payload_ref_with_checksum(String, String, String, String, Int64, @data_core.DeclaredChecksum) -> RobotPayloadRef
 
-pub fn robot_quality_report(String, String, @data_core.ValidationStatus, Int64, Int, Int, findings? : Array[@data_core.ValidationFinding]) -> RobotQualityReport
+pub fn robot_quality_report(String, String, @data_core.ValidationStatus, Int64, Int32, Int32, findings? : Array[@data_core.ValidationFinding]) -> RobotQualityReport
 
 pub fn robot_quality_report_ref(RobotQualityReport, RobotPayloadRef) -> @data_core.ArtifactRef
 
@@ -102,13 +102,13 @@ pub fn robot_rollout_lineage(RobotRolloutManifest, String) -> @data_core.Lineage
 
 pub fn robot_rollout_manifest(String, String, String, String, String, String, String, @data_core.DataStatus, Int64, Array[RobotModelRef], Array[RobotRolloutPayloadRef], String) -> RobotRolloutManifest
 
-pub fn robot_rollout_payload_ref(String, Int, RobotPayloadRef) -> RobotRolloutPayloadRef
+pub fn robot_rollout_payload_ref(String, Int32, RobotPayloadRef) -> RobotRolloutPayloadRef
 
 pub fn robot_rollout_source_ids(RobotRolloutManifest) -> Array[String]
 
 pub fn robot_rollout_version(RobotRolloutManifest, String, parent_version_ids? : Array[String]) -> @data_core.DatasetVersion
 
-pub fn robot_signal_ref(String, String, String, Int, String, RobotPayloadRef) -> RobotSignalRef
+pub fn robot_signal_ref(String, String, String, Int32, String, RobotPayloadRef) -> RobotSignalRef
 
 pub fn robot_task_label_data_refs(RobotTaskLabelManifest) -> Array[@data_core.DataRef]
 
@@ -120,7 +120,7 @@ pub fn robot_task_label_lineage(RobotTaskLabelManifest, String) -> @data_core.Li
 
 pub fn robot_task_label_manifest(String, String, String, String, String, String, String, @data_core.DataStatus, Int64, Array[RobotModelRef], Array[RobotTaskLabelPayloadRef], String) -> RobotTaskLabelManifest
 
-pub fn robot_task_label_payload_ref(String, Int, RobotPayloadRef) -> RobotTaskLabelPayloadRef
+pub fn robot_task_label_payload_ref(String, Int32, RobotPayloadRef) -> RobotTaskLabelPayloadRef
 
 pub fn robot_task_label_source_ids(RobotTaskLabelManifest) -> Array[String]
 
@@ -134,7 +134,7 @@ pub fn robot_telemetry_dataset(RobotTelemetryStreamManifest) -> @data_core.Datas
 
 pub fn robot_telemetry_lineage(RobotTelemetryStreamManifest, String) -> @data_core.LineageManifest
 
-pub fn robot_telemetry_payload_ref(String, Int, String, RobotPayloadRef) -> RobotTelemetryPayloadRef
+pub fn robot_telemetry_payload_ref(String, Int32, String, RobotPayloadRef) -> RobotTelemetryPayloadRef
 
 pub fn robot_telemetry_stream_manifest(String, String, String, String, String, String, @data_core.DataStatus, Int64, Array[RobotTelemetryPayloadRef], String) -> RobotTelemetryStreamManifest
 
@@ -143,20 +143,22 @@ pub fn robot_telemetry_version(RobotTelemetryStreamManifest, String, parent_vers
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotEpisodeManifest {
   episode_id : String
   robot_id : String
   session_id : String
   status : @data_core.DataStatus
   created_at_ms : Int64
-  frame_count : Int
+  frame_count : Int32
   model_refs : Array[RobotModelRef]
   signal_refs : Array[RobotSignalRef]
   replay_artifacts : Array[RobotReplayArtifact]
   quality_report_refs : Array[RobotPayloadRef]
   summary : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotGaitAlignmentManifest {
   alignment_id : String
   robot_id : String
@@ -171,14 +173,16 @@ pub(all) struct RobotGaitAlignmentManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotGaitAlignmentPayloadRef]
   summary : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotGaitAlignmentPayloadRef {
   role : String
-  line_count : Int
+  line_count : Int32
   payload : RobotPayloadRef
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotGaitAnnotationManifest {
   annotation_id : String
   robot_id : String
@@ -191,14 +195,16 @@ pub(all) struct RobotGaitAnnotationManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotGaitAnnotationPayloadRef]
   summary : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotGaitAnnotationPayloadRef {
   role : String
-  line_count : Int
+  line_count : Int32
   payload : RobotPayloadRef
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotGaitClipManifest {
   clip_id : String
   robot_id : String
@@ -210,15 +216,17 @@ pub(all) struct RobotGaitClipManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotGaitClipPayloadRef]
   summary : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotGaitClipPayloadRef {
   role : String
-  frame_count : Int
+  frame_count : Int32
   duration_s : Double
   payload : RobotPayloadRef
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotModelRef {
   model_id : String
   robot_id : String
@@ -231,8 +239,9 @@ pub(all) struct RobotModelRef {
   citation : String
   created_at_ms : Int64
   payload : RobotPayloadRef
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotPayloadRef {
   ref_id : String
   role : String
@@ -240,24 +249,27 @@ pub(all) struct RobotPayloadRef {
   content_type : String
   byte_count : Int64
   checksum : @data_core.DeclaredChecksum
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotQualityReport {
   report_id : String
   episode_id : String
   status : @data_core.ValidationStatus
   generated_at_ms : Int64
-  accepted_frame_count : Int
-  rejected_frame_count : Int
+  accepted_frame_count : Int32
+  rejected_frame_count : Int32
   findings : Array[@data_core.ValidationFinding]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotReplayArtifact {
   artifact_id : String
   artifact_kind : String
   payload : RobotPayloadRef
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotRolloutManifest {
   rollout_id : String
   robot_id : String
@@ -271,23 +283,26 @@ pub(all) struct RobotRolloutManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotRolloutPayloadRef]
   summary : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotRolloutPayloadRef {
   role : String
-  line_count : Int
+  line_count : Int32
   payload : RobotPayloadRef
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotSignalRef {
   signal_id : String
   frame_id : String
   channel : String
-  sample_count : Int
+  sample_count : Int32
   unit : String
   payload : RobotPayloadRef
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotTaskLabelManifest {
   task_label_id : String
   robot_id : String
@@ -301,21 +316,24 @@ pub(all) struct RobotTaskLabelManifest {
   model_refs : Array[RobotModelRef]
   payload_refs : Array[RobotTaskLabelPayloadRef]
   summary : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotTaskLabelPayloadRef {
   role : String
-  line_count : Int
+  line_count : Int32
   payload : RobotPayloadRef
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotTelemetryPayloadRef {
   channel : String
-  sample_count : Int
+  sample_count : Int32
   unit : String
   payload : RobotPayloadRef
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct RobotTelemetryStreamManifest {
   stream_id : String
   robot_id : String
@@ -327,7 +345,7 @@ pub(all) struct RobotTelemetryStreamManifest {
   created_at_ms : Int64
   payload_refs : Array[RobotTelemetryPayloadRef]
   summary : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
 // Type aliases
 pub type RobotEpisodeId = String
@@ -357,4 +375,3 @@ pub type RobotTaskLabelId = String
 pub type RobotTelemetryStreamId = String
 
 // Traits
-

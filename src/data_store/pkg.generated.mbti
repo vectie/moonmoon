@@ -57,33 +57,36 @@ pub fn write_validation_report(String, @data_core.ValidationReport) -> Result[Pe
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct CatalogRebuild {
   root : String
   catalog_path : String
   generated_at_ms : Int64
-  entry_count : Int
+  entry_count : Int32
   catalog : @data_core.DataCatalog
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DataStoreInit {
   root : String
-  created_dir_count : Int
+  created_dir_count : Int32
   directories : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DataStoreIssue {
   code : String
   path : String
   message : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct PersistedManifest {
   artifact_kind : String
   artifact_id : String
   path : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

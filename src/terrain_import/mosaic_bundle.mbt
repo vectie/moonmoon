@@ -68,23 +68,23 @@ fn build_mosaic_bundle(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid internal mosaic")
   }
-  fields["contract_id"] = "moonmoon.terrain-mosaic.v1".to_json()
-  fields["format"] = "exact-grid-mosaic".to_json()
+  fields["contract_id"] = Json("moonmoon.terrain-mosaic.v1")
+  fields["format"] = Json("exact-grid-mosaic")
   fields["nodata_value"] = Json::null()
-  fields["source_bundles"] = [a, b].to_json()
-  fields["source_bundle_digests"] = [left_digest, right_digest].to_json()
-  fields["method"] = "exact-grid-union-known-equal-v1".to_json()
+  fields["source_bundles"] = Json([a, b])
+  fields["source_bundle_digests"] = Json([left_digest, right_digest])
+  fields["method"] = Json("exact-grid-union-known-equal-v1")
   fields["mosaic_summary"] = merged.summary
-  fields["mosaic_cells_csv"] = merged.cells_csv.to_json()
-  fields["mosaic_cells_csv_digest"] = digest(merged.cells_csv).to_json()
-  fields["report_markdown"] = report.to_json()
-  fields["limitations"] = [
+  fields["mosaic_cells_csv"] = Json(merged.cells_csv)
+  fields["mosaic_cells_csv_digest"] = Json(digest(merged.cells_csv))
+  fields["report_markdown"] = Json(report)
+  fields["limitations"] = Json([
     "Source and coordinate declarations are unverified; retain and review both sources and their licenses.",
     "Exact metre-grid composition only. No snapping, reprojection, resampling, averaging or vertical conversion.",
     "Known values fill unknown overlap; unequal known overlap is rejected. Missing coverage stays unknown.",
     "Two original ASCII/XYZ inputs or their revisions only; nested mosaics are unsupported. Maximum 4096 cells including gaps.",
     "No mission acceptance, robot suitability, energy feasibility or physical readiness.",
-  ].to_json()
+  ])
   need(
     result.stringify(indent=2).length() + 1 <= 4194304,
     "Mosaic bundle exceeds 4 MiB character limit",

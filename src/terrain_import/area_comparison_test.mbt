@@ -21,7 +21,7 @@ test "area differences classify every cell and retain signed square-cell volume"
   assert_true((num(stats, "mean_delta_m") - 1.0 / 6.0).abs() < 1.0e-14)
   assert_eq(num(stats, "minimum_delta_m"), -2.0)
   assert_eq(num(stats, "maximum_delta_m"), 3.0)
-  assert_eq(field(result, "status"), "complete-comparison".to_json())
+  assert_eq(field(result, "status"), Json("complete-comparison"))
   assert_eq(field(result, "observed_statistics"), stats)
   assert_eq(num(at(result, "cells", 0), "x_m"), 0.0)
   assert_eq(num(at(result, "cells", 0), "y_m"), 2.0)
@@ -61,7 +61,7 @@ test "area coverage transitions never manufacture differences or whole-grid tota
     "ncols 4 nrows 1 xllcenter 0 yllcenter 0 cellsize 10 -9999 9 -9999 2",
   )
   let result = @terrain_import.compare_area_bundle(a, b, 0.0)
-  assert_eq(field(result, "status"), "incomplete-comparison".to_json())
+  assert_eq(field(result, "status"), Json("incomplete-comparison"))
   assert_eq(field(result, "whole_grid_statistics"), Json::null())
   assert_eq(
     num(field(result, "observed_statistics"), "net_volume_change_m3"),
@@ -74,7 +74,7 @@ test "area coverage transitions never manufacture differences or whole-grid tota
       (2, "unknown-both"),
     ] {
     let cell = at(result, "cells", i)
-    assert_eq(field(cell, "coverage_change"), label.to_json())
+    assert_eq(field(cell, "coverage_change"), Json(label))
     assert_eq(field(cell, "elevation_delta_m"), Json::null())
     assert_eq(field(cell, "signed_volume_change_m3"), Json::null())
   }
@@ -94,7 +94,7 @@ test "area no shared observations is explicit and does not report zero change" {
   let a = bundle("ncols 2 nrows 1 xllcenter 0 yllcenter 0 cellsize 2 1 -9999")
   let b = bundle("ncols 2 nrows 1 xllcenter 0 yllcenter 0 cellsize 2 -9999 1")
   let result = @terrain_import.compare_area_bundle(a, b, 1.0)
-  assert_eq(field(result, "status"), "no-shared-elevation-coverage".to_json())
+  assert_eq(field(result, "status"), Json("no-shared-elevation-coverage"))
   assert_eq(field(result, "observed_statistics"), Json::null())
   assert_eq(field(result, "whole_grid_statistics"), Json::null())
   assert_eq(num(field(result, "areas_m2"), "known_both"), 0.0)
@@ -110,7 +110,7 @@ test "area same source zeros are known and corner center alignment is exact" {
     0.0,
   )
   assert_eq(num(field(result, "counts"), "changed_known_cells"), 0.0)
-  assert_eq(field(result, "coverage_complete"), true.to_json())
+  assert_eq(field(result, "coverage_complete"), Json(true))
 }
 
 ///|
@@ -127,11 +127,19 @@ test "area refuses frame units grid and threshold incompatibility" {
       bundle("ncols 2 nrows 1 xllcenter 1 yllcenter 0 cellsize 10 0 1"),
       bundle("ncols 2 nrows 1 xllcenter 0 yllcenter 0 cellsize 20 0 1"),
     ] {
-    assert_true((try? @terrain_import.compare_area_bundle(a, b, 0.0)) is Err(_))
+    assert_true(
+      (Ok(@terrain_import.compare_area_bundle(a, b, 0.0)) catch {
+        error => Err(error)
+      })
+      is Err(_),
+    )
   }
   for threshold in [-1.0, 1.0 / 0.0, 0.0 / 0.0] {
     assert_true(
-      (try? @terrain_import.compare_area_bundle(a, a, threshold)) is Err(_),
+      (Ok(@terrain_import.compare_area_bundle(a, a, threshold)) catch {
+        error => Err(error)
+      })
+      is Err(_),
     )
   }
 }
@@ -149,9 +157,11 @@ test "area reopens revised sources and rejects tampered input before calculation
   )
   let modified = @json.parse(b)
   guard modified is Object(fields) else { fail("Expected source") }
-  fields["source_note"] = "Tampered".to_json()
+  fields["source_note"] = Json("Tampered")
   assert_true(
-    (try? @terrain_import.compare_area_bundle(a, modified.stringify(), 0.0))
+    (Ok(@terrain_import.compare_area_bundle(a, modified.stringify(), 0.0)) catch {
+      error => Err(error)
+    })
     is Err(_),
   )
 }
@@ -181,7 +191,12 @@ test "area rejects nonfinite deltas volumes totals and unrepresentable cell area
     ] {
     let a = bundle(text_a)
     let b = bundle(text_b)
-    assert_true((try? @terrain_import.compare_area_bundle(a, b, 0.0)) is Err(_))
+    assert_true(
+      (Ok(@terrain_import.compare_area_bundle(a, b, 0.0)) catch {
+        error => Err(error)
+      })
+      is Err(_),
+    )
   }
 }
 
@@ -205,5 +220,5 @@ test "area map and CSV retain coverage blanks and exclude metadata markup" {
   assert_true(svg.contains("coverage-lost"))
   assert_true(csv.contains("0,1,1,0,,3,,coverage-gained,unknown,1,"))
   assert_true(csv.contains("0,2,2,0,0,,,coverage-lost,unknown,1,"))
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "physical_readiness"), Json(false))
 }

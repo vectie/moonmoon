@@ -13,17 +13,17 @@ fn degrees(radians : Double) -> Double {
 
 ///|
 fn Vector3::add(self : Vector3, other : Vector3) -> Vector3 {
-  { x: self.x + other.x, y: self.y + other.y, z: self.z + other.z }
+  { x: self.x + other.x, y: self.y + other.y, z: self.z + other.z, }
 }
 
 ///|
 fn Vector3::subtract(self : Vector3, other : Vector3) -> Vector3 {
-  { x: self.x - other.x, y: self.y - other.y, z: self.z - other.z }
+  { x: self.x - other.x, y: self.y - other.y, z: self.z - other.z, }
 }
 
 ///|
 fn Vector3::negate(self : Vector3) -> Vector3 {
-  { x: 0.0 - self.x, y: 0.0 - self.y, z: 0.0 - self.z }
+  { x: 0.0 - self.x, y: 0.0 - self.y, z: 0.0 - self.z, }
 }
 
 ///|
@@ -34,7 +34,7 @@ fn Vector3::dot(self : Vector3, other : Vector3) -> Double {
 ///|
 fn Vector3::unit(self : Vector3) -> Vector3 {
   let length = (self.x * self.x + self.y * self.y + self.z * self.z).sqrt()
-  { x: self.x / length, y: self.y / length, z: self.z / length }
+  { x: self.x / length, y: self.y / length, z: self.z / length, }
 }
 
 ///|
@@ -128,7 +128,7 @@ fn local_angles(
     y: cosine_latitude * sine_longitude,
     z: sine_latitude,
   }
-  let east = { x: 0.0 - sine_longitude, y: cosine_longitude, z: 0.0 }
+  let east = { x: 0.0 - sine_longitude, y: cosine_longitude, z: 0.0, }
   let north = {
     x: 0.0 - sine_latitude * cosine_longitude,
     y: 0.0 - sine_latitude * sine_longitude,
@@ -197,7 +197,7 @@ fn observer_geometry_at(
 fn solar_geometry_track(
   kernel : SpkKernel,
   start_unix_s : Int64,
-  duration_hours : Int,
+  duration_hours : Int32,
   latitude_deg : Double,
   longitude_deg : Double,
 ) -> SolarGeometryTrack {
@@ -206,7 +206,7 @@ fn solar_geometry_track(
   for hour in 0..<duration_hours {
     let sample = observer_geometry_at(
       kernel,
-      start_unix_s + Int64::from_int(hour) * 3600L,
+      start_unix_s + hour.to_int64() * 3600L,
       latitude_deg,
       longitude_deg,
     )
@@ -254,7 +254,7 @@ fn first_trusted_square_observer_timeline(
     samples.push(
       observer_geometry_at(
         kernel,
-        start_unix_s + Int64::from_int(day) * 86400L,
+        start_unix_s + day.to_int64() * 86400L,
         -89.88,
         0.12,
       ),
@@ -293,7 +293,7 @@ pub fn compute_first_trusted_square_observer_timeline(
 pub fn compute_solar_geometry_track(
   de440s : Bytes,
   start_unix_s : Int64,
-  duration_hours : Int,
+  duration_hours : Int32,
   latitude_deg : Double,
   longitude_deg : Double,
 ) -> Result[SolarGeometryTrack, String] {

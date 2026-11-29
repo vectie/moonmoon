@@ -1,10 +1,10 @@
 ///|
 priv struct CorridorStats {
-  cells : Int
-  unknown_elevations : Int
-  unknown_shapes : Int
-  slope_exceeded : Int
-  roughness_exceeded : Int
+  cells : Int32
+  unknown_elevations : Int32
+  unknown_shapes : Int32
+  slope_exceeded : Int32
+  roughness_exceeded : Int32
   max_slope : Double?
   max_roughness : Double?
 }
@@ -12,7 +12,7 @@ priv struct CorridorStats {
 ///|
 fn corridor_stats(
   grid : AsciiGrid,
-  indices : Array[Int],
+  indices : Array[Int32],
   estimates : Array[CellEstimate?],
   roughness_limit : Double,
 ) -> CorridorStats {
@@ -54,7 +54,7 @@ fn corridor_stats(
 }
 
 ///|
-fn CorridorStats::status(self : CorridorStats, outside : Int) -> String {
+fn CorridorStats::status(self : CorridorStats, outside : Int32) -> String {
   if self.slope_exceeded > 0 || self.roughness_exceeded > 0 {
     "threshold-exceeded"
   } else if self.unknown_shapes > 0 || outside > 0 {
@@ -65,7 +65,7 @@ fn CorridorStats::status(self : CorridorStats, outside : Int) -> String {
 }
 
 ///|
-fn CorridorStats::json(self : CorridorStats, outside : Int) -> Json {
+fn CorridorStats::json(self : CorridorStats, outside : Int32) -> Json {
   {
     "in_grid_cell_count": self.cells,
     "outside_grid_cell_count": outside,
@@ -89,7 +89,7 @@ fn CorridorStats::json(self : CorridorStats, outside : Int) -> Json {
 pub fn assess_corridor_bundle(
   source_bundle : String,
   path_cells_text : String,
-  radius_cells : Int,
+  radius_cells : Int32,
   slope_limit_deg : Double,
   roughness_limit_m : Double,
 ) -> Json raise ImportError {
@@ -126,7 +126,7 @@ pub fn assess_corridor_bundle(
     on_path[index] = true
     let row = index / grid.cols
     let col = index % grid.cols
-    let window : Array[Int] = []
+    let window : Array[Int32] = []
     let mut outside = 0
     for dr in -radius_cells..<(radius_cells + 1) {
       for dc in -radius_cells..<(radius_cells + 1) {
@@ -157,7 +157,7 @@ pub fn assess_corridor_bundle(
       "\{step},\{row},\{col},\{stats.cells},\{outside},\{stats.unknown_elevations},\{stats.unknown_shapes},\{stats.slope_exceeded},\{stats.roughness_exceeded},\{csv_number(stats.max_slope)},\{csv_number(stats.max_roughness)},\{status}",
     )
   }
-  let indices : Array[Int] = []
+  let indices : Array[Int32] = []
   let cells : Array[Json] = []
   let cell_lines = [
     "row,col,x_m,y_m,on_path,elevation_m,estimate_status,slope_deg,roughness_rms_m,slope_screening,roughness_screening",
@@ -262,6 +262,6 @@ pub fn assess_corridor_bundle(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid corridor output")
   }
-  fields["corridor_digest"] = identity.to_json()
+  fields["corridor_digest"] = Json(identity)
   result
 }

@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotRolloutDirectoryImportRequest {
   root : String
   source_dir : String
@@ -9,17 +10,19 @@ pub(all) struct RobotRolloutDirectoryImportRequest {
   model_id : @robot_data.RobotModelId
   imported_at_ms : Int64
   source_label : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ImportedRobotRolloutPayload {
   source_path : String
   relative_path : String
   payload_path : String
   rollout : @robot_data.RobotRolloutPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotRolloutDirectoryImportResult {
   root : String
   source_dir : String
@@ -28,11 +31,11 @@ pub(all) struct RobotRolloutDirectoryImportResult {
   task_label_id : @robot_data.RobotTaskLabelId
   robot_id : @robot_data.RobotId
   model_id : @robot_data.RobotModelId
-  payload_count : Int
+  payload_count : Int32
   rollout : @robot_data.RobotRolloutManifest
   payloads : Array[ImportedRobotRolloutPayload]
   materialization : RobotCatalogMaterialization
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_rollout_directory_import_request(
@@ -44,7 +47,7 @@ pub fn robot_rollout_directory_import_request(
   robot_id : @robot_data.RobotId,
   model_id : @robot_data.RobotModelId,
   imported_at_ms : Int64,
-  source_label? : String = "Robot rollout summary directory import",
+  source_label~ : String = "Robot rollout summary directory import",
 ) -> RobotRolloutDirectoryImportRequest {
   {
     root,
@@ -113,7 +116,7 @@ fn rollout_role(relative_path : String) -> String {
 }
 
 ///|
-fn rollout_line_count(body : String) -> Int {
+fn rollout_line_count(body : String) -> Int32 {
   if body.length() == 0 {
     0
   } else {
@@ -225,7 +228,7 @@ pub fn import_robot_rollout_directory(
       rollout_line_count(body),
       payload,
     )
-    payloads.push({ source_path, relative_path, payload_path, rollout })
+    payloads.push({ source_path, relative_path, payload_path, rollout, })
   }
   let rollout = @robot_data.robot_rollout_manifest(
     request.rollout_id,

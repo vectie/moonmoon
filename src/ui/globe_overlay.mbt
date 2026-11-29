@@ -7,11 +7,11 @@ fn globe_point(
   role : String,
   status : String,
 ) -> GlobeOverlayPoint {
-  { point_id, label, latitude_deg, longitude_deg, role, status }
+  { point_id, label, latitude_deg, longitude_deg, role, status, }
 }
 
 ///|
-fn signed_site_latitude(site : @core.LunarSite, row_offset : Int) -> Double {
+fn signed_site_latitude(site : @core.LunarSite, row_offset : Int32) -> Double {
   let offset = 0.0 - row_offset.to_double()
   let span = if offset >= 0.0 {
     site.bounds.north_deg - site.center.latitude_deg
@@ -22,7 +22,7 @@ fn signed_site_latitude(site : @core.LunarSite, row_offset : Int) -> Double {
 }
 
 ///|
-fn signed_site_longitude(site : @core.LunarSite, col_offset : Int) -> Double {
+fn signed_site_longitude(site : @core.LunarSite, col_offset : Int32) -> Double {
   let offset = col_offset.to_double()
   let span = if offset >= 0.0 {
     site.bounds.east_deg - site.center.longitude_deg
@@ -163,7 +163,7 @@ fn globe_corridor_windows(
 }
 
 ///|
-fn hardware_authority(blocker_count : Int) -> String {
+fn hardware_authority(blocker_count : Int32) -> String {
   if blocker_count > 0 {
     "hardware denied"
   } else {

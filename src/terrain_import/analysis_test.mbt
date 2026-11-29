@@ -13,13 +13,13 @@ fn num(value : Json, name : String) -> Double {
 }
 
 ///|
-fn at(value : Json, name : String, index : Int) -> Json {
+fn at(value : Json, name : String, index : Int32) -> Json {
   guard field(value, name) is Array(values) else { abort(name) }
   values[index]
 }
 
 ///|
-fn bundle(text : String, unit? : String = "m") -> String raise {
+fn bundle(text : String, unit~ : String = "m") -> String raise {
   @terrain_import.import_bundle(
     text, "analysis-test", "Synthetic Cartesian frame", unit, "Synthetic test; not observed terrain",
   ).stringify()
@@ -35,10 +35,10 @@ test "3x3 plane produces analytical slope zero residual and explicit unknown bor
   let center = at(analysis, "cells", 4)
   assert_true((num(center, "slope_deg") - 65.9051574478893).abs() < 1.0e-10)
   assert_true(num(center, "roughness_rms_m").abs() < 1.0e-12)
-  assert_eq(field(center, "slope_screening"), "threshold-exceeded".to_json())
+  assert_eq(field(center, "slope_screening"), Json("threshold-exceeded"))
   assert_eq(
     field(at(analysis, "cells", 0), "estimate_status"),
-    "boundary".to_json(),
+    Json("boundary"),
   )
   assert_eq(field(at(analysis, "cells", 0), "slope_deg"), Json::null())
   assert_eq(num(field(analysis, "grid_summary"), "unknown_cells"), 8.0)
@@ -52,7 +52,7 @@ test "3x3 plane produces analytical slope zero residual and explicit unknown bor
   )
   assert_eq(
     field(at(revised, "cells", 4), "slope_screening"),
-    "within-threshold".to_json(),
+    Json("within-threshold"),
   )
 }
 
@@ -68,12 +68,9 @@ test "profile follows source row order and never joins across a nodata gap" {
   assert_eq(num(summary, "measured_segment_distance_m"), 40.0)
   assert_eq(num(summary, "unknown_segments"), 2.0)
   assert_eq(num(summary, "horizontal_span_m"), 80.0)
-  assert_eq(field(summary, "complete_elevation_coverage"), false.to_json())
+  assert_eq(field(summary, "complete_elevation_coverage"), Json(false))
   assert_eq(field(at(result, "profile", 3), "grade_percent"), Json::null())
-  assert_eq(
-    field(at(result, "cells", 2), "estimate_status"),
-    "nodata".to_json(),
-  )
+  assert_eq(field(at(result, "cells", 2), "estimate_status"), Json("nodata"))
   let column = @terrain_import.analyze_bundle(bundle(plane), "column", 1, 20.0)
   assert_eq(num(at(column, "profile", 0), "y_m"), 20.0)
   assert_eq(num(at(column, "profile", 2), "y_m"), 0.0)
@@ -92,7 +89,7 @@ test "curved roughness missing neighborhoods flat equality and all missing are d
   assert_true(
     (num(center, "roughness_rms_m") - 2.82842712474619).abs() < 1.0e-12,
   )
-  assert_eq(field(center, "slope_screening"), "within-threshold".to_json())
+  assert_eq(field(center, "slope_screening"), Json("within-threshold"))
   let missing = @terrain_import.analyze_bundle(
     bundle(plane.replace(old="40 50", new="-9999 50")),
     "row",
@@ -101,7 +98,7 @@ test "curved roughness missing neighborhoods flat equality and all missing are d
   )
   assert_eq(
     field(at(missing, "cells", 4), "estimate_status"),
-    "unknown-neighborhood".to_json(),
+    Json("unknown-neighborhood"),
   )
   let empty = @terrain_import.analyze_bundle(
     bundle("ncols 1 nrows 1 xllcenter 0 yllcenter 0 cellsize 10 -9999"),
@@ -111,7 +108,7 @@ test "curved roughness missing neighborhoods flat equality and all missing are d
   )
   assert_eq(num(field(empty, "profile_summary"), "known_samples"), 0.0)
   assert_eq(num(field(empty, "profile_summary"), "known_segments"), 0.0)
-  assert_eq(field(empty, "physical_readiness"), false.to_json())
+  assert_eq(field(empty, "physical_readiness"), Json(false))
 }
 
 ///|

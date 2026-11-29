@@ -1,5 +1,4 @@
 import {
-  "moonbitlang/core/json",
   "moonbitlang/x/fs" @fsx,
   "vectie/moonmoon/src/data_core",
   "vectie/moonmoon/src/data_store",

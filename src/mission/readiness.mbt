@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum MissionReadinessCheckKind {
   TerrainReadiness
   CorridorReadiness
@@ -6,9 +7,10 @@ pub(all) enum MissionReadinessCheckKind {
   EnergyReadiness
   OperatorReviewReadiness
   RobotSimulationReadiness
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionReadinessCheck {
   check_id : String
   kind : MissionReadinessCheckKind
@@ -16,9 +18,10 @@ pub(all) struct MissionReadinessCheck {
   decision : TraverseDecision
   evidence_path : String
   reason : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionSimulationReadiness {
   readiness_id : String
   route_id : String
@@ -28,7 +31,7 @@ pub(all) struct MissionSimulationReadiness {
   blocking_checks : Array[String]
   review_checks : Array[String]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn mission_readiness_check_kind_label(
@@ -60,7 +63,7 @@ pub fn readiness_check(
   evidence_path : String,
   reason : String,
 ) -> MissionReadinessCheck {
-  { check_id, kind, label, decision, evidence_path, reason }
+  { check_id, kind, label, decision, evidence_path, reason, }
 }
 
 ///|

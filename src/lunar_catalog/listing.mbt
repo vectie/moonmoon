@@ -1,15 +1,17 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CatalogedLunarSource {
   artifact : @data_core.ArtifactRef
   source_id : String
   authority : String
   label : String
   source_url : String
-  source_ref_count : Int
+  source_ref_count : Int32
   source_ref_uris : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CatalogedLunarDataset {
   artifact : @data_core.ArtifactRef
   dataset_id : String
@@ -18,21 +20,22 @@ pub(all) struct CatalogedLunarDataset {
   authority : String
   source_url : String
   source_ids : Array[String]
-  data_ref_count : Int
+  data_ref_count : Int32
   data_ref_uris : Array[String]
   coverage : @lunar_data.LunarCoverage
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CatalogedLunarValidation {
   artifact : @data_core.ArtifactRef
   validation_status : @data_core.ValidationStatus
   ready : Bool
-  finding_count : Int
-  blocker_count : Int
-  warning_count : Int
+  finding_count : Int32
+  blocker_count : Int32
+  warning_count : Int32
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn ref_uris(refs : Array[@data_core.DataRef]) -> Array[String] {
@@ -68,7 +71,7 @@ fn latest_root_validation_entry(
 }
 
 ///|
-fn warning_count(report : @data_core.ValidationReport) -> Int {
+fn warning_count(report : @data_core.ValidationReport) -> Int32 {
   let mut count = 0
   for finding in report.findings {
     if finding.severity == @data_core.FindingSeverity::WarningSeverity {

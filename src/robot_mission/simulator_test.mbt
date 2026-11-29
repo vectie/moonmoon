@@ -1,5 +1,7 @@
 ///|
-fn test_design(path_cells : Array[Array[Int]]) -> RobotMissionDesign {
+fn test_design(
+  path_cells : Array[Array[Int32]],
+) -> @robot_mission.RobotMissionDesign {
   {
     contract_id: "moonsuite.robot-design.v1",
     design_id: "test-rover",
@@ -26,7 +28,7 @@ fn test_design(path_cells : Array[Array[Int]]) -> RobotMissionDesign {
     },
     mission: {
       authority: "digital-only",
-      payload: { mass_kg: 5.0, delivery_count: 1 },
+      payload: { mass_kg: 5.0, delivery_count: 1, },
       route_id: "bounded-path",
       source_route_id: "blocked-grid",
     },
@@ -41,7 +43,7 @@ fn test_design(path_cells : Array[Array[Int]]) -> RobotMissionDesign {
         longest_dark_hours: 0.0,
         decision: "Allow",
       },
-      dust_and_thermal: { thermal_survival_power_w: 35.0 },
+      dust_and_thermal: { thermal_survival_power_w: 35.0, },
       calibration: {
         contract_id: "moonmoon.digital-twin-calibration.v1",
         testbed_reference: "testbed://traction-rig/run-42",
@@ -85,13 +87,13 @@ fn test_design(path_cells : Array[Array[Int]]) -> RobotMissionDesign {
       },
     ],
     constraints: {
-      payload_mass_kg: { min: 0.0, max: 5.0 },
-      route_length_m: { min: 60.0, max: 60.0 },
-      max_path_slope_deg: { min: 0.0, max: 15.0 },
-      waypoint_spacing_m: { min: 0.1, max: 4.5 },
-      commanded_speed_mps: { min: 0.01, max: 0.1 },
-      replay_count: { min: 2.0, max: 2.0 },
-      delivery_count: { min: 1.0, max: 1.0 },
+      payload_mass_kg: { min: 0.0, max: 5.0, },
+      route_length_m: { min: 60.0, max: 60.0, },
+      max_path_slope_deg: { min: 0.0, max: 15.0, },
+      waypoint_spacing_m: { min: 0.1, max: 4.5, },
+      commanded_speed_mps: { min: 0.01, max: 0.1, },
+      replay_count: { min: 2.0, max: 2.0, },
+      delivery_count: { min: 1.0, max: 1.0, },
     },
     verification_criteria: {
       path: {
@@ -122,7 +124,7 @@ fn test_design(path_cells : Array[Array[Int]]) -> RobotMissionDesign {
         unverified_route_bypass_allowed: false,
         physical_deployment_claim_allowed: false,
       },
-      replay: { required_runs: 2 },
+      replay: { required_runs: 2, },
     },
   }
 }
@@ -153,7 +155,7 @@ fn test_dem() -> String {
 
 ///|
 test "path-aware simulation accepts only the measured corridor and preserves the grid blocker" {
-  let result = simulate(
+  let result = @robot_mission.simulate(
     test_design([[0, 3], [1, 3], [2, 3], [3, 3]]),
     test_dem(),
   )
@@ -178,7 +180,7 @@ test "simulation rejects an unvalidated or physical MoonRobo binding" {
     physical_transport_enabled: true,
   }
   let unqualified = { ..design, robot_artifact, }
-  let result = simulate(unqualified, test_dem())
+  let result = @robot_mission.simulate(unqualified, test_dem())
   assert_eq(result.result, "rejected")
   assert_false(result.artifact_binding_verified)
   assert_true(
@@ -191,14 +193,14 @@ test "simulation rejects an unvalidated or physical MoonRobo binding" {
 ///|
 test "calibrated adverse fault recovers with an auditable state transition" {
   let design = test_design([[0, 3], [1, 3], [2, 3], [3, 3]])
-  let scenario : MissionScenario = {
+  let scenario : @robot_mission.MissionScenario = {
     scenario_id: "low-traction-recovery",
     seed: 4404,
     scenario_kind: "adverse",
     injected_faults: ["low-traction"],
   }
   let adverse = { ..design, scenario, }
-  let result = simulate(adverse, test_dem())
+  let result = @robot_mission.simulate(adverse, test_dem())
   assert_eq(result.result, "accepted")
   assert_eq(result.scenario_outcome, "recovered")
   assert_eq(result.evidence_claim, "calibrated-digital-twin")
@@ -221,7 +223,7 @@ test "unobservable fault returns safely and unknown fault fails closed" {
       injected_faults: ["sensor-loss"],
     },
   }
-  let safe_result = simulate(safe, test_dem())
+  let safe_result = @robot_mission.simulate(safe, test_dem())
   assert_eq(safe_result.result, "rejected")
   assert_eq(safe_result.scenario_outcome, "safe-return")
   assert_eq(safe_result.final_state, "safe-return")
@@ -234,7 +236,7 @@ test "unobservable fault returns safely and unknown fault fails closed" {
       injected_faults: ["unmodeled-fault"],
     },
   }
-  let unknown_result = simulate(unknown, test_dem())
+  let unknown_result = @robot_mission.simulate(unknown, test_dem())
   assert_eq(unknown_result.scenario_outcome, "fail-closed")
   assert_true(!unknown_result.blockers.is_empty())
 }
@@ -242,7 +244,7 @@ test "unobservable fault returns safely and unknown fault fails closed" {
 ///|
 test "provisional referenced model remains scenario-qualified" {
   let design = test_design([[0, 3], [1, 3], [2, 3], [3, 3]])
-  let calibration = { ..design.environment.calibration, qualified: false }
+  let calibration = { ..design.environment.calibration, qualified: false, }
   let provisional = {
     ..design,
     environment: { ..design.environment, calibration, },
@@ -253,7 +255,7 @@ test "provisional referenced model remains scenario-qualified" {
       injected_faults: ["low-traction"],
     },
   }
-  let result = simulate(provisional, test_dem())
+  let result = @robot_mission.simulate(provisional, test_dem())
   assert_eq(result.result, "accepted")
   assert_eq(result.scenario_outcome, "recovered")
   assert_eq(result.evidence_claim, "scenario-qualified")
@@ -263,7 +265,7 @@ test "provisional referenced model remains scenario-qualified" {
 ///|
 test "path-aware simulation rejects a steep segment without bypassing it" {
   let design = test_design([[0, 3], [0, 2], [0, 1], [0, 0]])
-  let result = simulate(design, test_dem())
+  let result = @robot_mission.simulate(design, test_dem())
   assert_eq(result.result, "rejected")
   assert_eq(result.delivery_count, 0)
   assert_eq(result.final_state, "stopped-with-blocker")
@@ -274,10 +276,10 @@ test "path-aware simulation rejects a steep segment without bypassing it" {
 ///|
 test "simulation rejects drift in declared component energy instead of trusting totals" {
   let design = test_design([[0, 3], [1, 3], [2, 3], [3, 3]])
-  let energy = { ..design.verification_criteria.energy, drive_energy_wh: 1.0 }
+  let energy = { ..design.verification_criteria.energy, drive_energy_wh: 1.0, }
   let verification = { ..design.verification_criteria, energy, }
-  let drifted = { ..design, verification_criteria: verification }
-  let result = simulate(drifted, test_dem())
+  let drifted = { ..design, verification_criteria: verification, }
+  let result = @robot_mission.simulate(drifted, test_dem())
   assert_eq(result.result, "rejected")
   assert_true(
     result.blockers.contains(
@@ -289,8 +291,8 @@ test "simulation rejects drift in declared component energy instead of trusting 
 ///|
 test "identical inputs produce byte-equivalent deterministic receipts" {
   let design = test_design([[0, 3], [1, 3], [2, 3], [3, 3]])
-  let first = simulate(design, test_dem()).to_json().stringify()
-  let second = simulate(design, test_dem()).to_json().stringify()
+  let first = @robot_mission.simulate(design, test_dem()).to_json().stringify()
+  let second = @robot_mission.simulate(design, test_dem()).to_json().stringify()
   assert_eq(first, second)
 }
 
@@ -333,7 +335,7 @@ test "file simulation verifies staged MoonRobo identity and bridge safety" {
   @fsx.write_string_to_file(root + "/terrain.csv", test_dem())
   let design = test_design([[0, 3], [1, 3], [2, 3], [3, 3]])
   @fsx.write_string_to_file(root + "/design.json", design.to_json().stringify())
-  guard simulate_files(
+  guard @robot_mission.simulate_files(
       root + "/design.json",
       root,
       root + "/accepted-result.json",
@@ -347,7 +349,7 @@ test "file simulation verifies staged MoonRobo identity and bridge safety" {
     artifact + "/bridge/bridge.json",
     "{ \"mode\": \"simulation-only\", \"physical_transport_enabled\": true, \"design_id\": \"test-rover\" }",
   )
-  guard simulate_files(
+  guard @robot_mission.simulate_files(
       root + "/design.json",
       root,
       root + "/rejected-result.json",

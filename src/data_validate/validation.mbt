@@ -1,15 +1,16 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct StoredValidationResult {
   root : String
   validation_report_id : String
   report_path : String
   catalog_path : String
   status : @data_core.ValidationStatus
-  finding_count : Int
-  blocker_count : Int
-  warning_count : Int
+  finding_count : Int32
+  blocker_count : Int32
+  warning_count : Int32
   report : @data_core.ValidationReport
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn report_id(generated_at_ms : Int64) -> String {
@@ -44,7 +45,7 @@ fn artifact_ref_key(artifact : @data_core.ArtifactRef) -> String {
 fn count_severity(
   findings : Array[@data_core.ValidationFinding],
   severity : @data_core.FindingSeverity,
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for finding in findings {
     if finding.severity == severity {

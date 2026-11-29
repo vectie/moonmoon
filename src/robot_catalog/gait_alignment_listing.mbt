@@ -1,11 +1,12 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitAlignmentCatalogDossier {
   root : String
   alignment_id : @robot_data.RobotGaitAlignmentId
   episode_id : @robot_data.RobotEpisodeId
   clip_id : @robot_data.RobotGaitClipId
   annotation_id : @robot_data.RobotGaitAnnotationId
-  catalog_entry_count : Int
+  catalog_entry_count : Int32
   source_artifact : @data_core.ArtifactRef
   dataset_artifact : @data_core.ArtifactRef
   version_artifact : @data_core.ArtifactRef
@@ -14,15 +15,15 @@ pub(all) struct RobotGaitAlignmentCatalogDossier {
   dataset : @data_core.DatasetManifest
   version : @data_core.DatasetVersion
   validation_status : @data_core.ValidationStatus
-  blocker_count : Int
-  warning_count : Int
-  alignment_ref_count : Int
-  model_ref_count : Int
-  data_ref_count : Int
+  blocker_count : Int32
+  warning_count : Int32
+  alignment_ref_count : Int32
+  model_ref_count : Int32
+  data_ref_count : Int32
   alignment_ref_uris : Array[String]
   model_ref_uris : Array[String]
   data_ref_uris : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn gait_alignment_version_id(
@@ -41,7 +42,7 @@ fn strip_v1(version_id : String) -> String {
 }
 
 ///|
-fn parent_id_at(version : @data_core.DatasetVersion, index : Int) -> String {
+fn parent_id_at(version : @data_core.DatasetVersion, index : Int32) -> String {
   if index < version.parent_version_ids.length() {
     strip_v1(version.parent_version_ids[index])
   } else {

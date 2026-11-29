@@ -1,10 +1,11 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotRolloutCatalogDossier {
   root : String
   rollout_id : @robot_data.RobotRolloutId
   episode_id : @robot_data.RobotEpisodeId
   task_label_id : @robot_data.RobotTaskLabelId
-  catalog_entry_count : Int
+  catalog_entry_count : Int32
   source_artifact : @data_core.ArtifactRef
   dataset_artifact : @data_core.ArtifactRef
   version_artifact : @data_core.ArtifactRef
@@ -13,15 +14,15 @@ pub(all) struct RobotRolloutCatalogDossier {
   dataset : @data_core.DatasetManifest
   version : @data_core.DatasetVersion
   validation_status : @data_core.ValidationStatus
-  blocker_count : Int
-  warning_count : Int
-  rollout_ref_count : Int
-  model_ref_count : Int
-  data_ref_count : Int
+  blocker_count : Int32
+  warning_count : Int32
+  rollout_ref_count : Int32
+  model_ref_count : Int32
+  data_ref_count : Int32
   rollout_ref_uris : Array[String]
   model_ref_uris : Array[String]
   data_ref_uris : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn rollout_version_id(rollout_id : @robot_data.RobotRolloutId) -> String {

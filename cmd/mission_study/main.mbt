@@ -8,7 +8,7 @@ fn run() -> Unit raise {
         @fsx.read_file_to_string(draft_path),
         new_workspace,
       )
-      let study = @mission_adapter.decode_study(envelope.to_json().stringify())
+      let study = @mission_adapter.decode_study(Json(envelope).stringify())
       println(
         new_workspace +
         "/" +
@@ -26,15 +26,13 @@ fn run() -> Unit raise {
       )
       if envelope.contract_id == "moonmoon.mission-draft-envelope.v2" {
         println(
-          @mission_adapter.decode_sensitivity_draft(text)
-          .to_json()
-          .stringify(indent=2),
+          Json(@mission_adapter.decode_sensitivity_draft(text)).stringify(
+            indent=2,
+          ),
         )
       } else {
         println(
-          @mission_adapter.decode_mission_draft(text)
-          .to_json()
-          .stringify(indent=2),
+          Json(@mission_adapter.decode_mission_draft(text)).stringify(indent=2),
         )
       }
     }
@@ -69,7 +67,7 @@ fn run() -> Unit raise {
     }
     ["inspect", path] => {
       let study = @mission_adapter.decode_study(@fsx.read_file_to_string(path))
-      println(study.to_json().stringify(indent=2))
+      println(Json(study).stringify(indent=2))
     }
     ["export-result", path, session_id, output] => {
       let study = @mission_adapter.decode_study(@fsx.read_file_to_string(path))
@@ -106,11 +104,11 @@ fn main {
   run() catch {
     @mission_adapter.StudyError::InvalidStudy(message) => {
       println("Mission study error: " + message)
-      @sys.exit(2)
+      @env.exit(2)
     }
     error => {
       println("Mission study error: " + error.to_string())
-      @sys.exit(2)
+      @env.exit(2)
     }
   }
 }

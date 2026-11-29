@@ -17,14 +17,14 @@ test "mesh exports Z-up local metre vertices and upward NW-SE faces" {
   assert_eq(num(field(result, "source_translation_m"), "y"), -19.0)
   assert_eq(num(field(result, "counts"), "triangles"), 2.0)
   assert_eq(num(field(result, "counts"), "unreferenced_vertices"), 0.0)
-  assert_eq(field(result, "status"), "complete-sampled-surface".to_json())
+  assert_eq(field(result, "status"), Json("complete-sampled-surface"))
   assert_true(
     mesh_text(result, "cells_csv").contains("0,0,101,-17,4,1,0,2,true,known\n"),
   )
   assert_true(
     mesh_text(result, "faces_csv").contains("1,0,0,1,1,3,4\n2,0,0,2,1,4,2\n"),
   )
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "physical_readiness"), Json(false))
 }
 
 ///|
@@ -40,7 +40,7 @@ test "mesh NODATA removes whole touching quads without bridging holes" {
   assert_eq(num(counts, "omitted_unknown_quads"), 1.0)
   assert_eq(num(counts, "triangles"), 2.0)
   assert_eq(num(counts, "unreferenced_vertices"), 1.0)
-  assert_eq(field(result, "status"), "partial-surface".to_json())
+  assert_eq(field(result, "status"), Json("partial-surface"))
   assert_true(mesh_text(result, "obj_text").contains("f 1 3 4\nf 1 4 2\n"))
   assert_true(
     mesh_text(result, "cells_csv").contains("0,2,2,1,,,,,false,unknown\n"),
@@ -60,7 +60,7 @@ test "mesh no surface distinguishes known isolated samples from unknown" {
       ("ncols 2 nrows 2 xllcenter 0 yllcenter 0 cellsize 1 0 1 2 -9999", 3),
     ] {
     let result = @terrain_import.export_mesh_bundle(bundle(text))
-    assert_eq(field(result, "status"), "no-surface".to_json())
+    assert_eq(field(result, "status"), Json("no-surface"))
     assert_eq(
       num(field(result, "counts"), "known_vertices"),
       expected_vertices.to_double(),
@@ -89,7 +89,7 @@ test "mesh replay recomputes output and refuses altered data or extra fields" {
     ] {
     let altered = @json.parse(result.stringify())
     guard altered is Object(fields) else { fail("Expected mesh") }
-    fields[key] = "Changed".to_json()
+    fields[key] = Json("Changed")
     try @terrain_import.reopen_mesh_bundle(altered.stringify()) catch {
       _ => ()
     } noraise {
@@ -149,7 +149,7 @@ test "mesh deterministic export binds source and refuses stale imported samples"
   assert_eq(@terrain_import.export_mesh_bundle(source), expected)
   let altered = @json.parse(source)
   guard altered is Object(fields) else { fail("Expected source") }
-  fields["samples"] = ([] : Array[Json]).to_json()
+  fields["samples"] = Json(([] : Array[Json]))
   try @terrain_import.export_mesh_bundle(altered.stringify()) catch {
     _ => ()
   } noraise {

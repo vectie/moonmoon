@@ -18,7 +18,7 @@ pub fn first_trusted_square_catalog_evidence() -> Array[SiteCatalogEvidence]
 
 pub fn first_trusted_square_dossier() -> SiteDossier
 
-pub fn first_trusted_square_json() -> Json
+pub fn first_trusted_square_json() -> @json.Json
 
 pub fn first_trusted_square_markdown() -> String
 
@@ -26,13 +26,14 @@ pub fn first_trusted_square_site() -> @core.LunarSite
 
 pub fn missing_catalog_validation_evidence() -> SiteCatalogValidationEvidence
 
-pub fn render_json(SiteDossier) -> Json
+pub fn render_json(SiteDossier) -> @json.Json
 
 pub fn render_markdown(SiteDossier) -> String
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SiteCatalogEvidence {
   artifact : @data_core.ArtifactRef
   authority : String
@@ -40,18 +41,20 @@ pub(all) struct SiteCatalogEvidence {
   source_url : String
   ref_uris : Array[String]
   linked_source_ids : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SiteCatalogValidationEvidence {
   artifact : @data_core.ArtifactRef
   validation_status : @data_core.ValidationStatus
   ready : Bool
-  finding_count : Int
-  blocker_count : Int
-  warning_count : Int
+  finding_count : Int32
+  blocker_count : Int32
+  warning_count : Int32
   summary : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct SiteDossier {
   site : @core.LunarSite
   datasets : Array[@terrain.TerrainSourceManifest]
@@ -73,9 +76,8 @@ pub(all) struct SiteDossier {
   summary : String
   blockers : Array[String]
   next_questions : Array[String]
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

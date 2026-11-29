@@ -5,10 +5,10 @@
 /// Equal-cost choices are deterministic in source row-major order.
 pub fn route_bundle(
   source_bundle : String,
-  start_row : Int,
-  start_col : Int,
-  goal_row : Int,
-  goal_col : Int,
+  start_row : Int32,
+  start_col : Int32,
+  goal_row : Int32,
+  goal_col : Int32,
   max_grade_deg : Double,
   uphill_weight : Double,
 ) -> Json raise ImportError {
@@ -49,11 +49,11 @@ fn route_grid(
 // Callers validate bounds and known endpoint elevations before searching.
 fn route_path(
   grid : AsciiGrid,
-  start : Int,
-  goal : Int,
+  start : Int32,
+  goal : Int32,
   max_grade_deg : Double,
   uphill_weight : Double,
-) -> Array[Int] raise ImportError {
+) -> Array[Int32] raise ImportError {
   let search = route_search(
     grid,
     start,
@@ -67,12 +67,16 @@ fn route_path(
 ///|
 priv struct RouteSearch {
   costs : Array[Double?]
-  previous : Array[Int]
+  previous : Array[Int32]
 }
 
 ///|
-fn RouteSearch::path(self : RouteSearch, start : Int, goal : Int) -> Array[Int] {
-  let reversed : Array[Int] = []
+fn RouteSearch::path(
+  self : RouteSearch,
+  start : Int32,
+  goal : Int32,
+) -> Array[Int32] {
+  let reversed : Array[Int32] = []
   if self.costs[goal] is Some(_) {
     let mut at = goal
     while at != start {
@@ -89,11 +93,11 @@ fn RouteSearch::path(self : RouteSearch, start : Int, goal : Int) -> Array[Int] 
 // None searches the whole known-cell graph; Some stops at the settled goal.
 fn route_search(
   grid : AsciiGrid,
-  start : Int,
-  goal : Int?,
+  start : Int32,
+  goal : Int32?,
   max_grade_deg : Double,
   uphill_weight : Double,
-  reverse_edges? : Bool = false,
+  reverse_edges~ : Bool = false,
 ) -> RouteSearch raise ImportError {
   let count = grid.values.length()
   let costs : Array[Double?] = Array::make(count, None)

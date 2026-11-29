@@ -1,10 +1,11 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum LunarReviewStatus {
   AcceptedForSoftwareProof
   NeedsSourceUpgrade
   NeedsHumanReview
   Rejected
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn lunar_review_status_label(status : LunarReviewStatus) -> String {

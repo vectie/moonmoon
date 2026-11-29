@@ -28,16 +28,16 @@ test "coarsen averages only complete blocks and records observed partial extrema
   assert_eq(num(cells[1], "observed_min_m"), 10.0)
   assert_eq(num(cells[1], "observed_max_m"), 18.0)
   assert_eq(field(cells[1], "mean_elevation_m"), Json::null())
-  assert_eq(field(cells[1], "coverage"), "partial-block-withheld".to_json())
+  assert_eq(field(cells[1], "coverage"), Json("partial-block-withheld"))
   assert_eq(num(cells[2], "known_count"), 0.0)
   assert_eq(field(cells[2], "observed_min_m"), Json::null())
   assert_eq(field(cells[2], "observed_max_m"), Json::null())
   assert_eq(num(cells[3], "mean_elevation_m"), 0.0)
   assert_eq(num(result, "known_coarse_cells"), 2.0)
   assert_eq(num(result, "unknown_coarse_cells"), 2.0)
-  assert_eq(field(result, "status"), "partial-coverage".to_json())
-  assert_eq(field(result, "navigation_authority"), false.to_json())
-  assert_eq(field(result, "physical_readiness"), false.to_json())
+  assert_eq(field(result, "status"), Json("partial-coverage"))
+  assert_eq(field(result, "navigation_authority"), Json(false))
+  assert_eq(field(result, "physical_readiness"), Json(false))
   assert_true(
     mesh_text(result, "cells_csv").contains(
       "0,1,0,2,2,2,106,-14,3,4,10,18,,partial-block-withheld\n",
@@ -59,7 +59,7 @@ test "coarsen keeps corner extent spacing and top to bottom block centers" {
   assert_eq(num(terrain, "origin_x"), 100.0)
   assert_eq(num(terrain, "origin_y"), -20.0)
   assert_eq(num(terrain, "cell_size"), 4.0)
-  assert_eq(field(terrain, "origin_kind"), "corner".to_json())
+  assert_eq(field(terrain, "origin_kind"), Json("corner"))
   let grid = @terrain_import.parse_ascii_grid(
     mesh_text(result, "ascii_grid_text"),
   )
@@ -142,8 +142,8 @@ test "coarsen all unknown and degree inputs remain explicitly limited" {
   let result = @terrain_import.coarsen_bundle(
     source, 2, "unknown", "No coverage",
   )
-  assert_eq(field(result, "status"), "unknown-only".to_json())
-  assert_eq(field(result, "horizontal_unit"), "degrees".to_json())
+  assert_eq(field(result, "status"), Json("unknown-only"))
+  assert_eq(field(result, "horizontal_unit"), Json("degrees"))
   assert_true(
     mesh_text(result, "overview_svg").contains("All source elevations unknown"),
   )
@@ -176,7 +176,7 @@ test "coarsen supports imported XYZ and terrain revisions with source-bound reco
       "Declared revision",
     )
     assert_eq(field(result, "source_bundle"), source)
-    assert_eq(field(result, "status"), status.to_json())
+    assert_eq(field(result, "status"), Json(status))
     assert_eq(
       @terrain_import.reopen_coarsen_bundle(result.stringify(indent=4)),
       result,
@@ -250,7 +250,7 @@ test "coarsen receipt reopens deterministically and refuses changed outputs and 
     ] {
     let altered = @json.parse(result.stringify())
     guard altered is Object(fields) else { fail("object") }
-    fields[key] = "changed".to_json()
+    fields[key] = Json("changed")
     try @terrain_import.reopen_coarsen_bundle(altered.stringify()) catch {
       _ => ()
     } noraise {
@@ -260,7 +260,7 @@ test "coarsen receipt reopens deterministically and refuses changed outputs and 
   for factor in [1.5, -1.0, 4097.0] {
     let altered = @json.parse(result.stringify())
     guard altered is Object(fields) else { fail("object") }
-    fields["factor"] = factor.to_json()
+    fields["factor"] = Json(factor)
     try @terrain_import.reopen_coarsen_bundle(altered.stringify()) catch {
       _ => ()
     } noraise {

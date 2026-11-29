@@ -335,7 +335,7 @@ fn execute_simulation(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  match write_json(replay_receipt_path, replay_receipt.to_json()) {
+  match write_json(replay_receipt_path, Json(replay_receipt)) {
     Ok(_) => ()
     Err(error) => return Err(error)
   }
@@ -367,7 +367,7 @@ fn execute_simulation(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  match write_json(provenance_path, provenance.to_json()) {
+  match write_json(provenance_path, Json(provenance)) {
     Ok(_) => ()
     Err(error) => return Err(error)
   }
@@ -386,7 +386,7 @@ fn execute_simulation(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  match write_json(evaluation_path, evaluation.to_json()) {
+  match write_json(evaluation_path, Json(evaluation)) {
     Ok(_) => ()
     Err(error) => return Err(error)
   }
@@ -518,7 +518,7 @@ fn execute_inspection(
       )
     }
   } else {
-    match write_json(output_path, evaluation.to_json()) {
+    match write_json(output_path, Json(evaluation)) {
       Ok(_) => ()
       Err(error) => return Err(error)
     }
@@ -644,7 +644,7 @@ fn adapter_result_from_receipt(
     external_job_id: "moonmoon-local-\{request.attempt_id}",
     status: receipt.status,
     output_digest: if receipt.status == "succeeded" {
-      sha256_text(receipt.to_json().stringify())
+      sha256_text(Json(receipt).stringify())
     } else {
       ""
     },
@@ -666,7 +666,7 @@ fn persist_terminal(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  match write_json(receipt_path, receipt.to_json()) {
+  match write_json(receipt_path, Json(receipt)) {
     Ok(_) => ()
     Err(error) => return Err(error)
   }
@@ -676,7 +676,7 @@ fn persist_terminal(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  match write_json(result_path, result.to_json()) {
+  match write_json(result_path, Json(result)) {
     Ok(_) => ()
     Err(error) => return Err(error)
   }
@@ -690,7 +690,7 @@ fn persist_terminal(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  match write_json(state_path, state.to_json()) {
+  match write_json(state_path, Json(state)) {
     Ok(_) => Ok(result)
     Err(error) => Err(error)
   }
@@ -772,11 +772,11 @@ pub fn invoke(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  match write_json(request_path, request.to_json()) {
+  match write_json(request_path, Json(request)) {
     Ok(_) => ()
     Err(error) => return Err(error)
   }
-  match write_json(state_path, running_record(request).to_json()) {
+  match write_json(state_path, Json(running_record(request))) {
     Ok(_) => ()
     Err(error) => return Err(error)
   }
@@ -832,7 +832,7 @@ fn persist_reconciliation(
     Ok(value) => value
     Err(error) => return Err(error)
   }
-  match write_json(path, report.to_json()) {
+  match write_json(path, Json(report)) {
     Ok(_) => Ok(report)
     Err(error) => Err(error)
   }
@@ -1054,7 +1054,7 @@ pub fn reconcile(
       Ok(value) => value
       Err(error) => return Err(error)
     }
-    match write_json(result_path, result.to_json()) {
+    match write_json(result_path, Json(result)) {
       Ok(_) => ()
       Err(error) => return Err(error)
     }

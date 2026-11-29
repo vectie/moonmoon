@@ -23,10 +23,10 @@
 /// ```
 pub fn route_json(
   source_bundle : String,
-  start_row : Int,
-  start_col : Int,
-  goal_row : Int,
-  goal_col : Int,
+  start_row : Int32,
+  start_col : Int32,
+  goal_row : Int32,
+  goal_col : Int32,
   max_grade_deg : Double,
   uphill_weight : Double,
 ) -> String {

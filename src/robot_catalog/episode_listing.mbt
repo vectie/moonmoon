@@ -1,8 +1,9 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotEpisodeCatalogDossier {
   root : String
   episode_id : @robot_data.RobotEpisodeId
-  catalog_entry_count : Int
+  catalog_entry_count : Int32
   source_artifact : @data_core.ArtifactRef
   dataset_artifact : @data_core.ArtifactRef
   version_artifact : @data_core.ArtifactRef
@@ -11,18 +12,18 @@ pub(all) struct RobotEpisodeCatalogDossier {
   dataset : @data_core.DatasetManifest
   version : @data_core.DatasetVersion
   validation_status : @data_core.ValidationStatus
-  blocker_count : Int
-  warning_count : Int
-  data_ref_count : Int
-  signal_ref_count : Int
-  replay_ref_count : Int
-  quality_ref_count : Int
+  blocker_count : Int32
+  warning_count : Int32
+  data_ref_count : Int32
+  signal_ref_count : Int32
+  replay_ref_count : Int32
+  quality_ref_count : Int32
   data_ref_uris : Array[String]
   model_ref_uris : Array[String]
   signal_ref_uris : Array[String]
   replay_ref_uris : Array[String]
   quality_ref_uris : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn episode_version_id(episode_id : @robot_data.RobotEpisodeId) -> String {

@@ -1,10 +1,12 @@
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct SimulationImportIssue {
   code : String
   message : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson)
 pub(all) struct SimulationSpatialInput {
   artifact_id : String
   artifact_digest : String
@@ -21,14 +23,14 @@ pub(all) struct SimulationSpatialInput {
   declared_losses : Array[String]
   authority_envelope_id : String
   evidence_claim : String
-} derive(Debug, Eq, ToJson)
+}
 
 ///|
 fn issue(
   code : String,
   message : String,
 ) -> Result[SimulationSpatialInput, SimulationImportIssue] {
-  Err({ code, message })
+  Err({ code, message, })
 }
 
 ///|

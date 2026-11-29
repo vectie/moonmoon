@@ -10,3 +10,8 @@ output/
 node_modules/
 dist/
 ui/rabbita-moon/.generated/
+# Runtime data and rendered evidence do not belong in a Mooncakes source release.
+assets/
+data/sources/lunar_ephemeris/kernels/
+docs/ui-evidence/
+ui/rabbita-moon/assets/

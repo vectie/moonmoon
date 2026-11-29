@@ -53,7 +53,7 @@ test "coverage changes are distinct and incomplete totals never subtracted" {
     ] {
     assert_eq(
       field(at(result, "changes", step), "coverage_change"),
-      expected.to_json(),
+      Json(expected),
     )
   }
   assert_eq(field(result, "summary_delta"), Json::null())
@@ -76,7 +76,7 @@ test "identical sources retain stationary repeats and null undefined grade" {
   let result = @terrain_import.compare_path_bundle(
     source, source, path, 45.0, 1.0,
   )
-  assert_eq(field(result, "input_path_text"), path.to_json())
+  assert_eq(field(result, "input_path_text"), Json(path))
   assert_eq(num(field(result, "counts"), "segment_status_transitions"), 0.0)
   assert_eq(num(field(result, "summary_delta"), "objective_cost_m"), 0.0)
   assert_eq(field(at(result, "changes", 1), "grade_delta_deg"), Json::null())
@@ -107,9 +107,11 @@ test "mismatched frames units dimensions centers and spacing are rejected" {
       bundle("ncols 2 nrows 1 xllcenter 0 yllcenter 0 cellsize 20 0 1"),
     ] {
     assert_true(
-      (try? @terrain_import.compare_path_bundle(
-        source, candidate, "0,0", 45.0, 0.0,
-      ))
+      (Ok(
+        @terrain_import.compare_path_bundle(source, candidate, "0,0", 45.0, 0.0),
+      ) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }
@@ -130,15 +132,21 @@ test "comparison inherits invalid path and parameter rejection" {
   )
   for path in ["", "0,0\n0,2", "0,3", "bad"] {
     assert_true(
-      (try? @terrain_import.compare_path_bundle(source, source, path, 45.0, 0.0))
+      (Ok(@terrain_import.compare_path_bundle(source, source, path, 45.0, 0.0)) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }
   for (grade, weight) in [(90.0, 0.0), (-1.0, 0.0), (45.0, -1.0)] {
     assert_true(
-      (try? @terrain_import.compare_path_bundle(
-        source, source, "0,0", grade, weight,
-      ))
+      (Ok(
+        @terrain_import.compare_path_bundle(
+          source, source, "0,0", grade, weight,
+        ),
+      ) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }

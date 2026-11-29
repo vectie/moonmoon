@@ -1,19 +1,22 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MoonbookAnswer {
   kind : String
   title : String
   body : String
   sources : Array[String]
   state : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MoonbookLocalizedAnswer {
   en_us : MoonbookAnswer
   zh_hans : MoonbookAnswer
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MoonbookRegistry {
   empty : MoonbookLocalizedAnswer
   blocked : MoonbookLocalizedAnswer
@@ -22,7 +25,7 @@ pub(all) struct MoonbookRegistry {
   robot_authority : MoonbookLocalizedAnswer
   project : MoonbookLocalizedAnswer
   unknown : MoonbookLocalizedAnswer
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn moonbook_answer(
@@ -32,7 +35,7 @@ fn moonbook_answer(
   sources : Array[String],
   state : String,
 ) -> MoonbookAnswer {
-  { kind, title, body, sources, state }
+  { kind, title, body, sources, state, }
 }
 
 ///|
@@ -40,7 +43,7 @@ fn moonbook_localized_answer(
   en_us : MoonbookAnswer,
   zh_hans : MoonbookAnswer,
 ) -> MoonbookLocalizedAnswer {
-  { en_us, zh_hans }
+  { en_us, zh_hans, }
 }
 
 ///|
@@ -212,5 +215,5 @@ pub fn moonbook_registry(view : TrustedSquareViewModel) -> MoonbookRegistry {
 
 ///|
 pub fn moonbook_registry_json(view : TrustedSquareViewModel) -> Json {
-  moonbook_registry(view).to_json()
+  Json(moonbook_registry(view))
 }

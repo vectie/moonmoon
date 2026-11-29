@@ -20,7 +20,7 @@ fn comparison_delta(before : Json, after : Json) -> Json raise ImportError {
     (Number(a, ..), Number(b, ..)) => {
       let delta = b - a
       need(finite(delta), "Comparison delta overflows; rescale the sources")
-      delta.to_json()
+      Json(delta)
     }
     _ => Json::null()
   }
@@ -126,7 +126,7 @@ pub fn compare_path_bundle(
   let old_summary = comparison_field(before, "summary")
   let new_summary = comparison_field(after, "summary")
   let summary : Json = if old_summary is Object(_) && new_summary is Object(_) {
-    let deltas : Map[String, Json] = Map::new()
+    let deltas : Map[String, Json] = Map([])
     for
       key in [
         "horizontal_distance_m", "piecewise_3d_distance_m", "ascent_m", "descent_m",
@@ -137,7 +137,7 @@ pub fn compare_path_bundle(
         comparison_field(new_summary, key),
       )
     }
-    deltas.to_json()
+    Json(deltas)
   } else {
     Json::null()
   }
@@ -190,6 +190,6 @@ pub fn compare_path_bundle(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid comparison")
   }
-  fields["comparison_digest"] = identity.to_json()
+  fields["comparison_digest"] = Json(identity)
   result
 }

@@ -3,8 +3,8 @@
 extern "js" fn bind_terrain_import(
   convert : (String, String, String, String, String) -> String,
   reopen : (String) -> String,
-  analyze : (String, String, Int, Double) -> String,
-  route : (String, Int, Int, Int, Int, Double, Double) -> String,
+  analyze : (String, String, Int32, Double) -> String,
+  route : (String, Int32, Int32, Int32, Int32, Double, Double) -> String,
 ) -> Unit = "(convert, reopen, analyze, route) => globalThis.__moonmoonBindTerrainImport?.(convert, reopen, analyze, route)"
 
 ///|

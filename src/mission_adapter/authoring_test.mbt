@@ -4,7 +4,7 @@ fn authoring_parent_text() -> String raise {
 }
 
 ///|
-fn authoring_draft(robot? : String = "") -> @mission_adapter.MissionDraft raise {
+fn authoring_draft(robot~ : String = "") -> @mission_adapter.MissionDraft raise {
   let parent_text = authoring_parent_text()
   let envelope : @mission_adapter.StudyEnvelope = @json.from_json(
     @json.parse(parent_text),
@@ -33,13 +33,13 @@ fn authoring_draft(robot? : String = "") -> @mission_adapter.MissionDraft raise 
 
 ///|
 fn authoring_envelope(draft : @mission_adapter.MissionDraft) -> String {
-  let draft_json = draft.to_json().stringify(indent=2) + "\n"
+  let draft_json = Json(draft).stringify(indent=2) + "\n"
   let envelope : @mission_adapter.MissionDraftEnvelope = {
     contract_id: "moonmoon.mission-draft-envelope.v1",
     draft_digest: "sha256:" + study_hash(draft_json),
     draft_json,
   }
-  envelope.to_json().stringify(indent=2) + "\n"
+  Json(envelope).stringify(indent=2) + "\n"
 }
 
 ///|
@@ -56,10 +56,12 @@ fn authoring_new_root(label : String) -> String raise {
 ///|
 fn authoring_result(
   study : @mission_adapter.MissionStudy,
-  index : Int,
+  index : Int32,
 ) -> @robot_mission.RobotMissionResult raise {
-  let ref = study.alternatives[index].result_ref
-  let source = study.sources.filter(item => item.artifact_ref == ref)[0]
+  let source_reference = study.alternatives[index].result_ref
+  let source = study.sources.filter(item => {
+      item.artifact_ref == source_reference
+    })[0]
   @json.from_json(@json.parse(source.text))
 }
 
@@ -70,7 +72,7 @@ test "authored frozen inputs run real simulator, preserve parent, and keep negat
   assert_eq(@mission_adapter.decode_mission_draft(text), draft)
   let root = authoring_new_root("energy")
   let result = @mission_adapter.run_mission_draft(text, root)
-  let study = @mission_adapter.decode_study(result.to_json().stringify())
+  let study = @mission_adapter.decode_study(Json(result).stringify())
   assert_eq(study.parent_digest, draft.parent_digest)
   assert_true(study.review_required)
   assert_false(study.physical_readiness)
@@ -96,14 +98,19 @@ test "authored frozen inputs run real simulator, preserve parent, and keep negat
     }),
   )
   assert_eq(authoring_parent_text(), draft.parent_envelope_json)
-  assert_true((try? @mission_adapter.run_mission_draft(text, root)) is Err(_))
+  assert_true(
+    (Ok(@mission_adapter.run_mission_draft(text, root)) catch {
+      error => Err(error)
+    })
+    is Err(_),
+  )
   @fsx.write_string_to_file(root + "/input-draft.json", text)
   println("authoring-energy-evidence=" + root)
   // A second fork from an authored dossier must remain usable.
   let second = {
     ..draft,
     revision: "authored-r3",
-    parent_envelope_json: result.to_json().stringify(),
+    parent_envelope_json: Json(result).stringify(),
     parent_digest: result.dossier_digest,
     base_session_id: study.alternatives[0].session_id,
   }
@@ -112,7 +119,7 @@ test "authored frozen inputs run real simulator, preserve parent, and keep negat
     authoring_new_root("second-fork"),
   )
   assert_eq(
-    @mission_adapter.decode_study(second_result.to_json().stringify()).parent_digest,
+    @mission_adapter.decode_study(Json(second_result).stringify()).parent_digest,
     result.dossier_digest,
   )
 }
@@ -128,7 +135,7 @@ test "actual MoonRobo-produced robot package runs compatible pair with calibrati
     authoring_envelope(draft),
     root,
   )
-  let study = @mission_adapter.decode_study(envelope.to_json().stringify())
+  let study = @mission_adapter.decode_study(Json(envelope).stringify())
   let result = authoring_result(study, 1)
   assert_eq(result.robot_id, "excavation-haul")
   assert_eq(result.robot_revision, "r1")
@@ -169,7 +176,7 @@ test "unknown faults produce native fail-closed evidence rather than invented ph
     authoring_envelope(draft),
     authoring_new_root("fault"),
   )
-  let study = @mission_adapter.decode_study(envelope.to_json().stringify())
+  let study = @mission_adapter.decode_study(Json(envelope).stringify())
   let result = authoring_result(study, 1)
   assert_eq(result.result, "rejected")
   assert_eq(result.scenario_outcome, "fail-closed")
@@ -199,7 +206,9 @@ test "invalid draft fields cannot overwrite parent or start execution" {
       },
     ] {
     assert_true(
-      (try? @mission_adapter.decode_mission_draft(authoring_envelope(draft)))
+      (Ok(@mission_adapter.decode_mission_draft(authoring_envelope(draft))) catch {
+        error => Err(error)
+      })
       is Err(_),
     )
   }
@@ -207,5 +216,10 @@ test "invalid draft fields cannot overwrite parent or start execution" {
     old="moonmoon.mission-draft-envelope.v1",
     new="physical",
   )
-  assert_true((try? @mission_adapter.decode_mission_draft(invalid)) is Err(_))
+  assert_true(
+    (Ok(@mission_adapter.decode_mission_draft(invalid)) catch {
+      error => Err(error)
+    })
+    is Err(_),
+  )
 }

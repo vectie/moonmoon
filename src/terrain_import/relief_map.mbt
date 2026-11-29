@@ -7,8 +7,8 @@ fn relief_svg(
   relief : Double,
   lx : Double,
   ly : Double,
-  known : Int,
-  unknown : Int,
+  known : Int32,
+  unknown : Int32,
   status : String,
   source_digest : String,
 ) -> String raise ImportError {

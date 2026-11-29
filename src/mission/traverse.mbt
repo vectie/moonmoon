@@ -1,11 +1,13 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum TraverseDecision {
   Allow
   Review
   Block
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TraverseProfile {
   profile_id : String
   label : String
@@ -14,18 +16,20 @@ pub(all) struct TraverseProfile {
   max_roughness_m : Double
   caution_roughness_m : Double
   min_confidence : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TraverseScore {
   profile : TraverseProfile
   decision : TraverseDecision
-  score : Int
+  score : Int32
   reasons : Array[String]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct IlluminationConstraint {
   constraint_id : String
   label : String
@@ -42,9 +46,10 @@ pub(all) struct IlluminationConstraint {
   caution_relief_shadow_risk : Double
   min_confidence : Double
   has_time_window_ephemeris : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LocalHorizonEvidence {
   evidence_id : String
   route_id : String
@@ -57,15 +62,15 @@ pub(all) struct LocalHorizonEvidence {
   output_path : String
   method_id : String
   generated_by : String
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
   cell_size_m : Double
   center_elevation_m : Double
   max_obstruction_elevation_m : Double
   max_horizon_angle_deg : Double
   min_sun_altitude_deg : Double
   max_sun_altitude_deg : Double
-  evaluated_sample_count : Int
+  evaluated_sample_count : Int32
   spherical_sunlit_hours : Double
   terrain_sunlit_hours : Double
   terrain_shadowed_hours : Double
@@ -78,21 +83,23 @@ pub(all) struct LocalHorizonEvidence {
   decision : TraverseDecision
   reasons : Array[String]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct HorizonAzimuthSample {
   sector_id : String
   label : String
   azimuth_center_deg : Double
-  obstruction_row : Int
-  obstruction_col : Int
+  obstruction_row : Int32
+  obstruction_col : Int32
   obstruction_elevation_m : Double
   distance_m : Double
   horizon_angle_deg : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct IlluminationAssessment {
   constraint : IlluminationConstraint
   evidence_dataset_id : String
@@ -103,9 +110,10 @@ pub(all) struct IlluminationAssessment {
   decision : TraverseDecision
   reasons : Array[String]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct EnergyBudget {
   budget_id : String
   label : String
@@ -124,38 +132,41 @@ pub(all) struct EnergyBudget {
   assumed_dark_survival_hours : Double
   verified_available_energy_wh : Double
   has_time_window_ephemeris : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PowerWindowSourceFile {
   file_id : String
   label : String
   source_url : String
   local_path : String
   sha256 : String
-  bytes : Int
+  bytes : Int32
   role : String
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PowerWindowComputation {
   method_id : String
   generated_by : String
-  time_step_minutes : Int
+  time_step_minutes : Int32
   horizon_model : String
   rover_power_model : String
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct PowerWindowEvidence {
   evidence_id : String
   source_status : String
   source_family_url : String
   local_source_path : String
   source_sha256 : String
-  source_bytes : Int
+  source_bytes : Int32
   source_files : Array[PowerWindowSourceFile]
   computation : PowerWindowComputation
   observer_geometry : @lunar_ephemeris.ObserverGeometryTimeline
@@ -171,13 +182,14 @@ pub(all) struct PowerWindowEvidence {
   confidence : Double
   has_time_window_ephemeris : Bool
   reasons : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct EnergyAssessment {
   budget : EnergyBudget
-  route_count : Int
-  blocked_route_count : Int
+  route_count : Int32
+  blocked_route_count : Int32
   estimated_drive_hours : Double
   estimated_dark_survival_hours : Double
   required_energy_wh : Double
@@ -186,9 +198,10 @@ pub(all) struct EnergyAssessment {
   decision : TraverseDecision
   reasons : Array[String]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct EnergyRemediationEvidence {
   evidence_id : String
   site_id : String
@@ -201,9 +214,9 @@ pub(all) struct EnergyRemediationEvidence {
   method_id : String
   generated_by : String
   source_budget_id : String
-  route_count_before_bound : Int
-  selected_route_count : Int
-  blocked_route_count : Int
+  route_count_before_bound : Int32
+  selected_route_count : Int32
+  blocked_route_count : Int32
   all_route_required_energy_wh : Double
   bounded_required_energy_wh : Double
   verified_available_energy_wh : Double
@@ -224,9 +237,10 @@ pub(all) struct EnergyRemediationEvidence {
   decision : TraverseDecision
   reasons : Array[String]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RouteCandidate {
   route_id : String
   label : String
@@ -241,20 +255,21 @@ pub(all) struct RouteCandidate {
   confidence : Double
   illumination : IlluminationAssessment
   decision : TraverseDecision
-  score : Int
+  score : Int32
   reasons : Array[String]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CorridorScanWindow {
   scan_id : String
   window_id : String
-  rank : Int
-  row_offset : Int
-  col_offset : Int
-  source_row_start : Int
-  source_col_start : Int
+  rank : Int32
+  row_offset : Int32
+  col_offset : Int32
+  source_row_start : Int32
+  source_col_start : Int32
   min_elevation_m : Double
   max_elevation_m : Double
   elevation_range_m : Double
@@ -263,7 +278,7 @@ pub(all) struct CorridorScanWindow {
   decision : TraverseDecision
   selected_route_id : String
   note : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn conservative_rover_profile() -> TraverseProfile {
@@ -333,7 +348,7 @@ pub fn first_trusted_square_northeast_stepout_horizon_evidence() -> LocalHorizon
 
 ///|
 pub fn first_trusted_square_northeast_stepout_horizon_json() -> Json {
-  first_trusted_square_northeast_stepout_horizon_evidence().to_json()
+  Json(first_trusted_square_northeast_stepout_horizon_evidence())
 }
 
 ///|
@@ -384,7 +399,7 @@ pub fn first_trusted_square_energy_remediation() -> EnergyRemediationEvidence {
 
 ///|
 pub fn first_trusted_square_energy_remediation_json() -> Json {
-  first_trusted_square_energy_remediation().to_json()
+  Json(first_trusted_square_energy_remediation())
 }
 
 ///|
@@ -494,7 +509,7 @@ fn add_reason_if(
 fn score_from_reasons(
   decision : TraverseDecision,
   reasons : Array[String],
-) -> Int {
+) -> Int32 {
   match decision {
     Allow => 90
     Review => 70 - reasons.length() * 8
@@ -598,7 +613,7 @@ fn route_score(
   decision : TraverseDecision,
   confidence : Double,
   illumination : IlluminationAssessment,
-) -> Int {
+) -> Int32 {
   let base = match decision {
     Allow => 88
     Review => 62
@@ -719,7 +734,7 @@ pub fn assess_illumination(
 }
 
 ///|
-fn blocked_route_count(routes : Array[RouteCandidate]) -> Int {
+fn blocked_route_count(routes : Array[RouteCandidate]) -> Int32 {
   let mut count = 0
   for route in routes {
     if route.decision == Block {

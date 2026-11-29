@@ -2,7 +2,7 @@
 fn reachability_svg(
   grid : AsciiGrid,
   costs : Array[Double?],
-  start : Int,
+  start : Int32,
   budget : Double,
 ) -> String {
   let size = (720.0 / grid.cols.to_double()).min(510.0 / grid.rows.to_double())

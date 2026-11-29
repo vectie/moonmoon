@@ -100,7 +100,7 @@ pub fn contour_bundle(
           let hits : Array[(Double, Double)] = []
           // Only an exact level vertex may legitimately be hit by two edges
           // at the same position. Track it independently of rounded positions.
-          let exact_vertices : Array[Int] = []
+          let exact_vertices : Array[Int32] = []
           for edge in 0..<3 {
             let i = vertices[edge]
             let j = vertices[(edge + 1) % 3]

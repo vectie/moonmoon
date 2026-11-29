@@ -27,5 +27,5 @@ fn main raise {
   let payload = @suite_adapter_preview.moonrobo_noetix_suite_adapter_payload_from_live_json_text(
     contract_json,
   )
-  println(payload.to_json().stringify(indent=2))
+  println(Json(payload).stringify(indent=2))
 }

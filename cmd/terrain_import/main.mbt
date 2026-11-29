@@ -607,7 +607,7 @@ fn run() -> Unit raise {
         status +
         ": submitted path assessed without rerouting; inspect path-report.md and path-assessment.csv.",
       )
-      if fields.get("coverage_complete") == Some(false.to_json()) {
+      if fields.get("coverage_complete") == Some(Json(false)) {
         println(
           "INCOMPLETE COVERAGE: whole-path totals unavailable; observed segments may be separated by unknown gaps.",
         )
@@ -712,7 +712,7 @@ fn run() -> Unit raise {
         fail("Output already exists; choose a new directory")
       }
       guard route is Object(fields) else { fail("Invalid waypoint report") }
-      let file_prefix = if fields.get("route_complete") == Some(true.to_json()) {
+      let file_prefix = if fields.get("route_complete") == Some(Json(true)) {
         "complete-"
       } else {
         "incomplete-prefix-"
@@ -752,7 +752,7 @@ fn run() -> Unit raise {
         fail("Missing waypoint status")
       }
       println(status + ": inspect waypoint-report.md and waypoint-legs.csv.")
-      if fields.get("route_complete") == Some(false.to_json()) {
+      if fields.get("route_complete") == Some(Json(false)) {
         println(
           "INCOMPLETE ROUTE: incomplete-prefix-* contains only the connected prefix; later legs are independent. Whole-route totals are unavailable.",
         )
@@ -897,11 +897,11 @@ fn main {
   run() catch {
     @raster.ImportError::InvalidRaster(message) => {
       println("Terrain import: " + message)
-      @sys.exit(2)
+      @env.exit(2)
     }
     error => {
       println("Terrain import: " + error.to_string())
-      @sys.exit(2)
+      @env.exit(2)
     }
   }
 }

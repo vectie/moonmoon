@@ -12,7 +12,6 @@ import {
   "vectie/moonmoon/src/terrain",
   "vectie/moonmoon/src/ui",
   "moonbitlang/core/env",
-  "moonbitlang/core/json",
 }
 
 pkgtype(kind: "executable")

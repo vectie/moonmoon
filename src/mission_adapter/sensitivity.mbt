@@ -1,15 +1,17 @@
 ///|
 /// Supported edits to one named variant. The parent and optional adopted robot
 /// are frozen once at batch level, never overridden by a variant.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionDraftVariant {
   variant_id : String
   name : String
   edits : MissionDraftEdits
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 /// A reference plus 2–4 sensitivity variants. This separate version preserves
 /// the public v1 single-edit contract and its exact native session identities.
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SensitivityMissionDraft {
   contract_id : String
   study_id : String
@@ -21,7 +23,7 @@ pub(all) struct SensitivityMissionDraft {
   variants : Array[MissionDraftVariant]
   review_required : Bool
   physical_execution_allowed : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 fn sensitivity_single(draft : SensitivityMissionDraft) -> MissionDraft {
@@ -72,7 +74,7 @@ pub fn decode_sensitivity_draft(
     draft.variants.length() >= 2 && draft.variants.length() <= 4,
     "Sensitivity draft requires 2–4 named variants plus one reference",
   )
-  let ids : Map[String, Bool] = {}
+  let ids : Map[String, Bool] = Map([])
   for variant in draft.variants {
     study_need(
       study_component(variant.variant_id) &&

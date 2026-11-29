@@ -18,13 +18,13 @@
 ///     10.0,
 ///   )
 ///   guard study is Object(fields) else { fail("Expected study") }
-///   assert_eq(fields.get("physical_readiness"), Some(false.to_json()))
+///   assert_eq(fields.get("physical_readiness"), Some(Json(false)))
 /// }
 /// ```
 pub fn reachability_bundle(
   source_bundle : String,
-  start_row : Int,
-  start_col : Int,
+  start_row : Int32,
+  start_col : Int32,
   max_grade_deg : Double,
   uphill_weight : Double,
   budget_m_equivalent : Double,
@@ -67,7 +67,7 @@ fn reachability_result(
   source : Json,
   grid : AsciiGrid,
   search : RouteSearch,
-  start : Int,
+  start : Int32,
   grade : Double,
   weight : Double,
   budget : Double,
@@ -170,7 +170,7 @@ fn reachability_result(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid reachability output")
   }
-  fields["reachability_digest"] = identity.to_json()
+  fields["reachability_digest"] = Json(identity)
   need(
     result.stringify(indent=2).length() + 1 <= 8388608,
     "Reachability bundle exceeds 8 MiB",
@@ -204,13 +204,13 @@ fn reachability_result(
 ///     1,
 ///   )
 ///   guard selection is Object(fields) else { fail("Expected selection") }
-///   assert_eq(fields.get("minimum_cost_m_equivalent"), Some(10.0.to_json()))
+///   assert_eq(fields.get("minimum_cost_m_equivalent"), Some(Json(10.0)))
 /// }
 /// ```
 pub fn reachability_path_bundle(
   exploration_text : String,
-  goal_row : Int,
-  goal_col : Int,
+  goal_row : Int32,
+  goal_col : Int32,
 ) -> Json raise ImportError {
   need(
     exploration_text.length() <= 8388608,
@@ -231,7 +231,7 @@ pub fn reachability_path_bundle(
     need(finite(value), "Reachability parameters must be finite")
     value
   }
-  fn index(key : String) -> Int raise ImportError {
+  fn index(key : String) -> Int32 raise ImportError {
     let v = value(key)
     need(
       v >= 0.0 && v < 4096.0 && v == v.floor(),

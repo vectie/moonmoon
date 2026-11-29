@@ -64,14 +64,14 @@ fn pds3_declaration(text : String) -> Pds3Declaration raise ImportError {
     )
   }
   let grid_fields : Map[String, Json] = Map([])
-  grid_fields["contract_id"] = "moonmoon.xyz-grid.v1".to_json()
+  grid_fields["contract_id"] = Json("moonmoon.xyz-grid.v1")
   for key in common {
     guard fields.get(key) is Some(value) else {
       raise InvalidRaster("Missing PDS3 grid field " + key)
     }
     grid_fields[key] = value
   }
-  let grid = xyz_specification(grid_fields.to_json().stringify())
+  let grid = xyz_specification(Json(grid_fields).stringify())
   for
     (origin, size, axis) in [
       (grid.origin_x, grid.cols, "X"),
@@ -167,7 +167,7 @@ fn pds3_image_from_hex(text : String) -> Bytes raise ImportError {
     text.length() <= 16384 && text.length() % 2 == 0,
     "Invalid PDS3 retained image hex length",
   )
-  fn digit(c : UInt16) -> Int raise ImportError {
+  fn digit(c : UInt16) -> Int32 raise ImportError {
     if c >= 48 && c <= 57 {
       c.to_int() - 48
     } else if c >= 97 && c <= 102 {
@@ -224,45 +224,47 @@ pub fn import_pds3_bundle(
   } else {
     "MSB_INTEGER"
   }
-  fields["contract_id"] = "moonmoon.terrain-pds3-import.v1".to_json()
-  fields["format"] = "pds3-detached-signed16-image".to_json()
-  fields["source_digest"] = digest(inputs.stringify()).to_json()
+  fields["contract_id"] = Json("moonmoon.terrain-pds3-import.v1")
+  fields["format"] = Json("pds3-detached-signed16-image")
+  fields["source_digest"] = Json(digest(inputs.stringify()))
   fields["source_inputs"] = inputs
-  fields["image_name"] = image_name.to_json()
-  fields["image_hex"] = @crypto.bytes_to_hex_string(image).to_json()
-  fields["image_byte_count"] = image.length().to_json()
-  fields["grid_specification_text"] = specification_text.to_json()
+  fields["image_name"] = Json(image_name)
+  fields["image_hex"] = Json(@crypto.bytes_to_hex_string(image))
+  fields["image_byte_count"] = Json(image.length())
+  fields["grid_specification_text"] = Json(specification_text)
   fields["nodata_value"] = Json::null()
-  fields["sample_type"] = sample_type.to_json()
-  fields["scaling_factor"] = label.scale.to_json()
-  fields["offset"] = label.offset.to_json()
-  fields["missing_constant"] = label.missing.to_json()
-  fields["invalid_constant"] = label.invalid.to_json()
-  fields["vertical_quantity"] = "elevation".to_json()
-  fields["vertical_datum"] = declaration.datum.to_json()
-  fields["uncertainty_note"] = declaration.uncertainty.to_json()
-  fields["decoded_samples_csv"] = samples_csv.to_json()
-  fields["decoded_samples_digest"] = digest(samples_csv).to_json()
-  fields["import_report_markdown"] = ("# PDS3 elevation import\n\n" +
-  "Local, caller-declared digital study inputs. No terrain truth or physical readiness established.\n\n" +
-  "- Raster: \{label.rows} rows by \{label.cols} columns, top-to-bottom and left-to-right\n" +
-  "- Decoding: \{sample_type}, signed 16-bit, no padding\n" +
-  "- Elevation metres = raw signed DN * \{label.scale} + \{label.offset}\n" +
-  "- Frame (caller declaration): \{spec.coordinate_frame}\n" +
-  "- Lower-left cell center: (\{spec.origin_x}, \{spec.origin_y}); square spacing \{spec.cell_size} \{spec.horizontal_unit}\n" +
-  "- Vertical datum (caller declaration): \{declaration.datum}\n" +
-  "- Uncertainty (caller declaration): \{declaration.uncertainty}\n" +
-  "- Source, terms and limitations: \{spec.source_note}\n" +
-  "- Input identity: \{digest(inputs.stringify())}\n\n" +
-  "See decoded-samples.csv for raw codes and converted elevations. Missing and invalid codes remain unknown and are omitted from terrain.csv. Other signed codes are values; no missing code is guessed. Label extrema are retained text only, not trusted statistics.\n\n" +
-  "The supplied grid controls coordinates. No map projection, georeferencing inference, vertical datum conversion, radius subtraction or interpolation is performed. Degree grids cannot use metre-only analyses. Floating-point scaling uses ordinary rounding; invalid intermediate arithmetic is refused.\n\n" +
-  "Retain terrain-import.json to replay all three inputs. Subsequent edits are declarations and retain this original. This profile is not a general PDS3 validator or external lunar dataset qualification.\n").to_json()
-  fields["limitations"] = [
+  fields["sample_type"] = Json(sample_type)
+  fields["scaling_factor"] = Json(label.scale)
+  fields["offset"] = Json(label.offset)
+  fields["missing_constant"] = Json(label.missing)
+  fields["invalid_constant"] = Json(label.invalid)
+  fields["vertical_quantity"] = Json("elevation")
+  fields["vertical_datum"] = Json(declaration.datum)
+  fields["uncertainty_note"] = Json(declaration.uncertainty)
+  fields["decoded_samples_csv"] = Json(samples_csv)
+  fields["decoded_samples_digest"] = Json(digest(samples_csv))
+  fields["import_report_markdown"] = Json(
+    "# PDS3 elevation import\n\n" +
+    "Local, caller-declared digital study inputs. No terrain truth or physical readiness established.\n\n" +
+    "- Raster: \{label.rows} rows by \{label.cols} columns, top-to-bottom and left-to-right\n" +
+    "- Decoding: \{sample_type}, signed 16-bit, no padding\n" +
+    "- Elevation metres = raw signed DN * \{label.scale} + \{label.offset}\n" +
+    "- Frame (caller declaration): \{spec.coordinate_frame}\n" +
+    "- Lower-left cell center: (\{spec.origin_x}, \{spec.origin_y}); square spacing \{spec.cell_size} \{spec.horizontal_unit}\n" +
+    "- Vertical datum (caller declaration): \{declaration.datum}\n" +
+    "- Uncertainty (caller declaration): \{declaration.uncertainty}\n" +
+    "- Source, terms and limitations: \{spec.source_note}\n" +
+    "- Input identity: \{digest(inputs.stringify())}\n\n" +
+    "See decoded-samples.csv for raw codes and converted elevations. Missing and invalid codes remain unknown and are omitted from terrain.csv. Other signed codes are values; no missing code is guessed. Label extrema are retained text only, not trusted statistics.\n\n" +
+    "The supplied grid controls coordinates. No map projection, georeferencing inference, vertical datum conversion, radius subtraction or interpolation is performed. Degree grids cannot use metre-only analyses. Floating-point scaling uses ordinary rounding; invalid intermediate arithmetic is refused.\n\n" +
+    "Retain terrain-import.json to replay all three inputs. Subsequent edits are declarations and retain this original. This profile is not a general PDS3 validator or external lunar dataset qualification.\n",
+  )
+  fields["limitations"] = Json([
     "Unverified caller-supplied source, grid, datum and uncertainty; no external dataset qualification.",
     "Only a bounded, detached, unpadded, one-band signed-16-bit IMAGE profile is supported. Unsupported label layouts are refused.",
     "Scaled quantity is explicitly declared elevation in metres. No radius subtraction, vertical conversion, projection or interpolation.",
     "Missing and invalid constants are checked in raw signed values before scaling; absent codes are not inferred.",
     "No mission acceptance, physical readiness or navigation authority.",
-  ].to_json()
+  ])
   bundle
 }

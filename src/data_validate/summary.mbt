@@ -1,36 +1,38 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DataRootValidationSummary {
   root : String
   status : String
   ready : Bool
-  catalog_entry_count : Int
-  source_count : Int
-  dataset_count : Int
-  version_count : Int
-  artifact_count : Int
-  lineage_count : Int
-  validation_report_count : Int
-  root_validation_report_count : Int
-  auxiliary_validation_report_count : Int
+  catalog_entry_count : Int32
+  source_count : Int32
+  dataset_count : Int32
+  version_count : Int32
+  artifact_count : Int32
+  lineage_count : Int32
+  validation_report_count : Int32
+  root_validation_report_count : Int32
+  auxiliary_validation_report_count : Int32
   latest_validation_artifact : @data_core.ArtifactRef
   validation_status : @data_core.ValidationStatus
-  finding_count : Int
-  blocker_count : Int
-  warning_count : Int
-  payload_ref_count : Int
-  source_payload_ref_count : Int
-  dataset_payload_ref_count : Int
-  version_payload_ref_count : Int
+  finding_count : Int32
+  blocker_count : Int32
+  warning_count : Int32
+  payload_ref_count : Int32
+  source_payload_ref_count : Int32
+  dataset_payload_ref_count : Int32
+  version_payload_ref_count : Int32
   dataset_kind_counts : Array[DataKindCount]
   payload_ref_kind_counts : Array[DataKindCount]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DataKindCount {
   kind : String
-  count : Int
-} derive(Debug, Eq, ToJson, FromJson)
+  count : Int32
+}
 
 ///|
 fn summary_issue(
@@ -38,7 +40,7 @@ fn summary_issue(
   path : String,
   message : String,
 ) -> @data_store.DataStoreIssue {
-  { code, path, message }
+  { code, path, message, }
 }
 
 ///|
@@ -56,7 +58,7 @@ fn latest_root_validation_entry(
 }
 
 ///|
-fn count_entries(catalog : @data_core.DataCatalog, kind : String) -> Int {
+fn count_entries(catalog : @data_core.DataCatalog, kind : String) -> Int32 {
   let mut count = 0
   for entry in catalog.entries {
     if entry.artifact_kind == kind {
@@ -67,7 +69,7 @@ fn count_entries(catalog : @data_core.DataCatalog, kind : String) -> Int {
 }
 
 ///|
-fn artifact_entry_count(catalog : @data_core.DataCatalog) -> Int {
+fn artifact_entry_count(catalog : @data_core.DataCatalog) -> Int32 {
   let mut count = 0
   for entry in catalog.entries {
     if entry.artifact_kind != "source" &&
@@ -82,7 +84,7 @@ fn artifact_entry_count(catalog : @data_core.DataCatalog) -> Int {
 }
 
 ///|
-fn root_validation_report_count(catalog : @data_core.DataCatalog) -> Int {
+fn root_validation_report_count(catalog : @data_core.DataCatalog) -> Int32 {
   let mut count = 0
   for entry in catalog.entries {
     if entry.artifact_kind == "validation-report" &&
@@ -97,18 +99,18 @@ fn root_validation_report_count(catalog : @data_core.DataCatalog) -> Int {
 fn increment_kind_count(counts : Array[DataKindCount], kind : String) -> Unit {
   for index in 0..<counts.length() {
     if counts[index].kind == kind {
-      counts[index] = { kind, count: counts[index].count + 1 }
+      counts[index] = { kind, count: counts[index].count + 1, }
       return
     }
   }
-  counts.push({ kind, count: 1 })
+  counts.push({ kind, count: 1, })
 }
 
 ///|
 fn count_payload_ref_kinds(
   refs : Array[@data_core.DataRef],
   counts : Array[DataKindCount],
-) -> Int {
+) -> Int32 {
   for data_ref in refs {
     increment_kind_count(counts, data_ref.kind)
   }

@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarProductSelection {
   selection_id : String
   source_id : String
@@ -12,14 +13,14 @@ pub(all) struct LunarProductSelection {
   image_bytes : Int64
   coordinate_frame : LunarCoordinateFrame
   coverage : LunarCoverage
-  lines : Int
-  samples : Int
+  lines : Int32
+  samples : Int32
   data_type : String
   unit : String
   value_offset_km : Double
   selection_reason : String
   review_status : LunarReviewStatus
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn first_trusted_square_lola_product_selection() -> LunarProductSelection {

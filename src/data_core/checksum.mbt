@@ -1,11 +1,12 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum ChecksumKind {
   Sha256
   TextSumV1
   BytesSumV1
   NoChecksum
   UnknownChecksumKind
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn checksum_kind_label(kind : ChecksumKind) -> String {
@@ -23,11 +24,12 @@ pub fn declared_checksum(
   kind : ChecksumKind,
   value : String,
 ) -> DeclaredChecksum {
-  { kind, value }
+  { kind, value, }
 }
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DeclaredChecksum {
   kind : ChecksumKind
   value : String
-} derive(Debug, Eq, ToJson, FromJson)
+}

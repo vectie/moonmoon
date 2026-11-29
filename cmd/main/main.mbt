@@ -68,7 +68,7 @@ fn arg_after(
 fn arg_offset(
   args : Array[String],
   marker : String,
-  offset : Int,
+  offset : Int32,
   fallback : String,
 ) -> String {
   for index in 0..<args.length() {
@@ -84,7 +84,7 @@ fn print_layout(args : Array[String]) -> Unit {
   let root = arg_after(args, "layout", ".")
   let book_id = arg_after(args, root, "<book-id>")
   let home = @moonmoon.moonsuite_product_home_for_workspace_root(root, book_id~)
-  println(home.to_json().stringify(indent=2))
+  println(Json(home).stringify(indent=2))
 }
 
 ///|
@@ -482,7 +482,7 @@ fn print_data_ingest(args : Array[String], output_json : Bool) -> Unit {
   match @lunar_catalog.ingest_first_trusted_square_catalog(root, 1L) {
     Ok(ingest) =>
       if output_json {
-        println(ingest.to_json().stringify(indent=2))
+        println(Json(ingest).stringify(indent=2))
       } else {
         let materialization = ingest.materialization
         println("MoonMoon first-site data ingest")
@@ -498,7 +498,7 @@ fn print_data_ingest(args : Array[String], output_json : Bool) -> Unit {
       }
     Err(error) =>
       if output_json {
-        println(error.to_json().stringify(indent=2))
+        println(Json(error).stringify(indent=2))
       } else {
         println("MoonMoon data ingest failed")
         println("- code: \{error.code}")
@@ -525,7 +525,7 @@ fn print_data_robot_model_ingest(
     ) {
     Ok(result) =>
       if output_json {
-        println(result.to_json().stringify(indent=2))
+        println(Json(result).stringify(indent=2))
       } else {
         let materialization = result.materialization
         println("MoonMoon robot model data ingest")
@@ -542,7 +542,7 @@ fn print_data_robot_model_ingest(
       }
     Err(error) =>
       if output_json {
-        println(error.to_json().stringify(indent=2))
+        println(Json(error).stringify(indent=2))
       } else {
         println("MoonMoon robot model ingest failed")
         println("- code: \{error.code}")
@@ -571,7 +571,7 @@ fn print_data_robot_episode_ingest(
     ) {
     Ok(result) =>
       if output_json {
-        println(result.to_json().stringify(indent=2))
+        println(Json(result).stringify(indent=2))
       } else {
         let materialization = result.materialization
         println("MoonMoon robot episode data ingest")
@@ -588,7 +588,7 @@ fn print_data_robot_episode_ingest(
       }
     Err(error) =>
       if output_json {
-        println(error.to_json().stringify(indent=2))
+        println(Json(error).stringify(indent=2))
       } else {
         println("MoonMoon robot episode ingest failed")
         println("- code: \{error.code}")
@@ -616,7 +616,7 @@ fn print_data_robot_telemetry_ingest(
     ) {
     Ok(result) =>
       if output_json {
-        println(result.to_json().stringify(indent=2))
+        println(Json(result).stringify(indent=2))
       } else {
         let materialization = result.materialization
         println("MoonMoon robot telemetry data ingest")
@@ -633,7 +633,7 @@ fn print_data_robot_telemetry_ingest(
       }
     Err(error) =>
       if output_json {
-        println(error.to_json().stringify(indent=2))
+        println(Json(error).stringify(indent=2))
       } else {
         println("MoonMoon robot telemetry ingest failed")
         println("- code: \{error.code}")
@@ -661,7 +661,7 @@ fn print_data_robot_gait_clip_ingest(
     ) {
     Ok(result) =>
       if output_json {
-        println(result.to_json().stringify(indent=2))
+        println(Json(result).stringify(indent=2))
       } else {
         let materialization = result.materialization
         println("MoonMoon robot gait clip data ingest")
@@ -678,7 +678,7 @@ fn print_data_robot_gait_clip_ingest(
       }
     Err(error) =>
       if output_json {
-        println(error.to_json().stringify(indent=2))
+        println(Json(error).stringify(indent=2))
       } else {
         println("MoonMoon robot gait clip ingest failed")
         println("- code: \{error.code}")
@@ -707,7 +707,7 @@ fn print_data_robot_gait_annotation_ingest(
     ) {
     Ok(result) =>
       if output_json {
-        println(result.to_json().stringify(indent=2))
+        println(Json(result).stringify(indent=2))
       } else {
         let materialization = result.materialization
         println("MoonMoon robot gait annotation data ingest")
@@ -725,7 +725,7 @@ fn print_data_robot_gait_annotation_ingest(
       }
     Err(error) =>
       if output_json {
-        println(error.to_json().stringify(indent=2))
+        println(Json(error).stringify(indent=2))
       } else {
         println("MoonMoon robot gait annotation ingest failed")
         println("- code: \{error.code}")
@@ -757,7 +757,7 @@ fn print_data_robot_gait_alignment_ingest(
     ) {
     Ok(result) =>
       if output_json {
-        println(result.to_json().stringify(indent=2))
+        println(Json(result).stringify(indent=2))
       } else {
         let materialization = result.materialization
         println("MoonMoon robot gait alignment data ingest")
@@ -777,7 +777,7 @@ fn print_data_robot_gait_alignment_ingest(
       }
     Err(error) =>
       if output_json {
-        println(error.to_json().stringify(indent=2))
+        println(Json(error).stringify(indent=2))
       } else {
         println("MoonMoon robot gait alignment ingest failed")
         println("- code: \{error.code}")
@@ -808,7 +808,7 @@ fn print_data_robot_task_label_ingest(
     ) {
     Ok(result) =>
       if output_json {
-        println(result.to_json().stringify(indent=2))
+        println(Json(result).stringify(indent=2))
       } else {
         let materialization = result.materialization
         println("MoonMoon robot task label data ingest")
@@ -827,7 +827,7 @@ fn print_data_robot_task_label_ingest(
       }
     Err(error) =>
       if output_json {
-        println(error.to_json().stringify(indent=2))
+        println(Json(error).stringify(indent=2))
       } else {
         println("MoonMoon robot task label ingest failed")
         println("- code: \{error.code}")
@@ -858,7 +858,7 @@ fn print_data_robot_rollout_ingest(
     ) {
     Ok(result) =>
       if output_json {
-        println(result.to_json().stringify(indent=2))
+        println(Json(result).stringify(indent=2))
       } else {
         let materialization = result.materialization
         println("MoonMoon robot rollout summary data ingest")
@@ -877,7 +877,7 @@ fn print_data_robot_rollout_ingest(
       }
     Err(error) =>
       if output_json {
-        println(error.to_json().stringify(indent=2))
+        println(Json(error).stringify(indent=2))
       } else {
         println("MoonMoon robot rollout summary ingest failed")
         println("- code: \{error.code}")
@@ -892,8 +892,8 @@ fn print_data_robot_model_json(args : Array[String]) -> Unit {
   let root = data_robot_model_json_root(args)
   let model_id = data_robot_model_json_id(args)
   match @robot_catalog.robot_model_catalog_dossier_from_root(root, model_id) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -903,8 +903,8 @@ fn print_data_robot_episode_json(args : Array[String]) -> Unit {
   let episode_id = data_robot_episode_json_id(args)
   match
     @robot_catalog.robot_episode_catalog_dossier_from_root(root, episode_id) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -914,8 +914,8 @@ fn print_data_robot_telemetry_json(args : Array[String]) -> Unit {
   let stream_id = data_robot_telemetry_json_id(args)
   match
     @robot_catalog.robot_telemetry_catalog_dossier_from_root(root, stream_id) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -925,8 +925,8 @@ fn print_data_robot_gait_clip_json(args : Array[String]) -> Unit {
   let clip_id = data_robot_gait_clip_json_id(args)
   match
     @robot_catalog.robot_gait_clip_catalog_dossier_from_root(root, clip_id) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -938,8 +938,8 @@ fn print_data_robot_gait_annotation_json(args : Array[String]) -> Unit {
     @robot_catalog.robot_gait_annotation_catalog_dossier_from_root(
       root, annotation_id,
     ) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -951,8 +951,8 @@ fn print_data_robot_gait_alignment_json(args : Array[String]) -> Unit {
     @robot_catalog.robot_gait_alignment_catalog_dossier_from_root(
       root, alignment_id,
     ) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -964,8 +964,8 @@ fn print_data_robot_task_label_json(args : Array[String]) -> Unit {
     @robot_catalog.robot_task_label_catalog_dossier_from_root(
       root, task_label_id,
     ) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -975,8 +975,8 @@ fn print_data_robot_rollout_json(args : Array[String]) -> Unit {
   let rollout_id = data_robot_rollout_json_id(args)
   match
     @robot_catalog.robot_rollout_catalog_dossier_from_root(root, rollout_id) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -984,8 +984,8 @@ fn print_data_robot_rollout_json(args : Array[String]) -> Unit {
 fn print_data_robot_json(args : Array[String]) -> Unit {
   let root = data_robot_json_root(args)
   match @robot_catalog.robot_catalog_root_dossier_from_root(root) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -993,8 +993,8 @@ fn print_data_robot_json(args : Array[String]) -> Unit {
 fn print_data_robot_readiness_json(args : Array[String]) -> Unit {
   let root = data_robot_readiness_json_root(args)
   match @robot_catalog.robot_migration_readiness_from_root(root) {
-    Ok(readiness) => println(readiness.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(readiness) => println(Json(readiness).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -1003,7 +1003,7 @@ fn print_data_robot_ui_json(args : Array[String]) -> Unit {
   let root = data_robot_ui_json_root(args)
   match @ui.robot_readiness_catalog_json(root) {
     Ok(json) => println(json.stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -1012,7 +1012,7 @@ fn print_data_robot_ui_html(args : Array[String]) -> Unit {
   let root = data_robot_ui_html_root(args)
   match @ui.robot_readiness_catalog_html(root) {
     Ok(html) => println(html)
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -1020,8 +1020,8 @@ fn print_data_robot_ui_html(args : Array[String]) -> Unit {
 fn print_data_site_json(args : Array[String]) -> Unit {
   let root = data_site_root(args)
   match @site_catalog.first_trusted_square_dossier_from_catalog_root(root) {
-    Ok(dossier) => println(dossier.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(dossier) => println(Json(dossier).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -1030,7 +1030,7 @@ fn print_data_ui_json(args : Array[String]) -> Unit {
   let root = data_ui_json_root(args)
   match @ui.first_trusted_square_catalog_json(root) {
     Ok(json) => println(json.stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -1039,7 +1039,7 @@ fn print_data_ui_html(args : Array[String]) -> Unit {
   let root = data_ui_html_root(args)
   match @ui.first_trusted_square_catalog_html(root) {
     Ok(html) => println(html)
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 
@@ -1047,8 +1047,8 @@ fn print_data_ui_html(args : Array[String]) -> Unit {
 fn print_data_root_json(args : Array[String]) -> Unit {
   let root = data_root_json_root(args)
   match @data_validate.data_root_validation_summary_from_root(root) {
-    Ok(summary) => println(summary.to_json().stringify(indent=2))
-    Err(error) => println(error.to_json().stringify(indent=2))
+    Ok(summary) => println(Json(summary).stringify(indent=2))
+    Err(error) => println(Json(error).stringify(indent=2))
   }
 }
 

@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitAnnotationDirectoryImportRequest {
   root : String
   source_dir : String
@@ -8,17 +9,19 @@ pub(all) struct RobotGaitAnnotationDirectoryImportRequest {
   model_id : @robot_data.RobotModelId
   imported_at_ms : Int64
   source_label : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ImportedRobotGaitAnnotationPayload {
   source_path : String
   relative_path : String
   payload_path : String
   annotation : @robot_data.RobotGaitAnnotationPayloadRef
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotGaitAnnotationDirectoryImportResult {
   root : String
   source_dir : String
@@ -26,11 +29,11 @@ pub(all) struct RobotGaitAnnotationDirectoryImportResult {
   clip_id : @robot_data.RobotGaitClipId
   robot_id : @robot_data.RobotId
   model_id : @robot_data.RobotModelId
-  payload_count : Int
+  payload_count : Int32
   gait_annotation : @robot_data.RobotGaitAnnotationManifest
   payloads : Array[ImportedRobotGaitAnnotationPayload]
   materialization : RobotCatalogMaterialization
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn robot_gait_annotation_directory_import_request(
@@ -41,7 +44,7 @@ pub fn robot_gait_annotation_directory_import_request(
   robot_id : @robot_data.RobotId,
   model_id : @robot_data.RobotModelId,
   imported_at_ms : Int64,
-  source_label? : String = "Robot gait annotation directory import",
+  source_label~ : String = "Robot gait annotation directory import",
 ) -> RobotGaitAnnotationDirectoryImportRequest {
   {
     root,
@@ -105,7 +108,7 @@ fn gait_annotation_role(relative_path : String) -> String {
 }
 
 ///|
-fn annotation_line_count(body : String) -> Int {
+fn annotation_line_count(body : String) -> Int32 {
   if body.length() == 0 {
     0
   } else {
@@ -211,7 +214,7 @@ pub fn import_robot_gait_annotation_directory(
       annotation_line_count(body),
       payload,
     )
-    payloads.push({ source_path, relative_path, payload_path, annotation })
+    payloads.push({ source_path, relative_path, payload_path, annotation, })
   }
   let gait_annotation = @robot_data.robot_gait_annotation_manifest(
     request.annotation_id,

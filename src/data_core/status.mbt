@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum DataStatus {
   Raw
   Verified
@@ -6,7 +7,7 @@ pub(all) enum DataStatus {
   Rejected
   Blocked
   UnknownStatus
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn data_status_label(status : DataStatus) -> String {
@@ -21,11 +22,12 @@ pub fn data_status_label(status : DataStatus) -> String {
 }
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum ValidationStatus {
   Passed
   Warning
   BlockedValidation
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn validation_status_label(status : ValidationStatus) -> String {
@@ -37,11 +39,12 @@ pub fn validation_status_label(status : ValidationStatus) -> String {
 }
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum FindingSeverity {
   Info
   WarningSeverity
   Blocker
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn finding_severity_label(severity : FindingSeverity) -> String {

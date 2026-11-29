@@ -3,9 +3,9 @@ fn coordinate_waypoint_index(
   value : Double,
   origin : Double,
   spacing : Double,
-  size : Int,
+  size : Int32,
   label : String,
-) -> Int raise ImportError {
+) -> Int32 raise ImportError {
   let offset = (value - origin) / spacing
   need(finite(offset), "Waypoint coordinate offset overflows for " + label)
   let nearest = @math.round(offset)
@@ -146,18 +146,18 @@ pub fn route_coordinate_waypoints_bundle(
   }
   let report = json_text(result, "report_markdown") +
     "\n## Coordinate input\nInput x,y values use the source's declared metre frame. Each axis must be within 1e-7 cell units of a source cell center. coordinates.csv retains the exact original input; coordinate-mapping.csv records every input and selected center. waypoints.csv is the equivalent row,col input for the existing route command. No arbitrary-point snapping, reprojection or interpolation. The coordinate frame is caller-declared and not independently verified.\n"
-  fields["contract_id"] = "moonmoon.terrain-coordinate-waypoint-route.v1".to_json()
-  fields["coordinate_waypoints_csv"] = coordinates_csv.to_json()
-  fields["coordinate_waypoints_csv_digest"] = digest(coordinates_csv).to_json()
-  fields["coordinate_mapping_csv"] = mapping_csv.to_json()
-  fields["coordinate_mapping_csv_digest"] = digest(mapping_csv).to_json()
-  fields["coordinate_stops"] = records.to_json()
-  fields["coordinate_tolerance_cells"] = 0.0000001.to_json()
-  fields["coordinate_frame"] = json_text(source, "coordinate_frame").to_json()
-  fields["horizontal_unit"] = "m".to_json()
-  fields["report_markdown"] = report.to_json()
+  fields["contract_id"] = Json("moonmoon.terrain-coordinate-waypoint-route.v1")
+  fields["coordinate_waypoints_csv"] = Json(coordinates_csv)
+  fields["coordinate_waypoints_csv_digest"] = Json(digest(coordinates_csv))
+  fields["coordinate_mapping_csv"] = Json(mapping_csv)
+  fields["coordinate_mapping_csv_digest"] = Json(digest(mapping_csv))
+  fields["coordinate_stops"] = Json(records)
+  fields["coordinate_tolerance_cells"] = Json(0.0000001)
+  fields["coordinate_frame"] = Json(json_text(source, "coordinate_frame"))
+  fields["horizontal_unit"] = Json("m")
+  fields["report_markdown"] = Json(report)
   fields.remove("route_digest")
   let identity = digest(result.stringify())
-  fields["route_digest"] = identity.to_json()
+  fields["route_digest"] = Json(identity)
   result
 }

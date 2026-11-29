@@ -1,5 +1,5 @@
 ///|
-fn mission_path_stage(decision : String, handoff_status : String) -> Int {
+fn mission_path_stage(decision : String, handoff_status : String) -> Int32 {
   if decision.contains("block") || decision.contains("gated") {
     3
   } else if handoff_status.contains("block") || handoff_status.contains("gated") {
@@ -11,10 +11,10 @@ fn mission_path_stage(decision : String, handoff_status : String) -> Int {
 
 ///|
 fn mission_path_step(
-  number : Int,
+  number : Int32,
   label : String,
   icon_name : String,
-  current : Int,
+  current : Int32,
   blocked : Bool,
 ) -> Html {
   let state = if number < current {

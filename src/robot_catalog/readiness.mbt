@@ -1,36 +1,39 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RobotMigrationReadiness {
   root : String
   status : String
   ready : Bool
   validation_artifact : @data_core.ArtifactRef
   validation_status : @data_core.ValidationStatus
-  blocker_count : Int
-  warning_count : Int
-  model_count : Int
-  episode_count : Int
-  telemetry_stream_count : Int
-  gait_clip_count : Int
-  gait_annotation_count : Int
-  gait_alignment_count : Int
-  task_label_count : Int
-  rollout_count : Int
-  signal_ref_count : Int
-  replay_ref_count : Int
-  quality_ref_count : Int
-  telemetry_ref_count : Int
-  gait_ref_count : Int
-  gait_annotation_ref_count : Int
-  gait_alignment_ref_count : Int
-  task_label_ref_count : Int
-  rollout_ref_count : Int
-  data_ref_count : Int
+  blocker_count : Int32
+  warning_count : Int32
+  model_count : Int32
+  episode_count : Int32
+  telemetry_stream_count : Int32
+  gait_clip_count : Int32
+  gait_annotation_count : Int32
+  gait_alignment_count : Int32
+  task_label_count : Int32
+  rollout_count : Int32
+  signal_ref_count : Int32
+  replay_ref_count : Int32
+  quality_ref_count : Int32
+  telemetry_ref_count : Int32
+  gait_ref_count : Int32
+  gait_annotation_ref_count : Int32
+  gait_alignment_ref_count : Int32
+  task_label_ref_count : Int32
+  rollout_ref_count : Int32
+  data_ref_count : Int32
   next_action : String
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
-fn robot_signal_ref_count(episodes : Array[RobotEpisodeCatalogDossier]) -> Int {
+fn robot_signal_ref_count(
+  episodes : Array[RobotEpisodeCatalogDossier],
+) -> Int32 {
   let mut count = 0
   for episode in episodes {
     count += episode.signal_ref_count
@@ -39,7 +42,9 @@ fn robot_signal_ref_count(episodes : Array[RobotEpisodeCatalogDossier]) -> Int {
 }
 
 ///|
-fn robot_replay_ref_count(episodes : Array[RobotEpisodeCatalogDossier]) -> Int {
+fn robot_replay_ref_count(
+  episodes : Array[RobotEpisodeCatalogDossier],
+) -> Int32 {
   let mut count = 0
   for episode in episodes {
     count += episode.replay_ref_count
@@ -48,7 +53,9 @@ fn robot_replay_ref_count(episodes : Array[RobotEpisodeCatalogDossier]) -> Int {
 }
 
 ///|
-fn robot_quality_ref_count(episodes : Array[RobotEpisodeCatalogDossier]) -> Int {
+fn robot_quality_ref_count(
+  episodes : Array[RobotEpisodeCatalogDossier],
+) -> Int32 {
   let mut count = 0
   for episode in episodes {
     count += episode.quality_ref_count
@@ -59,7 +66,7 @@ fn robot_quality_ref_count(episodes : Array[RobotEpisodeCatalogDossier]) -> Int 
 ///|
 fn robot_telemetry_ref_count(
   streams : Array[RobotTelemetryCatalogDossier],
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for stream in streams {
     count += stream.telemetry_ref_count
@@ -68,7 +75,7 @@ fn robot_telemetry_ref_count(
 }
 
 ///|
-fn robot_gait_ref_count(clips : Array[RobotGaitClipCatalogDossier]) -> Int {
+fn robot_gait_ref_count(clips : Array[RobotGaitClipCatalogDossier]) -> Int32 {
   let mut count = 0
   for clip in clips {
     count += clip.gait_ref_count
@@ -79,7 +86,7 @@ fn robot_gait_ref_count(clips : Array[RobotGaitClipCatalogDossier]) -> Int {
 ///|
 fn robot_gait_annotation_ref_count(
   annotations : Array[RobotGaitAnnotationCatalogDossier],
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for annotation in annotations {
     count += annotation.annotation_ref_count
@@ -90,7 +97,7 @@ fn robot_gait_annotation_ref_count(
 ///|
 fn robot_gait_alignment_ref_count(
   alignments : Array[RobotGaitAlignmentCatalogDossier],
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for alignment in alignments {
     count += alignment.alignment_ref_count
@@ -101,7 +108,7 @@ fn robot_gait_alignment_ref_count(
 ///|
 fn robot_task_label_ref_count(
   labels : Array[RobotTaskLabelCatalogDossier],
-) -> Int {
+) -> Int32 {
   let mut count = 0
   for label in labels {
     count += label.task_label_ref_count
@@ -110,7 +117,9 @@ fn robot_task_label_ref_count(
 }
 
 ///|
-fn robot_rollout_ref_count(rollouts : Array[RobotRolloutCatalogDossier]) -> Int {
+fn robot_rollout_ref_count(
+  rollouts : Array[RobotRolloutCatalogDossier],
+) -> Int32 {
   let mut count = 0
   for rollout in rollouts {
     count += rollout.rollout_ref_count
@@ -121,14 +130,14 @@ fn robot_rollout_ref_count(rollouts : Array[RobotRolloutCatalogDossier]) -> Int 
 ///|
 fn readiness_next_action(
   dossier : RobotCatalogRootDossier,
-  signal_ref_count : Int,
-  quality_ref_count : Int,
-  telemetry_ref_count : Int,
-  gait_ref_count : Int,
-  gait_annotation_ref_count : Int,
-  gait_alignment_ref_count : Int,
-  task_label_ref_count : Int,
-  rollout_ref_count : Int,
+  signal_ref_count : Int32,
+  quality_ref_count : Int32,
+  telemetry_ref_count : Int32,
+  gait_ref_count : Int32,
+  gait_annotation_ref_count : Int32,
+  gait_alignment_ref_count : Int32,
+  task_label_ref_count : Int32,
+  rollout_ref_count : Int32,
 ) -> String {
   if dossier.blocker_count > 0 {
     "repair data-root validation blockers before migrating more robot data"

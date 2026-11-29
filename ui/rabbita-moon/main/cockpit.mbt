@@ -12,7 +12,7 @@ fn stage_control(
   id : String,
   label : String,
   icon_name : String,
-  primary? : Bool = false,
+  primary~ : Bool = false,
 ) -> Html {
   let klass = if primary {
     "control icon-control primary"

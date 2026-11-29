@@ -1,4 +1,5 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum ViewLayerKind {
   ElevationLayer
   SlopeLayer
@@ -7,9 +8,10 @@ pub(all) enum ViewLayerKind {
   RouteLayer
   EvidenceLayer
   PowerLayer
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LayerToggle {
   layer_id : String
   kind : ViewLayerKind
@@ -19,35 +21,38 @@ pub(all) struct LayerToggle {
   legend_min : Double
   legend_max : Double
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct ViewportGeometry {
-  rows : Int
-  cols : Int
+  rows : Int32
+  cols : Int32
   cell_size_m : Double
-  tile_width_px : Int
-  tile_height_px : Int
-  viewport_width_px : Int
-  viewport_height_px : Int
-} derive(Debug, Eq, ToJson, FromJson)
+  tile_width_px : Int32
+  tile_height_px : Int32
+  viewport_width_px : Int32
+  viewport_height_px : Int32
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CellLayerValue {
   layer_id : String
   value : Double
   value_label : String
   status : String
   intensity : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TerrainCellView {
   cell_id : String
-  row : Int
-  col : Int
-  x_px : Int
-  y_px : Int
+  row : Int32
+  col : Int32
+  x_px : Int32
+  y_px : Int32
   elevation_m : Double
   slope_grade : Double
   roughness_m : Double
@@ -56,9 +61,10 @@ pub(all) struct TerrainCellView {
   confidence : Double
   source_dataset_id : String
   layer_values : Array[CellLayerValue]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RouteMissionWindowView {
   decision : String
   time_start_utc : String
@@ -69,16 +75,17 @@ pub(all) struct RouteMissionWindowView {
   minimum_solar_clearance_deg : Double
   maximum_solar_clearance_deg : Double
   meets_illumination_constraint : Bool
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RouteIlluminationView {
   decision : String
   confidence : Double
   relief_shadow_risk : Double
   max_horizon_angle_deg : Double
   max_sun_altitude_deg : Double
-  evaluated_sample_count : Int
+  evaluated_sample_count : Int32
   spherical_sunlit_hours : Double
   terrain_sunlit_hours : Double
   terrain_shadowed_hours : Double
@@ -93,31 +100,34 @@ pub(all) struct RouteIlluminationView {
   horizon_evidence_path : String
   horizon_profile : Array[RouteHorizonSampleView]
   recommended_window : RouteMissionWindowView
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RouteHorizonSampleView {
   label : String
   azimuth_center_deg : Double
   horizon_angle_deg : Double
   obstruction_elevation_m : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RouteView {
   route_id : String
   label : String
   selected : Bool
   decision : String
-  score : Int
+  score : Int32
   max_grade : Double
   roughness_m : Double
   evidence_tile_id : String
   illumination : RouteIlluminationView
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct RouteOverlay {
   overlay_id : String
   route_id : String
@@ -128,9 +138,10 @@ pub(all) struct RouteOverlay {
   viewport_ref : String
   status : String
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct GlobeOverlayPoint {
   point_id : String
   label : String
@@ -138,23 +149,25 @@ pub(all) struct GlobeOverlayPoint {
   longitude_deg : Double
   role : String
   status : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct GlobeOverlayPath {
   path_id : String
   label : String
   kind : String
   status : String
   points : Array[GlobeOverlayPoint]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct GlobeOverlayWindow {
   window_id : String
-  rank : Int
-  row_offset : Int
-  col_offset : Int
+  rank : Int32
+  row_offset : Int32
+  col_offset : Int32
   latitude_deg : Double
   longitude_deg : Double
   decision : String
@@ -162,9 +175,10 @@ pub(all) struct GlobeOverlayWindow {
   selected_route_id : String
   max_neighbor_grade : Double
   roughness_m : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct GlobeOverlayView {
   overlay_id : String
   source_dataset_id : String
@@ -174,17 +188,18 @@ pub(all) struct GlobeOverlayView {
   selected_route_trace : GlobeOverlayPath
   corridor_windows : Array[GlobeOverlayWindow]
   hardware_authority : String
-  blocker_count : Int
+  blocker_count : Int32
   status : String
   summary : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct CorridorWindowView {
   window_id : String
-  rank : Int
-  row_offset : Int
-  col_offset : Int
+  rank : Int32
+  row_offset : Int32
+  col_offset : Int32
   min_elevation_m : Double
   max_elevation_m : Double
   elevation_range_m : Double
@@ -192,22 +207,24 @@ pub(all) struct CorridorWindowView {
   roughness_m : Double
   decision : String
   selected_route_id : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct InspectorFact {
   fact_id : String
   label : String
   value : String
   status : String
   evidence_path : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TileInspector {
   cell_id : String
-  row : Int
-  col : Int
+  row : Int32
+  col : Int32
   elevation_m : Double
   slope_grade : Double
   roughness_m : Double
@@ -219,9 +236,10 @@ pub(all) struct TileInspector {
   confidence : Double
   layer_values : Array[CellLayerValue]
   notes : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SourcePanel {
   dataset_id : String
   catalog_artifact_kind : String
@@ -237,23 +255,25 @@ pub(all) struct SourcePanel {
   review_status : String
   checksum : String
   generated_by : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct SiteScorecard {
   decision : String
-  score : Int
+  score : Int32
   terrain_hazard : String
-  route_candidates : Int
-  blocked_route_candidates : Int
+  route_candidates : Int32
+  blocked_route_candidates : Int32
   selected_route_id : String
   available_energy_wh : Double
   energy_margin_wh : Double
   confidence : Double
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarLightingSampleView {
   timestamp_utc : String
   sun_body_x : Double
@@ -267,9 +287,10 @@ pub(all) struct LunarLightingSampleView {
   earth_altitude_deg : Double
   earth_azimuth_deg : Double
   earth_illuminated_fraction : Double
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct LunarLightingView {
   method_id : String
   frame_id : String
@@ -277,12 +298,13 @@ pub(all) struct LunarLightingView {
   orientation_source_path : String
   target_lat_deg : Double
   target_lon_deg : Double
-  sample_step_minutes : Int
-  default_sample_index : Int
+  sample_step_minutes : Int32
+  default_sample_index : Int32
   samples : Array[LunarLightingSampleView]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct TrustedSquareViewModel {
   view_id : String
   site_id : String
@@ -305,4 +327,4 @@ pub(all) struct TrustedSquareViewModel {
   lighting : LunarLightingView
   inspector_facts : Array[InspectorFact]
   blockers : Array[String]
-} derive(Debug, Eq, ToJson, FromJson)
+}

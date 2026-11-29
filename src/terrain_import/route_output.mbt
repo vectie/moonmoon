@@ -2,9 +2,9 @@
 fn route_result(
   source : Json,
   grid : AsciiGrid,
-  path : Array[Int],
-  start : Int,
-  goal : Int,
+  path : Array[Int32],
+  start : Int32,
+  goal : Int32,
   max_grade_deg : Double,
   uphill_weight : Double,
 ) -> Json raise ImportError {
@@ -135,16 +135,16 @@ fn route_result(
   guard result is Object(fields) else {
     raise InvalidRaster("Invalid internal route result")
   }
-  fields["route_digest"] = identity.to_json()
+  fields["route_digest"] = Json(identity)
   result
 }
 
 ///|
 fn route_svg(
   grid : AsciiGrid,
-  path : Array[Int],
-  start : Int,
-  goal : Int,
+  path : Array[Int32],
+  start : Int32,
+  goal : Int32,
 ) -> String {
   let size = (720.0 / grid.cols.to_double()).min(560.0 / grid.rows.to_double())
   let left = (860.0 - grid.cols.to_double() * size) / 2.0

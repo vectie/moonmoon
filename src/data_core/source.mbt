@@ -2,6 +2,7 @@
 pub type SourceId = String
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct DataSource {
   source_id : SourceId
   authority : String
@@ -11,7 +12,7 @@ pub(all) struct DataSource {
   citation : String
   created_at_ms : Int64
   source_refs : Array[DataRef]
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn data_source(
@@ -22,7 +23,7 @@ pub fn data_source(
   license : String,
   citation : String,
   created_at_ms : Int64,
-  source_refs? : Array[DataRef] = [],
+  source_refs~ : Array[DataRef] = [],
 ) -> DataSource {
   {
     source_id,

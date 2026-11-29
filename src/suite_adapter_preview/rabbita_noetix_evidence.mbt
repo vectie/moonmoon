@@ -32,8 +32,8 @@ priv struct RabbitaNoetixGeneratedContactPatch {
   center : RabbitaNoetixGeneratedVec3
   half_length_m : Double
   half_width_m : Double
-  sample_count : Int
-  contact_count : Int
+  sample_count : Int32
+  contact_count : Int32
   min_clearance_m : Double
   max_clearance_m : Double
   average_surface_elevation_m : Double
@@ -78,7 +78,7 @@ priv struct RabbitaNoetixGeneratedJointStep {
 
 ///|
 priv struct RabbitaNoetixGeneratedHingeFrame {
-  frame_index : Int
+  frame_index : Int32
   time_s : Double
   dt_s : Double
   steps : Array[RabbitaNoetixGeneratedJointStep]

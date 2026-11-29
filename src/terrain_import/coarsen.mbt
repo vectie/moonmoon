@@ -1,6 +1,6 @@
 ///|
 priv struct CoarseCell {
-  known : Int
+  known : Int32
   minimum : Double?
   maximum : Double?
   mean : Double?
@@ -65,9 +65,9 @@ fn coarsen_mean(
 ///|
 fn coarsen_cell(
   grid : AsciiGrid,
-  row : Int,
-  col : Int,
-  factor : Int,
+  row : Int32,
+  col : Int32,
+  factor : Int32,
 ) -> CoarseCell raise ImportError {
   let mut known = 0
   let mut minimum : Double? = None
@@ -120,7 +120,7 @@ fn coarsen_cell(
 /// ```
 pub fn coarsen_bundle(
   source_bundle : String,
-  factor : Int,
+  factor : Int32,
   tile_id : String,
   reason : String,
 ) -> Json raise ImportError {

@@ -18,51 +18,53 @@ pub fn validate_root(String, Int64) -> Result[@data_core.ValidationReport, @data
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DataKindCount {
   kind : String
-  count : Int
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+  count : Int32
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct DataRootValidationSummary {
   root : String
   status : String
   ready : Bool
-  catalog_entry_count : Int
-  source_count : Int
-  dataset_count : Int
-  version_count : Int
-  artifact_count : Int
-  lineage_count : Int
-  validation_report_count : Int
-  root_validation_report_count : Int
-  auxiliary_validation_report_count : Int
+  catalog_entry_count : Int32
+  source_count : Int32
+  dataset_count : Int32
+  version_count : Int32
+  artifact_count : Int32
+  lineage_count : Int32
+  validation_report_count : Int32
+  root_validation_report_count : Int32
+  auxiliary_validation_report_count : Int32
   latest_validation_artifact : @data_core.ArtifactRef
   validation_status : @data_core.ValidationStatus
-  finding_count : Int
-  blocker_count : Int
-  warning_count : Int
-  payload_ref_count : Int
-  source_payload_ref_count : Int
-  dataset_payload_ref_count : Int
-  version_payload_ref_count : Int
+  finding_count : Int32
+  blocker_count : Int32
+  warning_count : Int32
+  payload_ref_count : Int32
+  source_payload_ref_count : Int32
+  dataset_payload_ref_count : Int32
+  version_payload_ref_count : Int32
   dataset_kind_counts : Array[DataKindCount]
   payload_ref_kind_counts : Array[DataKindCount]
   next_action : String
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
+#derive(Eq, @debug.Debug, @json.FromJson, @json.ToJson)
 pub(all) struct StoredValidationResult {
   root : String
   validation_report_id : String
   report_path : String
   catalog_path : String
   status : @data_core.ValidationStatus
-  finding_count : Int
-  blocker_count : Int
-  warning_count : Int
+  finding_count : Int32
+  blocker_count : Int32
+  warning_count : Int32
   report : @data_core.ValidationReport
-} derive(Eq, ToJson, @debug.Debug, @json.FromJson)
+}
 
 // Type aliases
 
 // Traits
-

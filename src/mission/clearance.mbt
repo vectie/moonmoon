@@ -1,27 +1,31 @@
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum MissionClearanceKind {
   TerrainGradeClearance
   IlluminationConfidenceClearance
   EnergyMarginClearance
   OperatorReviewClearance
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum MissionClearanceStatus {
   AcceptedEvidence
   RejectedEvidence
   NeedsEvidence
   ActionRequired
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) enum MissionClearanceReviewDecision {
   ClearanceAccept
   ClearanceReject
   ClearanceRequestEvidence
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionClearanceTransition {
   transition_id : String
   clearance_id : String
@@ -30,9 +34,10 @@ pub(all) struct MissionClearanceTransition {
   recorded_at_utc : String
   evidence_ref : String
   rationale : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionClearanceItem {
   clearance_id : String
   kind : MissionClearanceKind
@@ -45,9 +50,10 @@ pub(all) struct MissionClearanceItem {
   required : String
   clearance_action : String
   accepted_evidence_id : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
+#derive(Debug, Eq, ToJson, FromJson)
 pub(all) struct MissionClearancePlan {
   plan_id : String
   route_id : String
@@ -58,7 +64,7 @@ pub(all) struct MissionClearancePlan {
   accepted_items : Array[String]
   rejected_items : Array[String]
   next_action : String
-} derive(Debug, Eq, ToJson, FromJson)
+}
 
 ///|
 pub fn mission_clearance_kind_label(kind : MissionClearanceKind) -> String {

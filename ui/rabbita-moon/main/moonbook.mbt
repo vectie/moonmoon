@@ -3,7 +3,7 @@ fn moonbook_topic(
   topic_id : String,
   title : String,
   detail : String,
-  active? : Bool = false,
+  active~ : Bool = false,
 ) -> Html {
   button(
     class=if active { "moonbook-topic active" } else { "moonbook-topic" },
