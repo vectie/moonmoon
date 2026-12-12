@@ -3,7 +3,7 @@
 The native `terrain_import contours INPUT/terrain-import.json NEW-DIRECTORY LEVEL...`
 command turns an imported, revised, cropped or mosaic terrain into a portable
 contour map. Select 1–32 unique finite elevations in metres. Existing output
-directories are refused; previous terrain and contour exports stay unchanged.
+directories are refused. Previous terrain and contour exports stay unchanged.
 
 ## Try the crater and the saddle
 
@@ -22,14 +22,14 @@ Open `contours.svg` in an SVG viewer. The first segment of each level is labeled
 and segment tooltips identify elevation and source neighborhood. Grey squares
 are omitted NODATA neighborhoods. The map uses source +Y upward, not an inferred
 lunar north. Inspect exact endpoints and selected elevations in
-`contour-segments.csv`; retain `terrain-contours.json` with its full editable
+`contour-segments.csv`. Retain `terrain-contours.json` with its full editable
 terrain source, source digest, segments and SVG/CSV digests.
 
 To explore a different interpretation, edit elevations through the existing
 terrain revision workflow and rerun into a fresh directory. Revised contours
 bind a different source identity. Levels outside the surface range produce
-zero crossings, rather than an invented contour. A one-row/column source has
-no surface; its output is explicitly `no-surface`.
+zero crossings, not an invented contour. A one-row/column source has
+no surface. Its output is explicitly `no-surface`.
 
 ## Model and limitations
 
@@ -37,16 +37,16 @@ Complete 2×2 sample neighborhoods split on the northwest/southeast diagonal,
 exactly as terrain OBJ export. Linear interpolation in each triangle resolves
 saddles deterministically. A bilinear or differently triangulated surface can
 produce different contours. Segments are independent, not stitched polygons.
-Equal-level plateaus and isolated level vertices do not produce lines; equal
+Equal-level plateaus and isolated level vertices do not produce lines. Equal
 edges bordering higher terrain are retained once. The high side of the
 crossing rule is exclusive, so a surface's flat maximum does not outline itself.
 
 Every neighborhood touching NODATA is omitted, including triangles whose other
 three corners are known. No interpolation across gaps, smoothing, hole filling,
-reprojection or extrapolation is performed. Sample centers bound the surface;
-the outer raster half-cell rim is absent. At most 40,000 segments are exported.
-Collapsed/nonfinite coordinates are refused. Multi-file writes are not atomic;
-retain interrupted output and retry into a fresh directory.
+reprojection or extrapolation is performed. Sample centers bound the surface.
+The outer raster half-cell rim is absent. At most 40,000 segments are exported.
+Collapsed/nonfinite coordinates are refused. Multi-file writes are not atomic.
+Retain interrupted output and retry into a fresh directory.
 
 Strictly interior crossings must remain interior after floating-point division
 and coordinate interpolation. A fraction that underflows to zero or rounds to

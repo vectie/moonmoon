@@ -40,9 +40,9 @@ terrain horizon sector.
 
 1. `src/lunar_data` catalogs the timeline as a second ephemeris data ref.
 2. `src/mission` carries the typed timeline inside power-window evidence.
-3. `src/ui` projects one site-level lighting model rather than copying samples
+3. `src/ui` projects one site-level lighting model instead of copying samples
    into every route.
-4. The highest daily Sun sample is the initial timestamp; it remains below the
+4. The highest daily Sun sample is the initial timestamp. It remains below the
    spherical horizon in this declared window.
 5. `src/mission` matches every hourly Sun sample to the corresponding
    eight-sector route horizon and computes visible hours, longest darkness,
@@ -52,7 +52,7 @@ terrain horizon sector.
 
 1. `ui/rabbita-moon/moon-globe.js` sends the selected body-fixed Sun vector to
    the WebGL shader.
-2. Physical mode uses minimal ambient fill; readable mode changes only ambient
+2. Physical mode uses minimal ambient fill. Readable mode changes only ambient
    fill and remains a separate scene state.
 3. Canvas metadata exposes method, frame, both source paths, timestamp,
    Sun/Earth vectors, local angles, and Earth illuminated fraction.
@@ -64,7 +64,7 @@ terrain horizon sector.
 1. The lazy adapter scene receives the same typed lighting view and selected
    sample as the globe.
 2. Local Sun and Earth altitude/azimuth place both directions in the scene's
-   east/up/north frame; Earth phase and the terminator therefore come from the
+   east/up/north frame. Earth phase and the terminator therefore come from the
    checked observer geometry.
 3. Camera-relative limb shading and approximate physical angular size keep the
    distant Earth grounded in the lunar landscape.

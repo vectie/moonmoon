@@ -17,7 +17,7 @@ MoonBit markup, generated application, dependency, or storage schema is needed.
 - If another tab changes a selected record, refresh the library and inspect the
   newer entry before opening it. Selection is bound to the exact inspected bytes.
 - Interrupted journals, invalid records, disappeared revisions, storage errors,
-  and inspection limits are visible; discovery never repairs or deletes them.
+  and inspection limits are visible. Discovery never repairs or deletes them.
 - Use the existing **Reconcile interrupted save** action for an interrupted
   record. Its existing semantics are unchanged: it targets the active study,
   or the manually entered Study ID and Revision when no study is open. To
@@ -32,20 +32,20 @@ MoonBit markup, generated application, dependency, or storage schema is needed.
 Discovery enumerates at most 512 browser-storage keys. If the origin exceeds
 that limit, exact-ID controls remain available. Only keys in the canonical
 `moonmoon.study.v1/<study>/<revision>` namespace and their `/pending` journals
-are inspected; unrelated values are not read. Invalid study keys are counted
+are inspected. Unrelated values are not read. Invalid study keys are counted
 and left untouched.
 
 A second bounded, key-only inventory pass detects additions, removals, and
 same-count key replacements during asynchronous validation. A changed inventory
 is disclosed as incomplete and asks the operator to refresh. Each record is
-parsed from the exact immutable snapshot whose size was checked; changed bytes
+parsed from the exact immutable snapshot whose size was checked. Changed bytes
 are never parsed as a substitute. Opening a listed revision similarly rejects
 different stored bytes before decoding them.
 
 Up to 32 distinct identities are inspected in sorted key order. A record may
 consume at most 24 MiB and the whole refresh at most 32 MiB of encoded saved
 record content. Omitted or oversized records are disclosed as limited, not
-corrupt. These are discovery budgets; the existing exact dossier contract and
+corrupt. These are discovery budgets. The existing exact dossier contract and
 8 MiB dossier limit remain unchanged.
 
 ## Executable checks
@@ -66,10 +66,10 @@ pass.
 
 To inspect a previous dossier beside an open revision without replacing its
 review, use [cross-revision study inspection](STUDY_REVISION_COMPARISON.md).
-The previous dossier is an explicit local file choice; this does not add a
+The previous dossier is an explicit local file choice. This does not add a
 storage write or change library recovery behavior.
 
 To retain this browser's exact dossier, digital review and ordered review history
 in a portable file, use [reviewed-study archives](REVIEWED_STUDY_ARCHIVES.md).
-The explicit restore writes only an unused identity; discovery, recovery and
+The explicit restore writes only an unused identity. Discovery, recovery and
 existing records remain separate. Reviewer names are unauthenticated claims.

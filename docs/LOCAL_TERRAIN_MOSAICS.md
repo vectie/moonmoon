@@ -31,7 +31,7 @@ All other cells remain boundary estimates. These bundled clips are synthetic.
 - Inputs are two independently verified original ASCII or XYZ terrain bundles,
   or declared revisions of those originals. Their full contents, source notes,
   licenses/limitations and revision histories are retained. The output note
-  describes the composition; it does not replace the original notes.
+  describes the composition. It does not replace the original notes.
 - Both inputs must declare horizontal metres, exactly the same coordinate-frame
   string and exactly equal cell spacing. Elevations are already metres. Matching
   declarations do not verify a CRS, vertical datum, measurement or license.
@@ -76,7 +76,7 @@ contributions, even where the other source has an unknown cell. The summary
 separates footprint overlap, agreeing known overlap and gaps outside both inputs.
 
 `reopen` independently rebuilds both source bundles and the entire mosaic and
-compares every exported field. JSON whitespace and key order may differ; altered
+compares every exported field. JSON whitespace and key order may differ. Altered
 source data, mapping, summaries, output text or digests are rejected. The source
 recipe digest and per-output hashes are integrity identifiers, not signatures or
 proof of external data quality. The complete bundle preserves provenance that
@@ -95,7 +95,7 @@ an authored requirement's acceptance status or qualify external lunar data.
 The declared frame and vertical datum must actually match before an analyst
 relies on the numbers. Equal overlapping values do not authenticate a source.
 
-Saved analysis keeps gaps in its profile and local neighborhoods; routing cannot
+Saved analysis keeps gaps in its profile and local neighborhoods. Routing cannot
 cross unknown cells. A known joined seam is still only declared evidence.
 There is no terrain truth, subcell hazard, energy feasibility, robot suitability,
 mission acceptance or physical readiness inference. Existing negative-energy
@@ -103,5 +103,5 @@ mission blockers remain unchanged. No hardware, external dataset download,
 provider or UI workflow is involved.
 
 Input validation finishes before creating an output directory. Multi-file
-persistence follows the existing CLI and is not atomic across I/O interruption;
-retain the inputs and retry in a fresh directory if interrupted.
+persistence follows the existing CLI and is not atomic across I/O interruption.
+Retain the inputs and retry in a fresh directory if interrupted.

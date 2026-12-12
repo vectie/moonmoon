@@ -28,7 +28,7 @@ centerline. The centerline route and both prior results are preserved.
 To explore an edited source, use the existing `edit-template`/`revise` commands
 and assess the same `path-cells.txt` against the new terrain import. Removing or
 masking data has different consequences: a declared flat revision removes the
-bump's shape effect; an unknown revision leaves affected estimates unknown.
+bump's shape effect. An unknown revision leaves affected estimates unknown.
 Neither declares a measurement true or changes a frozen mission.
 
 ## Arguments and selection
@@ -37,7 +37,7 @@ Neither declares a measurement true or changes a frozen mission.
 
 - Source: any supported, independently reopened ASCII, XYZ or revised import
   bundle with declared metre coordinates and metre elevations
-- Path: 1–4096 ordered `row,col` pairs, optional header; repeated cells and
+- Path: 1–4096 ordered `row,col` pairs, optional header. Repeated cells and
   cardinal neighbors only, using the same rules as `assess-path`
 - Radius: integer 0–8, inclusive. Radius r includes every cell-center offset
   with `abs(row_offset) <= r` and `abs(col_offset) <= r` around each occurrence.
@@ -54,8 +54,8 @@ Overlapping windows and repeated visits are deduplicated in the global cell
 summary. Per-stop rows keep every submitted occurrence, including repetitions
 and return visits. Their counts overlap and must not be summed into the global
 summary. In-grid cells are exported in row-major order. Outside-grid cells are
-counted uniquely in the global summary and separately within each stop window;
-they are never silently clipped from coverage accounting.
+counted uniquely in the global summary and separately within each stop window.
+They are never silently clipped from coverage accounting.
 
 ## Interpretation
 
@@ -70,15 +70,15 @@ coverage: a known center can still lack the required analysis neighborhood.
 Outside-grid selection makes both coverage flags false. No padding,
 interpolation or extrapolation is performed.
 
-Either known slope or known roughness strictly above its limit is an exceedance;
-equality meets that limit. The two exceedance counts can overlap. The overall
+Either known slope or known roughness strictly above its limit is an exceedance.
+Equality meets that limit. The two exceedance counts can overlap. The overall
 status is `threshold-exceeded` when any known exceedance exists, even if some
 coverage is unknown. Otherwise it is `incomplete-coverage` if any selected
 shape estimate or outside-grid sample is missing, else `within-thresholds`.
 Always inspect the coverage flags as well as status. Observed maxima summarize
 estimated cells only, are null when there are no estimates, and are not bounds
-on unknown terrain. Tiny floating-point residuals can exist even for a plane;
-choose scientifically meaningful thresholds rather than treating zero as a
+on unknown terrain. Tiny floating-point residuals can exist even for a plane.
+Choose scientifically meaningful thresholds instead of treating zero as a
 numerical tolerance.
 
 ## Outputs
@@ -94,18 +94,18 @@ numerical tolerance.
 - `corridor-report.md`: methods, thresholds, coverage and limitations
 
 The SVG displays only the source grid. Outside-grid cells cannot be shown in
-this clipped map; read its count and the coverage report. It embeds no external
+this clipped map. Read its count and the coverage report. It embeds no external
 resources. CSV numeric nulls are empty fields, not invented zeroes. The complete
 JSON preserves provenance that CSV/map alone do not carry. SHA-256 fields bind
 the source bundle, submitted/normalized paths, CSVs and SVG. `corridor_digest`
-hashes compact MoonBit serialization before adding that field; it is an
+hashes compact MoonBit serialization before adding that field. It is an
 integrity identifier, not a signature or proof of data quality. Identical inputs
-replay deterministically within the tested backend; floating-point bits may
+replay deterministically within the tested backend. Floating-point bits may
 vary across environments.
 
 The output directory must not exist. Input/parameter validation completes before
 creating it. Multi-file persistence retains the existing CLI behavior and is not
-atomic across I/O interruption; retain inputs and retry in a new directory.
+atomic across I/O interruption. Retain inputs and retry in a new directory.
 
 ## Limits
 

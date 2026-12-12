@@ -16,7 +16,7 @@ live Rabbita animation belong in a future suite adapter.
 
 For the detailed animation-first gait pipeline, see
 `docs/ANIMATION_FIRST_LOCOMOTION_PLAN.md`. This phase guide is the boundary and
-delivery checklist; that document is the motion-quality plan.
+delivery checklist. That document is the motion-quality plan.
 
 ## Phase 0: Standalone Boundary
 
@@ -161,9 +161,9 @@ evidence summary. Rabbita now interpolates the live-generated sample tables
 instead of owning the leg/arm, root bob/sway, torso, foot-roll, authored
 foot-target, or hinge motor target formulas. The
 compiled Moonphys review now consumes MoonRobo-authored contact frames and
-MoonRobo-authored motor frames directly; Rabbita's generated evidence remains a
+MoonRobo-authored motor frames directly. Rabbita's generated evidence remains a
 browser/UI freshness gate. The Phase 5 runtime data path is now live-generated
-from MoonRobo rather than committed snapshots. The first live gate now exists:
+from MoonRobo instead of committed snapshots. The first live gate now exists:
 `../moonrobo/cmd/moonmoon_suite_evidence` exports
 `noetix_e1_moonmoon_live_suite_evidence()` directly from MoonRobo's typed
 adapter, and `ui/rabbita-moon/check-live-moonrobo-suite.mjs` compares that live
@@ -195,7 +195,7 @@ Robot rendering must use rigid link transforms, not stretchy debug sticks.
 Status: active in the Rabbita 3D view as a standalone preview. The current
 `ui/rabbita-moon` renderer uses a Noetix-shaped rigid visual adapter with fixed
 link dimensions and FK-derived foot endpoints. Full MoonRobo URDF import and
-mesh attachment remain adapter work; MoonMoon core still does not depend on
+mesh attachment remain adapter work. MoonMoon core still does not depend on
 MoonRobo. The preview now emits named `visualLinkAttachments` for each rendered
 link fallback so link visuals can be audited separately from debug markers.
 
@@ -337,7 +337,7 @@ viewport-reduced STL geometry for the animated walk:
 `viewport-voxel-area-silhouette-v1` buckets source triangles in mesh space,
 keeps large-area representatives, and preserves axis-extreme silhouette
 triangles for the small preview. Full STL source evidence is owned by the
-generated asset bridge and `check:gait:heavy`; the live browser viewport only
+generated asset bridge and `check:gait:heavy`. The live browser viewport only
 reports indexed source-triangle metadata and must not parse full STL geometry
 while walking. Full-detail mesh inspection should remain a separate mode so the
 endless walking preview stays responsive.
@@ -375,7 +375,7 @@ blockers, and readiness. The MoonRobo source-side package
 motion-joint, blocker, readiness, and typed walk-clip fields for MoonMoon
 consumption. `../moonrobo/cmd/moonmoon_contract` exports that typed contract as
 JSON. MoonMoon no longer commits the generated MoonBit table snapshot for that
-contract; full MoonRobo source authority now enters through the native
+contract. Full MoonRobo source authority now enters through the native
 `cmd/suite_preview` live JSON ingestion command. Rabbita runtime consumes the
 live runtime bridge generated at
 `ui/rabbita-moon/.generated/live-moonrobo-noetix-clip.js`, while the Rabbita
@@ -398,13 +398,13 @@ MoonMoon suite-preview payload without using Rabbita-generated evidence.
 `ui/rabbita-moon/check-live-suite-payload.mjs` gates that command path, and
 `npm run check:gait:heavy` now requires it alongside the live MoonRobo suite
 evidence gate and compiled Moonphys gate. Plain MoonBit tests now keep only
-compact fixture coverage for live JSON parsing and compiled Moonphys review;
-full MoonRobo integration coverage belongs to the native command gate.
+compact fixture coverage for live JSON parsing and compiled Moonphys review.
+Full MoonRobo integration coverage belongs to the native command gate.
 
 Acceptance:
 
 - evidence can be regenerated from typed source packages
-- task orchestration consumes evidence; it does not become hidden motion logic
+- task orchestration consumes evidence. It does not become hidden motion logic
 
 ## Phase 11: Earthrise Observer Lighting
 
@@ -419,7 +419,7 @@ distance scale.
 
 The main lighting scrubber and Physical/Readable mode now update an already
 opened adapter scene through explicit events. Physical mode keeps the night
-side near black; Readable mode changes only presentation fill. UTC sidereal
+side near black. Readable mode changes only presentation fill. UTC sidereal
 rotation moves the texture underneath the geometry but is not lighting
 authority.
 

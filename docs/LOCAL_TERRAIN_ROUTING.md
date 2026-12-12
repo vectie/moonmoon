@@ -38,7 +38,7 @@ These numbers demonstrate preferences on an invented terrain, not rover limits.
 ## Read and reuse the output
 
 - Open `route.svg` in an SVG viewer or browser for an offline map. Elevation
-  colors run from blue to orange; crossed gray cells are NODATA. The white
+  colors run from blue to orange. Crossed gray cells are NODATA. The white
   polyline joins every chosen cell center. Green marks start and pink marks goal.
 - `route.csv` contains the ordered cells, exact source-frame center coordinates,
   elevation, cumulative horizontal distance, signed incoming grade, ascent,
@@ -58,7 +58,7 @@ These numbers demonstrate preferences on an invented terrain, not rover limits.
 `candidate-found` means a path exists in the specified graph. `no-path` is a
 successful completed search, with an empty path and null summary, not invented
 zero-distance or zero-energy results. Its SVG still shows the source/endpoints.
-The command exits zero for either search outcome; inspect `status` in JSON for
+The command exits zero for either search outcome. Inspect `status` in JSON for
 automation. Invalid inputs exit 2. An existing output directory is never reused.
 
 ## What is optimized
@@ -77,18 +77,18 @@ metre-equivalent units, not joules or predicted battery usage. At weight zero,
 the algorithm minimizes horizontal grid distance among permitted paths. The
 output additionally reports the piecewise 3D center-to-center distance, which is
 not the optimized quantity. Equal-cost unsettled cells are selected in row-major
-order; an equal-cost candidate retains the first predecessor. This produces one
+order. An equal-cost candidate retains the first predecessor. This produces one
 deterministic alternative, not all alternatives. Reverse routing can differ
 because uphill cost is directional. Matching start and goal returns one cell
 with zero distance when the cell is known.
 
 Calculations use floating-point arithmetic. Last bits, exact-threshold decisions
-or near-equal costs can vary across runtimes; reproducibility means repeating
+or near-equal costs can vary across runtimes. Reproducibility means repeating
 the same inputs and toolchain. Output digests bind the actual exported bytes.
 
 The importer bounds the grid at 4096 cells. Routing is O(cells²) time with O(cells)
-search storage. The existing parser validates and reopens the retained source;
-metric routing requires declared metre coordinates and metre elevations.
+search storage. The existing parser validates and reopens the retained source.
+Metric routing requires declared metre coordinates and metre elevations.
 It performs no reprojection or conversion. Endpoints must be inside the grid and
 have known elevation. The cap must be finite in [0,90), and the weight finite
 and nonnegative. Numeric overflow is an error, never an alternative cost.

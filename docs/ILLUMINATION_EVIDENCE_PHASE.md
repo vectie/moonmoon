@@ -9,11 +9,11 @@ clearance: the active power window is the checked fixture from
 
 The selected route and every inspected candidate expose:
 
-- illumination decision and confidence;
-- bounded local-horizon angle and eight-sector azimuth profile;
-- terrain-visible and terrain-shadowed sunlight hours;
-- longest continuous darkness and route-available energy;
-- minimum and maximum azimuth-matched solar clearance;
+- illumination decision and confidence.
+- bounded local-horizon angle and eight-sector azimuth profile.
+- terrain-visible and terrain-shadowed sunlight hours.
+- longest continuous darkness and route-available energy.
+- minimum and maximum azimuth-matched solar clearance.
 - power-window dates and evidence path.
 
 Mission selection remains MoonBit-owned. Inspecting another candidate changes
@@ -46,7 +46,7 @@ Status: implemented.
 Status: implemented for the six measured 4x4 route fixtures.
 
 1. Generate bounded local-horizon evidence for all six candidates.
-2. Add eight azimuth-resolved horizon sectors rather than one maximum
+2. Add eight azimuth-resolved horizon sectors instead of one maximum
    obstruction.
 3. Keep the eight-sector geometry typed so later temporal evidence can select
    the matching horizon by Sun azimuth.

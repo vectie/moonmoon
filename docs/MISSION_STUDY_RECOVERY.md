@@ -31,7 +31,7 @@ Reopening an already frozen study reads no live source and recomputes its result
 The common comparison baseline includes site metadata, terrain digest, robot
 artifact binding, calibration, cell size and whole-grid status/grade. A mismatch
 refuses comparison. Route, energy and other assumptions remain in each exact
-design; rejected routes, negative energy and missing source cells remain in the
+design. Rejected routes, negative energy and missing source cells remain in the
 result. No combined score or physical readiness is inferred.
 
 ## Browser workflow
@@ -40,12 +40,12 @@ Open **Save and compare a digital study** in the operator's decision rail.
 Choose the local dossier file, inspect the alternatives, optionally enter a
 digital reviewer name, a session ID (or `none`), and a reason. Save the study,
 then reopen by its study ID and revision. A fresh page can reopen the same
-browser-origin record. A changed revision starts with review required; prior
+browser-origin record. A changed revision starts with review required. Prior
 revision records remain intact. Updating a saved review retains the previous
 review in that record's reviewHistory.
 
 Import never fetches paths, URLs or calibration references. It checks embedded
-source hashes and identity bindings; the browser does **not** rerun scientific
+source hashes and identity bindings. The browser does **not** rerun scientific
 calculations. Use the native `inspect` command for an independent recomputation.
 Neither the envelope digest nor a reviewer name is a cryptographic signature or
 proof of external data quality.
@@ -66,24 +66,24 @@ unqualified integration work.
 
 Native saves use immutable study/revision paths with a digest intent before the
 write. A repeat with exactly the same bytes can confirm or finish a missing
-write; a different replacement is rejected. An existing truncated or divergent
-file is preserved for investigation rather than overwritten. Existing confirmed
+write. A different replacement is rejected. An existing truncated or divergent
+file is preserved for investigation instead of being overwritten. Existing confirmed
 revisions remain usable. The CLI has no power-loss/fsync or concurrent-writer
-qualification; use one native writer for a revision.
+qualification. Use one native writer for a revision.
 
 The browser journals previous and proposed serialized records, reads the journal
 and record back, and marks confirmation only after journal cleanup. A denied
 read, quota error, lost acknowledgement, or cleanup failure keeps the draft.
-Use **Reconcile interrupted save**: exact proposed bytes confirm the save; exact
-previous bytes prove it was not applied; any other bytes stay unresolved. Reopen
+Use **Reconcile interrupted save**: exact proposed bytes confirm the save. Exact
+previous bytes prove it was not applied. Any other bytes stay unresolved. Reopen
 confirmed bytes after reconciliation. Stale observed records are refused before
 writing and checked again after asynchronous digest preparation. This is a
-bounded same-origin localStorage path; it is not a distributed transaction or
+bounded same-origin localStorage path. It is not a distributed transaction or
 cross-process concurrency guarantee.
 
 Limits are 2–8 alternatives, 64 text sources, 1 MiB per source, 4 MiB total frozen
 source text and 8 MiB serialized envelope. Files are read before the native size
-check; this is not an adversarial streaming-ingestion boundary. Browser quota
+check. This is not an adversarial streaming-ingestion boundary. Browser quota
 can be smaller than these bounds and includes journal overhead. Keep the native
 dossier file as the portable recovery artifact.
 
@@ -99,8 +99,8 @@ dossier digest. Browser tests import this revision and reopen digital review.
 
 No listeners, external providers, hardware, credentials, deployment or remote
 fetch are needed for these tests. The repository's E1 asset preparer emits its
-standard `ready: false` unavailable module when the optional archive is absent;
-that build output contains no assembly meshes. Live browser/assistive-technology
+standard `ready: false` unavailable module when the optional archive is absent.
+That build output contains no assembly meshes. Live browser/assistive-technology
 qualification, real Robo receipt acknowledgement, signed clean-machine
 distribution, external dataset rights/quality, and physical safety evidence are
 still release gates.

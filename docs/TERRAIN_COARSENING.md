@@ -26,13 +26,13 @@ $TERRAIN coarsen $WORK/revision/terrain-import.json $WORK/revised-coarse 2 revis
 
 The synthetic 6-row, 8-column source becomes 3 by 4. Cell spacing grows from 2 to
 4 declared metres, with the corner origin still (100, -20). The original source
-has a 32 m spike; its block mean is 8 m. One coarse cell is initially unknown
+has a 32 m spike. Its block mean is 8 m. One coarse cell is initially unknown
 because one of its four source cells is missing. The declared revision supplies
 that missing sample and the newly computed overview has twelve complete blocks.
 The old source and overview remain usable and unchanged.
 
 Open `overview.svg` to compare fine and coarse data on a common elevation color
-scale. Row/column labels identify cells; hover text and `coarse-cells.csv` provide
+scale. Row/column labels identify cells. Hover text and `coarse-cells.csv` provide
 observed extrema, valid counts, means, source windows and declared coordinates.
 Crossed grey blocks have no exported mean. The SVG is a static inspection output,
 not an interactive browser application. Color is not a safety assessment.
@@ -58,11 +58,11 @@ terrain_import reopen-coarsening OUTPUT/terrain-coarsening.json
 - `overview.svg`: fine/coarse comparison, common source elevation range
 - `coarsening-report.md`: method, source digest, assumptions and limits
 - `terrain-coarsening.json`: complete parent, parameters, statistics and all
-  derived outputs; reopen recomputes rather than trusting stored derived values
+  derived outputs. Reopen recomputes instead of trusting stored derived values
 
 Keep the complete receipt with the ASCII and regular import. ASCII alone does not
 convey the source frame, license or derivation. The ordinary import references the
-parent digest in its source note; the receipt retains the actual parent. Earlier
+parent digest in its source note. The receipt retains the actual parent. Earlier
 crop/coarsening receipts remain separate if you chain derivations.
 
 ## Exact semantics
@@ -83,7 +83,7 @@ For each block of factor-squared samples:
   present only for a fully known block. Any missing source sample withholds the
   mean and exports NODATA for that whole block. An all-unknown block has no extrema.
 - The new center is the midpoint of the block's corner sample centers. Spacing is
-  multiplied by the factor. Corner lower-left origins remain fixed; center
+  multiplied by the factor. Corner lower-left origins remain fixed. Center
   lower-left origins shift to the larger block center. Top-to-bottom row ordering
   and full raster footprint are retained. No reprojection or vertical conversion.
 
@@ -94,11 +94,11 @@ representable small residuals. Nonfinite intermediate sums, a nonzero sum whose
 mean rounds to zero, or a mean outside the observed extrema are explicitly
 refused without emitting an output directory. Values are never clamped. Some
 extreme mixed-sign row orders are therefore unsupported even when their final
-mathematical mean could be finite; rescale inputs before retrying. Ordinary
+mathematical mean could be finite. Rescale inputs before retrying. Ordinary
 floating-point rounding remains, including in nonconstant representable means.
 
 Exact representability of the coordinate
-mapping is checked; mismatches or collapsed centers are refused without snapping.
+mapping is checked. Mismatches or collapsed centers are refused without snapping.
 The existing 4096-source-cell and 1 MiB ASCII bounds apply. Receipt size is bounded
 to 8 MiB characters. No source or existing output directory is overwritten.
 

@@ -10,7 +10,7 @@ and mission policy.
 - `ui/rabbita-moon` is the canonical interactive operator product.
 - `src/ui` owns the renderer-neutral view model, evidence projection, and
   route-motion contract.
-- The generated HTML remains a static report and fast runtime boundary; it is
+- The generated HTML remains a static report and fast runtime boundary. It is
   not a second interactive product.
 - The default experience is lunar-first. Robot motion is an explicit,
   mission-gated adapter preview and never the first product claim.
@@ -77,7 +77,7 @@ derived from sampled source STL points beneath matte mesh detail.
 Acceptance:
 
 - The preview never implies that a blocked route is approved.
-- Browser screenshots show attached robot geometry rather than fragments.
+- Browser screenshots show attached robot geometry instead of fragments.
 - Closing the preview pauses its render work.
 
 ## Checkpoint 4: Responsive And Runtime Hardening
@@ -91,7 +91,7 @@ their canvas is unmounted.
 1. Use a spatial stage plus evidence rail on desktop and a stage plus normal
    document-flow evidence on mobile.
 2. Use `100dvh`, bounded grid tracks, `min-width: 0`, and wrapping evidence
-   paths; avoid fixed overlapping drawers.
+   paths. Avoid fixed overlapping drawers.
 3. Keep controls at least 44 px, preserve visible focus, and respect reduced
    motion.
 4. Split the large scene runtime only at real lifecycle boundaries: globe,
@@ -103,7 +103,7 @@ Acceptance:
 
 - No clipping or horizontal overflow at 390x844, 768x1024, or 1440x900.
 - Canvas content is nonblank and framed at every required viewport.
-- The production build has deliberate scene loading rather than one mandatory
+- The production build uses deliberate scene loading instead of one mandatory
   robot-heavy first-load path.
 
 ## Verification Gate

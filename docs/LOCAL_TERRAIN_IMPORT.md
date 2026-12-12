@@ -2,7 +2,7 @@
 
 To join two exactly aligned metre-frame clips for analysis or routing across a
 seam, use [local terrain mosaics](LOCAL_TERRAIN_MOSAICS.md). Both sources and
-per-cell contributors are retained; gaps remain unknown.
+per-cell contributors are retained. Gaps remain unknown.
 
 For grid-aligned point exports, use [XYZ CSV terrain intake](LOCAL_XYZ_TERRAIN_IMPORT.md)
 with an explicit grid declaration through the native CLI. It preserves absent
@@ -17,7 +17,7 @@ operation occurs.
 
 The workflow accepts **up to 4096 cells and 1 MiB of ASCII text**. Clip large DEMs
 in your GIS application first and export Esri ASCII with metre elevations. The
-ASCII format does not identify the CRS or vertical datum; the frame, units and
+ASCII format does not identify the CRS or vertical datum. The frame, units and
 source note you enter are preserved as unverified source declarations. A degree
 grid is useful for inspection but requires a separate reviewed reprojection
 before it can become metric mission terrain.
@@ -38,10 +38,10 @@ before it can become metric mission terrain.
   bundle beside the CSV to preserve the coordinate mapping and provenance.
 - Choose a downloaded bundle JSON and import it to reopen. The MoonBit parser
   recomputes all fields and digests from retained source text before opening it.
-  Reformatting JSON is supported; changed derived data or digests are rejected.
+  Reformatting JSON is supported. Changed derived data or digests are rejected.
 - Failed imports preserve the previous source. Changes to form inputs do not
   alter an already imported source until Import is chosen again. Clear discards
-  the imported in-page view. Refresh does not retain files; export first.
+  the imported in-page view. Refresh does not retain files. Export first.
 - **Explore synthetic example** demonstrates missing cells and a nonsquare
   raster. It is explicitly synthetic, not acquired lunar terrain.
 
@@ -93,7 +93,7 @@ bundle without writing files. `reopen` independently verifies an exported bundle
 The CLI and Rabbita use the same MoonBit `src/terrain_import` parser, coordinate
 mapping, CSV writer, digest generation and reopen validator. The imported source
 does **not** replace frozen study terrain or supply mission acceptance. Digital
-exploration only; `review_required` stays true and `physical_readiness` false.
+exploration only. `review_required` stays true and `physical_readiness` false.
 
 ## Verification
 

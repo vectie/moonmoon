@@ -8,8 +8,8 @@ MoonMoon is a MoonBit-native lunar terrain and mission model.
 
 [Imported-raster relief shading](docs/TERRAIN_RELIEF.md) makes source-bound SVG
 maps with adjustable grid-relative light direction and display relief scale.
-Compare light or terrain revisions with replayable JSON and per-face CSVs;
-unknown neighborhoods remain hatched. This is not real lunar illumination.
+Compare light or terrain revisions with replayable JSON and per-face CSVs.
+Unknown neighborhoods remain hatched. This is not real lunar illumination.
 
 [Detached PDS3 elevation intake](docs/PDS3_IMPORT.md) decodes local signed-16-bit
 IMG clips with explicit grid, datum and uncertainty declarations. Inspect raw
@@ -18,7 +18,7 @@ the terrain tools. No projection, radius conversion or dataset qualification.
 
 [Coarse terrain overviews](docs/TERRAIN_COARSENING.md) turn aligned blocks into
 portable lower-resolution grids, with side-by-side maps and per-block observed
-extrema and coverage. Missing fine cells withhold the whole block mean; reduced
+extrema and coverage. Missing fine cells withhold the whole block mean. Reduced
 relief can hide hazards and supplies no navigation authority.
 
 [Terrain destination exploration](docs/TERRAIN_DESTINATION_EXPLORATION.md)
@@ -33,7 +33,7 @@ elevations. Inspect crater or saddle terrain without filling missing coverage.
 The study UI supports [frozen mission authoring](docs/MISSION_AUTHORING.md):
 fork and edit inputs, run the exported proposal with the native simulator, and
 reimport compatible comparison results. The native command step is currently
-required; browser execution and physical authority are not provided.
+required. Browser execution and physical authority are not provided.
 
 The cockpit also supports [local terrain raster exploration](docs/LOCAL_TERRAIN_IMPORT.md):
 import an Esri ASCII clip, inspect cell-center coordinates and NODATA coverage,
@@ -41,7 +41,7 @@ then export sparse terrain CSV and a reopenable source bundle.
 The native [OBJ export workflow](docs/TERRAIN_OBJ_EXPORT.md) creates source-bound
 metre/Z-up reference meshes for 3D tools, retaining NODATA holes and vertex/face
 mappings with a replayable JSON sidecar. The same MoonBit
-parser is available through `cmd/terrain_import`; importing does not change a
+parser is available through `cmd/terrain_import`. Importing does not change a
 frozen mission study.
 
 The native [terrain revision workflow](docs/LOCAL_TERRAIN_REVISIONS.md) exports
@@ -74,7 +74,7 @@ committed as source.
   HTML inspection page.
 - `ui/rabbita-moon`: Rabbita-native app for the live 3D terrain view, built as
   relative static assets for browser or Lepusa packaging.
-- `lepusa.json`: least-privilege static desktop manifest; domain and UI behavior
+- `lepusa.json`: least-privilege static desktop manifest. Domain and UI behavior
   remain in MoonBit and Rabbita.
 - `src/kernel`: the compact product kernel, evidence gates, and near-term build
   queue.
@@ -144,7 +144,7 @@ Identical inputs produce byte-equivalent receipts.
 
 An accepted result may claim `calibrated-digital-twin` only when its calibration
 is qualified and referenced. This remains bounded digital evidence for the
-enumerated terrain path; `physical_readiness` is always false.
+enumerated terrain path, and `physical_readiness` is always false.
 It preserves broader-terrain blockers and explicitly does not establish slip,
 sinkage, localization, dust, thermal-vacuum, manufacturing, launch, landing,
 or physical lunar readiness.
@@ -205,7 +205,7 @@ moon fmt
 public API signal.
 
 The product-home layout contract is covered by MoonBit tests in
-`moonmoon_test.mbt`; keep root-level shell smoke scripts out of the core
+`moonmoon_test.mbt`. Keep root-level shell smoke scripts out of the core
 development loop unless they guard a true external data or build boundary.
 
 ## Product Rule
@@ -221,7 +221,7 @@ asset bundles, or compatibility launch paths.
 [XYZ CSV terrain intake](docs/LOCAL_XYZ_TERRAIN_IMPORT.md) imports grid-aligned
 point observations with an explicit extent, original CSV/declaration digests,
 and unknown missing cells. Use the native `terrain_import xyz` command before
-the same metric analysis and routing commands; no manual ASCII conversion is needed.
+the same metric analysis and routing commands. No manual ASCII conversion is needed.
 
 Imported metre grids support editable row/column transects, local 3×3
 least-squares slope and RMS roughness estimates, explicit missing coverage, and
@@ -234,8 +234,8 @@ are changed.
 Use `terrain_import crop` to select an exact rectangular row/column window from
 an imported, revised or mosaic terrain source. Export reusable ASCII and a normal
 terrain import while retaining the parent, provenance and cell mapping in a
-replayable crop receipt. Existing analysis and routing use the new clip indices;
-new boundaries can lose neighborhood coverage. See [study clips](docs/TERRAIN_STUDY_CLIPS.md).
+replayable crop receipt. Existing analysis and routing use the new clip indices,
+and new boundaries can lose neighborhood coverage. See [study clips](docs/TERRAIN_STUDY_CLIPS.md).
 
 ## Candidate routes on imported terrain
 
@@ -243,12 +243,12 @@ Find a least-cost path between two known metric DEM cells with an editable
 adjacent-grade cap and uphill preference. The native workflow produces a route
 map, ordered row/column cells, elevation/grade CSV, and a source-bound report.
 Try the [synthetic ridge routing example](docs/LOCAL_TERRAIN_ROUTING.md) to compare
-a short climb with a longer flat detour. This is exploratory grid routing;
+a short climb with a longer flat detour. This is exploratory grid routing, and
 existing mission studies and energy semantics are unchanged.
 
 Supply a `row,col` CSV to [route through ordered terrain waypoints](docs/ORDERED_TERRAIN_WAYPOINTS.md),
-including repeated stops and return trips. Per-leg outcomes stay inspectable;
-an impossible middle leg leaves an explicitly incomplete connected prefix.
+including repeated stops and return trips. Per-leg outcomes stay inspectable,
+and an impossible middle leg leaves an explicitly incomplete connected prefix.
 
 ## Coordinate terrain waypoints
 

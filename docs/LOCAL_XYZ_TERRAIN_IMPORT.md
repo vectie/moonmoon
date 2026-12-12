@@ -47,26 +47,26 @@ overwritten.
 }
 ```
 
-All ten fields are required; unknown keys are rejected. `origin_x,origin_y`
+All ten fields are required. Unknown keys are rejected. `origin_x,origin_y`
 identify the **lower-left cell center**, not the lower-left corner. Coordinates
-use one square, axis-aligned spacing. Extent is explicit rather than inferred
+use one square, axis-aligned spacing. Extent is explicit, not inferred
 from the observations, so missing edge cells remain in the grid. Output row 0
-has the largest source y; columns increase with x. No geographic orientation
+has the largest source y. Columns increase with x. No geographic orientation
 is inferred from these numeric axes.
 
 `horizontal_unit` is `m` or `degrees`. Degree inputs can be imported and
 reopened, but metric analysis and routing reject them. Elevations must already
-be metres; no unit or datum conversion occurs.
+be metres. No unit or datum conversion occurs.
 
 ## CSV semantics
 
 - Exact header: `x,y,elevation_m`. Records contain three finite numbers,
-  including scientific notation; surrounding whitespace and CRLF are accepted.
+  including scientific notation. Surrounding whitespace and CRLF are accepted.
 - Records may be in any order. Missing records create null elevations. Numeric
   `-9999` and zero are real observations, never missing-value markers. Remove
   sentinel records before import when your upstream dataset uses them.
 - Coordinates must match declared centers within `1e-7` cell units in each
-  axis. The imported coordinate is that declared center; the original numeric
+  axis. The imported coordinate is that declared center. The original numeric
   text is preserved. This tolerance handles numeric representation only.
 - A duplicate cell is rejected even if its elevation agrees. There is no
   averaging, interpolation, fill, binning, nearest-neighbor resampling or
@@ -85,14 +85,14 @@ null because this CSV format has no numeric sentinel.
 
 Reopening recomputes the full bundle from the retained CSV and declaration.
 Changing any sample, grid field, source digest or derived field without a fresh
-import is rejected. Formatting the outer bundle JSON is harmless; the original
+import is rejected. Formatting the outer bundle JSON is harmless. The original
 source and declaration text identities remain exact. Digests detect internal
 inconsistency, not authenticity or lawful acquisition. Reordering input records
 can yield identical terrain CSV but different raw-source identity.
 
 Derived analysis and routes embed the complete XYZ bundle and its digest. The
 existing Esri ASCII contract remains unchanged. XYZ intake is a native CLI and
-public MoonBit API capability; no new graphical input panel or browser behavior
+public MoonBit API capability. No new graphical input panel or browser behavior
 was qualified. This is local exploratory digital evidence, with
 `review_required: true` and `physical_readiness: false` throughout.
 

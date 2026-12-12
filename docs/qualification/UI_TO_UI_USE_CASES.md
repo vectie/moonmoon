@@ -120,13 +120,13 @@ topic or one of the four quick questions.
 MoonMoon's compatible outbound artifacts are versioned mission, route, and
 simulation receipts for MoonRobo/MoonFlow:
 
-- `moonmoon/mission-simulation-receipt@1.0.0`;
+- `moonmoon/mission-simulation-receipt@1.0.0`.
 - `moonmoon/mission-inspection-receipt@1.0.0`.
 
 They are not image, video, logo, edit-decision-list, or MoonCast delivery
 artifacts. MoonMoon is therefore intentionally excluded from the
 MoonVis-to-MoonCast creative handoff. A future creative integration requires
-an explicit reviewed render/export contract; screenshots or browser canvas
+an explicit reviewed render/export contract. Screenshots or browser canvas
 pixels must not be silently promoted into production evidence.
 
 ## What was actually tested

@@ -61,7 +61,7 @@ markers.
   gait clips, joint target generation, foot locks, and terrain adaptation.
 - `ui/rabbita-moon` may host the current standalone preview and browser
   diagnostics, but it must label that preview as adapter-style evidence.
-- MoonBook and MoonClaw consume durable evidence later; they do not drive the
+- MoonBook and MoonClaw consume durable evidence later. They do not drive the
   gait loop.
 
 ## URDF And Mesh Contract
@@ -108,7 +108,7 @@ The first clip exposes:
 - small vertical bob at loading and passing
 - torso or waist counter-rotation
 - shoulder and arm counter-swing against the opposite leg
-- elbow lag rather than rigid pendulum arms
+- elbow lag instead of rigid pendulum arms
 - stance knee nearly straight but not locked
 - swing knee flexion peaking near passing
 - swing hip/ankle arc keeps the visible foot from dragging through terrain
@@ -132,7 +132,7 @@ Acceptance:
 ## Layer 2: Root Motion And Playback
 
 The walk clip owns forward displacement. The program requests direction,
-playback rate, and stride scale; it does not drag the body forward while feet
+playback rate, and stride scale. It does not drag the body forward while feet
 try to catch up.
 
 Acceptance:
@@ -173,7 +173,7 @@ Rabbita must show these as separate concepts:
 ## Layer 4: Terrain IK Correction
 
 Terrain adaptation comes after the flat-ground walk reads correctly. The
-correction layer changes joint targets inside bounds; it does not stretch links
+correction layer changes joint targets inside bounds. It does not stretch links
 or move rendered feet independently from FK.
 
 Inputs:
@@ -237,7 +237,7 @@ Deliverables:
 - per-joint target samples
 - cycle repeat, mirroring, stride, and limit tests
 
-Current status: active preview in `ui/rabbita-moon`; future adapter should move
+Current status: active preview in `ui/rabbita-moon`. Future adapter should move
 this into a typed MoonRobo clip package.
 
 ### Phase B: Walk Frame Authority
@@ -372,7 +372,7 @@ stop, and turn. Motion matching only makes sense after enough asset data exists.
    the generated artifact is fresh before invoking the compiled gate. The
    Rabbita preview now emits an explicit load-bearing support channel, wider
    rendered-sole support patches, and a small support-phase mass-transfer COM
-   channel; the generated evidence now clears compiled Moonphys motion, hinge,
+   channel. The generated evidence now clears compiled Moonphys motion, hinge,
    replay, support, capture, contact, torque, pressure, velocity, effort,
    motion-side linear momentum, and motion-side kinetic-energy review for the
    sampled endless walk. Phase D visual polish is now being implemented in the
@@ -407,7 +407,7 @@ stop, and turn. Motion matching only makes sense after enough asset data exists.
    MoonRobo also exposes `cmd/moonmoon_contract`, and
    `ui/rabbita-moon/export-moonrobo-contract.mjs` keeps the Rabbita JS clip
    bridge fresh from that typed source package. The committed MoonBit table
-   snapshot has been removed; MoonMoon suite-preview ingestion now consumes
+   snapshot has been removed. MoonMoon suite-preview ingestion now consumes
    live MoonRobo contract JSON through `cmd/suite_preview`. Rabbita runtime
    imports the live/generated JS clip for cycle
    rate, root speed, stride, foot phase sequence, foot roles, support windows,
@@ -418,7 +418,7 @@ stop, and turn. Motion matching only makes sense after enough asset data exists.
    generated samples instead of owning the leg/arm, root, torso, foot-roll,
    authored foot-target, FK/contact, or hinge motor target formulas in
    `gait-clip.js` and `scene3d.js`. The compiled Moonphys bridge now consumes
-   MoonRobo-authored contact frames and MoonRobo-authored motor frames directly;
+   MoonRobo-authored contact frames and MoonRobo-authored motor frames directly.
    Rabbita-generated evidence remains a browser/UI freshness gate. `npm run
    check:gait` is the fast viewport/runtime gate for authored-sample
    consumption, mesh-reduction metadata, gait phases, foot lock, terrain IK,
@@ -452,15 +452,15 @@ stop, and turn. Motion matching only makes sense after enough asset data exists.
    `viewport-voxel-area-silhouette-v1`, a deterministic mesh-space voxel
    clustering pass that keeps the largest-area triangle per visible-detail
    bucket and preserves axis-extreme silhouette triangles. The full STL source
-   evidence is owned by the generated asset bridge and `check:gait:heavy`; the
+   evidence is owned by the generated asset bridge and `check:gait:heavy`. The
    live browser viewport only reports indexed source-triangle metadata and must
    not parse full STL geometry while walking. Full-detail inspection can be added as
-   a separate mode; the endless walking viewport must stay smooth.
+   a separate mode. The endless walking viewport must stay smooth.
    Rabbita now also exposes `moonmoon-third-person-3d`, a combined MoonRend
    viewport where the reduced E1 assembly walks across the same lunar
    heightfield used by terrain contact probes, with a follow camera behind the
    robot.
-   The boxed walker remains the gait diagnostic body; the duplicate mesh body is
+   The boxed walker remains the gait diagnostic body. The duplicate mesh body is
    the Noetix E1 visual authority. The next target returns to motion quality:
    richer animation layers, terrain IK completion, and durable evidence
    consumers.

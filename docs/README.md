@@ -5,7 +5,7 @@ evidence claims, the MoonRobo boundary and release gates.
 
 MoonMoon is the MoonSuite lunar terrain and mission model. Its docs should keep
 the product small and testable: lunar claims, data roots, terrain analysis,
-mission scoring, robot-data adapters, and inspection UI belong here; desktop
+mission scoring, robot-data adapters, and inspection UI belong here. Desktop
 shells, agent execution, and suite scheduling belong elsewhere.
 
 ## Scope And Boundary
@@ -78,7 +78,7 @@ changes, verify the CLI JSON/HTML paths and the Rabbita terrain app separately.
 - MoonMoon owns lunar world claims, not robot actuation.
 - Robot data contracts are useful for MoonRobo, but MoonRobo owns safety,
   control, and bridge dispatch.
-- Data roots should be inspectable and reproducible; avoid hidden generated
+- Data roots should be inspectable and reproducible. Avoid hidden generated
   output trees.
 - Public API changes should be reviewed through `.mbti` diffs after
   `moon info`.

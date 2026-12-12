@@ -7,7 +7,7 @@ preserves coordinate system, up axis, handedness, assumptions, losses,
 authority, and payload identity.
 
 Input is portable MoonMold artifact+transform JSON and the accepted engineering
-digest. Output is a `SimulationSpatialInput`; it remains a digital simulation
+digest. Output is a `SimulationSpatialInput`. It remains a digital simulation
 input candidate, not simulation evidence, calibrated truth, or physical
 readiness. MoonMoon may emit simulation evidence only after execution.
 

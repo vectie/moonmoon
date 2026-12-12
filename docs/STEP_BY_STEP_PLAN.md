@@ -55,7 +55,7 @@ Steps:
 1. Add the selected-route clearance plan to the site dossier.
    - Use the existing mission clearance model for terrain grade,
      illumination confidence, energy margin, and operator review.
-   - Keep this in `src/site` and `src/mission`; do not add UI-only policy.
+   - Keep this in `src/site` and `src/mission`. Do not add UI-only policy.
 
 2. Surface the clearance result in the product view.
    - Show the selected route, clearance decision, blocking item count, review
@@ -81,7 +81,7 @@ Implementation plan:
    - Keep the selected route id, selected route trace, and clearance plan in
      `src/site`.
    - Keep route gate policy in `src/mission`, not in UI rendering.
-   - Add only the fields needed to explain the selected route; avoid parallel
+   - Add only the fields needed to explain the selected route. Avoid parallel
      readiness models.
 
 2. Wire one route-gate projection through every output.
@@ -163,7 +163,7 @@ Implementation plan:
    - Promote compact terrain cells, elevation range, slope, roughness, source
      dataset id, and source path into the view model.
    - Draw source-backed terrain texture before route overlays.
-   - Keep large raw DEM/image products outside the repository; commit only
+   - Keep large raw DEM/image products outside the repository. Commit only
      compact fixtures and manifests.
 
 3. Make movement and product truth correct before adding more layers.
@@ -322,7 +322,7 @@ Steps:
 3. Keep `src/data_validate` as the integrity boundary.
    - It checks unsafe refs, missing payloads, checksum mismatch, duplicate ids,
      stale catalogs, and broken lineage.
-   - It reports generic findings; domain packages explain domain meaning.
+   - It reports generic findings. Domain packages explain domain meaning.
 
 4. Add commands only at data boundaries.
    - Ingest commands materialize data into a root.

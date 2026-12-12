@@ -24,9 +24,9 @@
 9. Keep the checked DE440 globe-lighting boundary in
    `docs/LUNAR_LIGHTING_PHASE.md` separate from route-clearance authority.
 10. Keep the third-person Earthrise view synchronized with that same observer
-    timeline; texture rotation remains presentation, not lighting authority.
+    timeline. Texture rotation remains presentation, not lighting authority.
 11. Keep route illumination tied to all 336 hourly Sun samples and the matching
-    measured horizon sector; do not return to extrema-only shadow claims.
+    measured horizon sector. Do not return to extrema-only shadow claims.
 12. Keep the ranked 2026-11-08 to 2026-11-22 selected-route illumination
     window visible as candidate evidence while current mission authority stays
     blocked.
@@ -47,7 +47,7 @@
   route gates allow traversal.
 - Add a second lunar site only after the first site has a clean route-gate
   story.
-- Keep live browser behavior in `ui/rabbita-moon`; do not create another live
+- Keep live browser behavior in `ui/rabbita-moon`. Do not create another live
   UI package while this canonical surface is being consolidated.
 - Add explicit suite adapters later. MoonRobo can provide Noetix/URDF gait and
   Rabbita visualization there, but adapters stay out of the standalone domain
@@ -61,7 +61,7 @@
   bridge for timing, stride, phase roles, support windows, curve metadata, and
   typed authored joint, motion, contact-frame, and motor-frame samples generated
   by MoonRobo. The compiled Moonphys suite-preview path consumes MoonRobo
-  contact and motor frames directly; Rabbita's generated artifact remains a
+  contact and motor frames directly. Rabbita's generated artifact remains a
   visual/browser freshness gate. MoonRobo now exposes
   `cmd/moonmoon_suite_evidence` as a live typed adapter evidence command, and
   MoonMoon's gait check runs it through
@@ -76,14 +76,14 @@
   reviews the parsed motion/contact/motor tables through Moonphys. The
   `cmd/suite_preview` command and Rabbita `check:live-suite-payload` gate now
   exercise that path from live MoonRobo JSON. The committed generated MoonBit
-  table snapshot has been removed; plain MoonBit tests use compact fixture
+  table snapshot has been removed. Plain MoonBit tests use compact fixture
   coverage, and the live command gate owns full MoonRobo integration coverage.
   Rabbita now generates an ignored local E1 assembly asset bridge from the
   downloaded package and renders a second MoonRend 3D character from all 25 URDF
   STL link visuals, with bounded `viewport-voxel-area-silhouette-v1` reduced
   geometry for realtime walking. Full-STL source readiness is validated by the
   generated bridge and contract checks, not by browser-side parsing during the
-  animation loop. `npm run check:gait` is now the fast viewport/runtime gate;
+  animation loop. `npm run check:gait` is now the fast viewport/runtime gate.
   `npm run check:gait:heavy` runs the full MoonRobo/Moonphys integration chain.
   Rabbita now also has a primary third-person MoonRend viewport combining the
   reduced E1 robot and the lunar heightfield terrain in one walking scene.

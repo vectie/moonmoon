@@ -2,8 +2,8 @@
 
 A terrain analyst can now see which submitted point occurrences changed after a
 source revision, which incident segments cross the chosen grade cap, and where
-coverage was gained or lost. This compares terrain effects on an unchanged path;
-it does not optimize either path or rank missions.
+coverage was gained or lost. This compares terrain effects on an unchanged path.
+It does not optimize either path or rank missions.
 
 After building `cmd/terrain_import`, use the native executable:
 
@@ -23,14 +23,14 @@ history. No caller-supplied cached assessment is trusted.
 
 Both sources must declare the same coordinate-frame string, metre units, grid
 dimensions, spacing and first cell center. This identifies the same complete
-regular grid; corner/center declarations describing exactly the same cells work.
+regular grid. Corner/center declarations describing exactly the same cells work.
 No floating-point tolerance, reprojection, resampling or geographic equivalence
 is inferred. An incompatible grid or frame rejects before creating outputs.
 Matching declarations do not establish dataset truth or revision ancestry.
 
 All deltas are candidate minus reference. Each original occurrence remains in
 order, including stationary repetitions and return visits. Elevation deltas exist
-only for known/known pairs; signed incident-grade deltas exist only where both
+only for known/known pairs. Signed incident-grade deltas exist only where both
 assessments have a moving known segment. Start points and stationary grades remain
 null. Counts describe occurrences, not unique cells. Coverage is classified as
 known-both, coverage-gained, coverage-lost, or unknown-both. Segment status columns
@@ -55,9 +55,9 @@ The destination must not exist. Inputs and earlier receipts are never overwritte
 
 `comparison_digest` is SHA-256 over the canonical JSON before adding that field.
 `comparison_csv_digest` separately binds the CSV. Null numeric CSV fields are
-empty; they are never fabricated zeros. JSON is the authoritative rich output.
+empty. They are never fabricated zeros. JSON is the authoritative rich output.
 
 This is an exploratory digital point-path workflow: no uncertainty propagation,
 footprint, energy, robot suitability, mission acceptance or physical readiness.
 Existing mission blockers remain unchanged. The multi-file save is not atomic
-across an I/O interruption; retain inputs and choose a new output directory to retry.
+across an I/O interruption. Retain inputs and choose a new output directory to retry.
