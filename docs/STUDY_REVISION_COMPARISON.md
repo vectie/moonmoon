@@ -6,7 +6,7 @@ what changed between a prior recommendation's inputs and a revised digital
 study before writing the new revision's own review.
 
 This is the cross-revision inspection step of PRD **MN-W05 / MOONMOON-R01**.
-The existing sensitivity matrix compares alternatives inside one dossier; the
+The existing sensitivity matrix compares alternatives inside one dossier. The
 saved-study library opens a revision. Neither previously showed the old and new
 mission inputs and retained results together without replacing the open study.
 
@@ -28,7 +28,7 @@ mission inputs and retained results together without replacing the open study.
    sections to inspect the complete previous/current values. Exact design,
    result, provenance, replay and evaluation paths and digests are available.
 5. When inputs permit comparison, metric deltas are **current minus previous**.
-   The fixture pair has a +1 Wh energy-margin change; both margins remain
+   The fixture pair has a +1 Wh energy-margin change. Both margins remain
    negative and both retained decisions remain rejected. No recommendation is
    selected and no prior review is adopted. Write and save the current
    revision's named digital review using the existing controls.
@@ -40,7 +40,7 @@ Comparison can be used while the current review is unsaved: it never replaces
 that review or changes stored evidence. Invalid, oversized or digest-mismatched
 previous files preserve the existing comparison. Clear, a newer file choice,
 or a newly opened current dossier supersedes an unfinished previous-file read.
-Refreshing the page loses comparison state; the existing study save/recovery
+Refreshing the page loses comparison state. The existing study save/recovery
 workflow is unchanged.
 
 ## What makes two sessions comparable here
@@ -62,7 +62,7 @@ supporting note makes the pair incomparable. It does not infer equivalence of
 renamed datasets, source authenticity or semantic equivalence of source bytes.
 Changed input sections are the full top-level frozen design sections, including
 scenario, mission, environment, subsystems, constraints and verification
-criteria. Arrays retain order; object key order does not imply a change.
+criteria. Arrays retain order. Object key order does not imply a change.
 
 An incomparable pair still shows the two retained observations and exact input
 changes, but no numeric deltas. A nonfinite arithmetic difference is also shown

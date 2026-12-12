@@ -54,8 +54,8 @@ There are no implicit defaults or inferred robot parameters.
 Rates, power, usable starting energy and reserve must be finite/nonnegative.
 Speed must be finite/positive. Grade must be at least zero and less than 90°.
 Reserve may exceed starting energy, yielding an immediate reserve shortfall.
-Zero rates are permitted as explicit assumptions. The note is 1–2000 characters;
-the entire JSON is limited to 16384 characters. No coefficient is a claim of
+Zero rates are permitted as explicit assumptions. The note is 1–2000 characters.
+The entire JSON is limited to 16384 characters. No coefficient is a claim of
 measured/calibrated robot performance merely because the file says so.
 
 ## Calculation and interpretation
@@ -71,17 +71,17 @@ For each cardinal step of horizontal distance d metres and rise h metres:
 - Reserve margin = remaining energy minus reserve
 
 Descending receives no regenerative credit. Speed refers to horizontal distance,
-not the 3D slope length. Known repeated cells represent zero distance/time/energy;
-they do not encode dwell, charging, turn or startup costs. Grade screening from
+not the 3D slope length. Known repeated cells represent zero distance/time/energy.
+They do not encode dwell, charging, turn or startup costs. Grade screening from
 the existing exact path assessor remains separate. A within-budget route may
 still exceed its grade cap and is never labeled mission-ready. Equality meets
-the budget/reserve; strictly negative values indicate shortfall. No clamping hides
+the budget/reserve. Strictly negative values indicate shortfall. No clamping hides
 negative values. Locations identify sampled endpoints, not a subsegment crossing.
 
 Every source is reopened/recomputed. Original ASCII, XYZ, revised and mosaic
 terrain bundles work without a new graph or Robo companion. Inputs must be metre
 grids with at most 4096 cells. Paths retain the existing 1–4096 ordered row,col
-input contract; cardinal neighbors or repetitions only. No rerouting, reprojection
+input contract. Cardinal neighbors or repetitions only. No rerouting, reprojection
 or interpolation is performed. Existing frame/unit/quality declarations stay
 visible and unverified. Overflow and detected underflow are refused.
 
@@ -117,7 +117,7 @@ reproduce a result. There is no dedicated reopen command for the energy result.
 Changing source, path or assumption bytes changes identity. SHA-256 identities
 are integrity references, not signatures or authenticated provenance. Canonical
 replay is bounded to the qualified toolchain. Keep the full JSON alongside CSV.
-Validation completes before output creation; existing destinations are refused.
+Validation completes before output creation. Existing destinations are refused.
 As with the existing CLI, multi-file persistence is not atomic under I/O failure.
 Keep input evidence and retry into a fresh directory after an interrupted save.
 
@@ -128,4 +128,4 @@ acceleration, traction, thermal transients, aging, uncertainty propagation,
 subcell terrain, rover footprint or actual battery discharge physics is modeled.
 No hardware, URDF inference, provider, external dataset or physical validation is
 involved. This is useful arithmetic for comparing explicit assumptions, with
-source coverage carried through; it is not a validated robot energy prediction.
+source coverage carried through. It is not a validated robot energy prediction.

@@ -1,15 +1,15 @@
 # Move a reviewed study to another browser
 
 A completed study's review and review history previously remained in one
-browser's storage. The selected-result export retained one simulation result;
-the Book outcome handoff served a different receiving-product contract. Neither
+browser's storage. The selected-result export retained one simulation result.
+The Book outcome handoff served a different receiving-product contract. Neither
 could restore the complete browser-reviewed study in another browser.
 
 In **Save and compare a digital study**, use **Move a reviewed study between
 browsers** to carry the exact dossier, current named digital review (if any),
 and ordered earlier reviews together. This is a file-based input/output workflow
 for MN-W05, MOONMOON-B09, R01 and N01. It preserves context and scientific source
-identities; it does not complete the broader native restart/replay release gate
+identities. It does not complete the broader native restart/replay release gate
 or change the PRD's qualification statuses.
 
 ## Export, inspect, restore, reopen
@@ -24,7 +24,7 @@ or change the PRD's qualification statuses.
    plaintext, unencrypted and unsigned. No upload or automatic sharing occurs.
    Preparing a download does not confirm that your browser saved the file.
 4. In a fresh browser, choose that file under **Local reviewed-study archive
-   JSON**. This only stages a preview; it writes nothing. Inspect the exact
+   JSON**. This only stages a preview. It writes nothing. Inspect the exact
    study/revision, archive/record/dossier digests, source frame and coverage,
    review claims, earlier history, result decisions and negative-energy blockers.
 5. Choose **Restore reviewed archive into unused slot**. Save or explicitly
@@ -60,13 +60,13 @@ original record bytes are written under the same existing
 `moonmoon.study.v1/STUDY/REVISION` key. No new persistence schema, origin identity,
 review timestamp, authenticated signature or transfer-receipt claim is invented.
 The preview's archive digest hashes the exact supplied UTF-8 file text, including
-outer formatting; keep that original file if the transfer-byte identity matters.
+outer formatting. Keep that original file if the transfer-byte identity matters.
 Reformatting outer JSON is supported while retained record bytes must still match
 their digest. A digest is an integrity reference, not provenance authentication.
 
 The maximum archive is 32 MiB in UTF-8 and its inner record is at most 24 MiB.
 The existing dossier's 8 MiB bound and source limits still apply. Escaping nested
-JSON can reach the archive limit before the record limit; the exporter refuses
+JSON can reach the archive limit before the record limit. The exporter refuses
 such a file and leaves the source untouched. No compression, selective history
 truncation, attachment substitution or invented source is performed.
 
@@ -76,7 +76,7 @@ Restore uses the existing readback-confirmed journal format, with `previous`
 set to null because the slot must be unused. Validation occurs before writes.
 Repeated clicks cannot start concurrent restores from this panel, and the slot
 is checked again after asynchronous preparation. Browser storage still has no
-cross-tab compare-and-swap transaction; this feature does not introduce a
+cross-tab compare-and-swap transaction. This feature does not introduce a
 cross-tab lock or claim stronger durability than the existing save flow.
 
 If persistence fails, keep the archive and any retained journal. Do not assume
@@ -84,12 +84,12 @@ that an error means no bytes were written. Use **Reconcile interrupted save** fo
 that exact study/revision. When a different study is open, preserve its work and
 reload the panel first, then enter the archive's Study ID and Revision and choose
 Reconcile. The existing reconciliation targets the open study when one exists.
-A confirmed record can then be reopened; if the write was not applied, explicitly
+A confirmed record can then be reopened. If the write was not applied, explicitly
 stage and restore the original archive again. Discovery never repairs a journal.
 
 A changed or occupied target is refused without replacing its bytes. There is no
 merge or conflict-resolution UI. Preserve both browser records/files and inspect
-them separately. The file preview can be cleared; a newer file selection or Clear
+them separately. The file preview can be cleared. A newer file selection or Clear
 invalidates an older in-flight read. Restore does not erase the source file,
 create an execution request or alter the current study's inputs or review.
 

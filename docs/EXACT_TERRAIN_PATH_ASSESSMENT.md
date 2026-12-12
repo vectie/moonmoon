@@ -35,7 +35,7 @@ original source and all previous results remain intact.
 - Arguments: source bundle, path text file, new output directory, maximum
   absolute adjacent-center grade in degrees, and nonnegative uphill weight.
 - Input: `row,col` integer lines, optional exact `row,col` header, blank lines
-  and CRLF accepted. Rows/columns are zero-based in the source grid; row zero is
+  and CRLF accepted. Rows/columns are zero-based in the source grid. Row zero is
   the top row. At most 4096 point occurrences and 65536 UTF-16 code units.
 - Every consecutive pair must be the same cell or one cardinal neighbor.
   Skipped cells and diagonals are rejected before output creation. To assess a
@@ -44,8 +44,8 @@ original source and all previous results remain intact.
 - Repeated cells and later return visits are preserved. A repeated known cell
   has zero distance and rise, with null grade because there is no movement
   direction. Repeated unknown cells still have unknown incident segments.
-  A one-cell path is valid; it has no movement or grade measurement.
-- Only metre grids are supported. Grade cap must be finite in [0,90); uphill
+  A one-cell path is valid. It has no movement or grade measurement.
+- Only metre grids are supported. Grade cap must be finite in [0,90). Uphill
   weight must be finite and nonnegative. ASCII, XYZ and saved revision bundles
   all use the same existing verified source reopen operation.
 
@@ -57,11 +57,11 @@ safe, mission-ready or physically validated.
 
 `summary` is present only when every submitted point is known. It includes all
 submitted segments, even those over the cap. `observed_segments_summary` sums
-only pairs with both elevations known; after a gap it resumes on later known
+only pairs with both elevations known. After a gap it resumes on later known
 pairs. These partial totals can describe disjoint pieces and are never claimed
 to be a connected prefix. Zero observed distance does not establish complete
 coverage. `coverage.geometric_path_distance_m` is the length implied by the
-submitted cell geometry, including unknown segments; it is not assessed or
+submitted cell geometry, including unknown segments. It is not assessed or
 traversable distance.
 
 Every point retains its exact center, elevation or null, cumulative geometric
@@ -73,11 +73,11 @@ Maximum absolute grade is null when no moving known segment exists.
 ## Calculation and reusable files
 
 For each known moving pair, signed grade is `atan(rise / cell_size)` in degrees.
-3D length is `hypot(cell_size, rise)`; positive and negative rises contribute to
+3D length is `hypot(cell_size, rise)`. Positive and negative rises contribute to
 ascent and descent. Cost is horizontal distance plus uphill weight times ascent,
-a metre-equivalent preference rather than energy. Reversing a route can change
+a metre-equivalent preference, not energy. Reversing a route can change
 that cost. Finite arithmetic overflow causes an error. Floating-point last bits
-can differ across backends; digests bind the actual exported numbers.
+can differ across backends. Digests bind the actual exported numbers.
 
 The native command writes:
 
@@ -93,12 +93,12 @@ The report contract is `moonmoon.terrain-path-assessment.v1`. The public API is
 `assess_path_bundle(source_bundle, path_cells_text, max_grade_deg, uphill_weight)`.
 `assessment_digest` hashes the compact MoonBit JSON serialization of all other
 report fields. It is an integrity identity, not a signature or evidence that
-the source is true. Reports embed their reopened source; they are not themselves
+the source is true. Reports embed their reopened source. They are not themselves
 source-import files. Keep JSON with the other exports.
 
 All completed assessments exit zero, including over-cap and unknown paths.
 Invalid input exits 2 and creates no output directory. Existing destinations
-are refused without replacement. Multi-file output is not atomic; after an
+are refused without replacement. Multi-file output is not atomic. After an
 interrupted save, choose a new destination and retain the partial evidence.
 
 ## Limits

@@ -9,7 +9,7 @@ matrix. It has no simulation, authoring, storage, provider, or hardware actions.
 - Choose a session to inspect its route. **Overlay all alternatives** draws other
   alternatives on the same frozen source, with the selected session drawn last.
   Numbered S/E labels mark each route's start and end. Overlapping routes retain
-  their exact positions; switch sessions to inspect each one independently.
+  their exact positions. Switch sessions to inspect each one independently.
 - Horizontal position is column and vertical position is row, increasing down.
   The declared site frame is printed above the map. Detail offsets are the exact
   row/column indices multiplied by the declared `cell_size_m`, in metres relative
@@ -35,19 +35,19 @@ It never fetches an unrelated terrain asset or uses the generic terrain canvas.
 
 Supported CSV has header `tile_id,row,col,elevation_m` with four unquoted fields
 per nonblank record. Rows and columns must be signed 32-bit integers, matching
-native MoonBit `Int`; elevations must be finite decimal numbers. Whitespace,
+native MoonBit `Int`. Elevations must be finite decimal numbers. Whitespace,
 CRLF, signs, negative coordinates, and decimal exponents are supported. Duplicate
 terrain coordinates, even identical duplicate records, are ambiguous and make
-the map unavailable rather than selecting a record. Malformed/unsupported data,
+the map unavailable instead of selecting a record. Malformed/unsupported data,
 nonfinite or overflowing coordinates, and absent positive finite spacing are
 likewise reported explicitly without affecting dossier review or export.
 
 Limits are inclusive: **4096 terrain samples, 256 route cells per alternative,
-8 alternatives**. The map stores only those samples and enumerated routes; it
+8 alternatives**. The map stores only those samples and enumerated routes. It
 never allocates a dense grid from coordinate extents. Exceeding a limit makes the
-map unavailable rather than truncating, interpolating, clamping, or dropping
+map unavailable instead of truncating, interpolating, clamping, or dropping
 data. Very widely separated sparse coordinates can visually coincide at screen
-resolution; all exact coordinates remain in the selectors and full text list.
+resolution. All exact coordinates remain in the selectors and full text list.
 
 Native `result.segment_evidence` is matched to exact directed endpoint pairs,
 not zipped against a route index, because the native simulator omits unsupported
@@ -59,7 +59,7 @@ still labels coverage unknown. Slopes, segment acceptance, route acceptance,
 and scientific criteria are never recomputed.
 
 The inert `fixtures/mission-study-local.json` example is a useful regression:
-q11-b continues from `[3,3]` to `[4,3]`; the CSV only contains rows 0–3. Its final
+q11-b continues from `[3,3]` to `[4,3]`. The CSV only contains rows 0–3. Its final
 cell and segment must remain visibly unknown outside the measured extent.
 
 ## State and authority

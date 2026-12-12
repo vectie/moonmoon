@@ -102,7 +102,7 @@ Status: planned.
 
 Acceptance:
 
-- Repeated styling is token-driven rather than copied declarations.
+- Repeated styling is token-driven instead of using copied declarations.
 - Status colors communicate operational state only.
 - The visual reference remains a source asset, not an application dependency.
 

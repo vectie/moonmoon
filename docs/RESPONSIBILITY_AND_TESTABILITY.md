@@ -2,7 +2,7 @@
 
 MoonMoon owns source-backed lunar world models, route and illumination
 assessment, mission gates, and deterministic simulation evidence. Its primary
-operator outcome is to choose a reviewable route window; it does not own robot
+operator outcome is to choose a reviewable route window. It does not own robot
 readiness or physical motion.
 
 ## Responsibility boundary
@@ -15,7 +15,7 @@ readiness or physical motion.
 | Robot readiness and physical effects | MoonRobo | Provides non-authoritative simulation evidence only. |
 | Accepted dossier and learning | MoonBook | Receives reviewed evidence and outcomes. |
 
-The visible path lives in `ui/rabbita-moon/main/mission_path.mbt`; the globe,
+The visible path lives in `ui/rabbita-moon/main/mission_path.mbt`. The globe,
 terrain and evidence controls remain separate cohesive files in the same
 Rabbita package. Inspecting a candidate never mutates the mission-selected
 route, and the recovery action restores that selected route.

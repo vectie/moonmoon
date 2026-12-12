@@ -25,7 +25,7 @@ requested and were not performed.
 | Moonbook & Guide | Pass | Pass | Pass | Pass | Pass |
 
 Normal desktop was checked at 1440×900. Narrow desktop was checked at 720×900.
-The narrow document width equaled its viewport width; no document-level
+The narrow document width equaled its viewport width. No document-level
 horizontal overflow was present.
 
 ## Visual evidence
@@ -59,17 +59,17 @@ horizontal overflow was present.
 
 The UI run exercised:
 
-- two header navigation links and the language selector;
+- two header navigation links and the language selector.
 - Moon/Site terrain, Focus site, Return to Moon view, Pause/Resume,
-  Physical/Readable, and the lighting range;
-- Review blocking evidence;
-- illumination, route comparison, and evidence/handoff disclosures;
-- six route buttons;
-- the Evidence dossier disclosure and all 16 terrain-cell buttons;
-- the Adapter preview disclosure;
-- six Moonbook topic buttons;
-- four quick-question buttons;
-- Ask bookkeeper and Clear; and
+  Physical/Readable, and the lighting range.
+- Review blocking evidence.
+- illumination, route comparison, and evidence/handoff disclosures.
+- six route buttons.
+- the Evidence dossier disclosure and all 16 terrain-cell buttons.
+- the Adapter preview disclosure.
+- six Moonbook topic buttons.
+- four quick-question buttons.
+- Ask bookkeeper and Clear, and
 - browser Back, Forward, and refresh.
 
 The Moon globe’s pointer drag and visual camera reset are part of the final
@@ -137,7 +137,7 @@ the installed WKWebView.
 - Terrain provenance is the registered NASA PDS Geosciences / LRO LOLA source
   at `data/sources/lro_lola/first_trusted_square_dem.csv`.
 - The Moonbook answer registry is generated in
-  `src/ui/moonbook.mbt`; the Rabbita product surface is
+  `src/ui/moonbook.mbt`. The Rabbita product surface is
   `ui/rabbita-moon/main/moonbook.mbt`.
 - Robot preview authority remains owned by the mission gate in
   `src/ui/motion_contract.mbt`.

@@ -10,7 +10,7 @@ constraints, power assumptions, and safety gates share one frozen baseline.
 
 1. Import or reopen a study, select an exact parent session, and fork it
 2. Name each variant and document its assumptions. Switching variants retains
-   edits. Add or duplicate up to four variants; retain at least two
+   edits. Add or duplicate up to four variants. Retain at least two
 3. Export one frozen batch to reopen later, or run it through the local native
    host. Changed inputs require a new study revision
 4. Inspect the actual result matrix, deltas against the reference, and blockers
@@ -25,7 +25,7 @@ moon run --target native cmd/mission_study -- inspect-draft batch-draft.json
 ```
 
 The workspace must not already exist. The parent dossier and review are never
-overwritten. Retry with identical bytes reconnects to the same host run; altered
+overwritten. Retry with identical bytes reconnects to the same host run. Altered
 inputs cannot replace an existing study/revision. Cancellation and interrupted
 run reconciliation retain the existing local host behavior.
 
@@ -63,7 +63,7 @@ performs the native replay inspection. Names and notes are retained as bounded
 - Unsupported fault models and routes fail closed with actual native blockers
 - Adopting another robot applies it to the reference and every variant. All
   inherited calibration qualification and fault models are cleared. Comparison
-  to the previous robot is unsupported; inherited mission power assumptions
+  to the previous robot is unsupported. Inherited mission power assumptions
   still need review
 - All results require digital review and have no physical dispatch authority.
   Dataset qualification, optional E1 assets, MoonFlow delivery, and MoonRobo

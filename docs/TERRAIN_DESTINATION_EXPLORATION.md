@@ -24,7 +24,7 @@ output directory must be new. No browser, provider or hardware is involved.
 
 Open `ROUNDTRIP/reachability.svg` and `reachability-cells.csv`: each cell has
 outbound, return, combined and remaining-budget costs. The synthetic `(4,5)`
-destination fits exactly at 140 (70 each way); `(0,5)` is over budget. A grade
+destination fits exactly at 140 (70 each way). `(0,5)` is over budget. A grade
 limit or coverage gap remains distinct from an unknown cell. Change assumptions
 by exploring again into a new directory, optionally after the existing `revise`
 command. Selection recomputes the saved study against its retained source and
@@ -34,7 +34,7 @@ Selection retains `terrain-roundtrip-path.json`, the source `terrain-import.json
 `outbound-route.json`, `return-route.json`, and each leg's `*-path-cells.txt`, CSV,
 SVG and report. The ordered paths are distinct records with their actual travel
 directions. They may share or retrace geometry. Both use the existing route
-contract; no new parser is needed by path, corridor or energy assessment tools.
+contract. No new parser is needed by path, corridor or energy assessment tools.
 Keep the exploration with the selection to retain its bound study identity.
 
 The algorithm solves two Dijkstra searches: forward edge costs from the start
@@ -49,7 +49,7 @@ both legs independently. Two sufficient leg energy results do not establish
 combined battery adequacy. The bundled example produces insufficient energy
 and corridor threshold violations despite fitting the round-trip cost budget.
 No frozen mission, physical readiness or approval changes. Each leg has at most
-4096 cells; no potentially oversized concatenated path is passed to consumers.
+4096 cells. No potentially oversized concatenated path is passed to consumers.
 Round-trip inputs and saved study bundles are bounded to 8 MiB. As with existing
 commands, multi-file writes are not atomic: retain partial output and use a new
 directory after interruption.
@@ -79,13 +79,13 @@ This helps choose a destination without repeatedly guessing endpoints. A saved
 exploration can then produce one exact candidate path for the existing corridor
 and energy assessments. Imported ASCII, XYZ, revised, cropped and mosaic terrain
 bundles use the same supported import contract. Metre cells and metre elevations
-are required; grids with degree coordinates must be reprojected separately.
+are required. Grids with degree coordinates must be reprojected separately.
 
 ## Try a synthetic ridge and coverage gap
 
 Build `cmd/terrain_import` using the repository's pinned MoonBit dependencies.
 Below, `terrain_import` means the resulting native executable. All output
-directories must be new. Names are examples; use absolute paths as appropriate.
+directories must be new. Names are examples. Use absolute paths as appropriate.
 
 ```
 terrain_import convert data/terrain_import/synthetic-reachability.asc IMPORT destination-demo "Synthetic local Cartesian frame" m "Bundled synthetic fixture, Apache-2.0; not measured lunar terrain"
@@ -98,7 +98,7 @@ terrain_import energy-path SELECTED/terrain-import.json SELECTED/path-cells.txt 
 Open `EXPLORE/reachability.svg`. Hover cells for exact row, column, status and
 minimum cost, or inspect `reachability-cells.csv`. For small grids, row/column
 labels are visible directly. Green darkens towards the budget boundary. The
-white circle marks the start; grey crossed cells remain unknown. The map has no
+white circle marks the start. Grey crossed cells remain unknown. The map has no
 external assets or scripts. Its orientation follows source rows/columns, with no
 geographic north inferred.
 
@@ -109,8 +109,8 @@ not connected in the model. `(2,6)` is unknown. The downstream synthetic energy
 assessment remains **insufficient-energy** even though the selected path fits
 the geometric objective budget. Budget fit never substitutes for energy analysis.
 
-`SELECTED` includes `terrain-import.json`, the exact retained terrain input;
-`path-cells.txt`, reusable by path/corridor/energy tools; and the existing
+`SELECTED` includes `terrain-import.json`, the exact retained terrain input.
+`path-cells.txt`, reusable by path/corridor/energy tools, and the existing
 `terrain-route.json`, `route.csv`, `route.svg`, and `route-report.md` outputs.
 `terrain-reachable-path.json` binds that candidate to the saved exploration's
 digest and explicit cost budget. Keep the original exploration with the selection.
@@ -134,8 +134,8 @@ terrain_import reach REVISED/terrain-import.json REVISED-EXPLORE 2 0 20 2 70
 The former `(4,5)` candidate now costs 90 and is over budget. The former saved
 exploration still opens against its own original terrain. It is not silently
 updated. Recompute with budget 90 into a further directory to select the revised
-detour. Editing a saved exploration's parameters/results directly is refused;
-use `reach` for new assumptions and `revise` for deliberate source changes.
+detour. Editing a saved exploration's parameters/results directly is refused.
+Use `reach` for new assumptions and `revise` for deliberate source changes.
 
 ## Exact model and limits
 
@@ -159,8 +159,8 @@ use `reach` for new assumptions and `revise` for deliberate source changes.
   changes no mission acceptance, physical authority, optional archive availability
   or release qualification. External data quality, renderer/browser interaction,
   installed application lifecycle and physical validation remain separate gates.
-- Existing output directories are refused. Multi-file writes are not atomic;
-  preserve partial output after an interruption and retry with a new directory.
+- Existing output directories are refused. Multi-file writes are not atomic.
+  Preserve partial output after an interruption and retry with a new directory.
 
 ## Verification
 

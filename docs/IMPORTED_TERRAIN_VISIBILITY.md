@@ -19,13 +19,13 @@ terrain_import visibility source/terrain-import.json raised 1 0 1 4 6 6
 ```
 
 The sites are 40 metres apart. The 5-metre ridge blocks the 1-metre line with
-minimum clearance -4 m; the 5-metre line grazes it; the 6-metre line has 1 m
+minimum clearance -4 m. The 5-metre line grazes it. The 6-metre line has 1 m
 minimum clearance and is `clear-in-model`. The fixture's off-line NODATA cell
 does not affect these particular straight segments. All data is synthetic.
 
 `visibility BUNDLE NEW_DIRECTORY OBSERVER_ROW OBSERVER_COL TARGET_ROW TARGET_COL OBSERVER_HEIGHT_M TARGET_HEIGHT_M`
 
-Rows/columns are zero based. Row zero is the source's top row; columns increase
+Rows/columns are zero based. Row zero is the source's top row. Columns increase
 with source x, rows increase toward decreasing source y. No geographic compass
 orientation is inferred. Both endpoints must be distinct in-bounds cells with
 known terrain elevations. Heights above each endpoint's own terrain must be
@@ -33,8 +33,8 @@ finite and nonnegative. Zero height is allowed but contact is grazing, not clear
 
 The existing original ASCII, XYZ, revised and mosaic bundles are supported.
 Each source is fully reopened/recomputed before analysis. Degree grids are
-rejected. Frame, units, vertical datum and source quality remain declarations;
-use a genuinely appropriate local Cartesian frame. Existing 4096-cell and
+rejected. Frame, units, vertical datum and source quality remain declarations.
+Use a genuinely appropriate local Cartesian frame. Existing 4096-cell and
 4 MiB input-bundle limits apply. Overflow/underflow detected in calculations
 is refused before output creation. No new dependency or MoonRobo input is needed.
 
@@ -60,7 +60,7 @@ Repeat the same command into a new directory to reproduce the output. Changing
 either height or the source creates a distinct result. The original source and
 previous results remain untouched. To reassess missing or revised data, use the
 existing `edit-template`/`revise` workflow and analyze the new bundle. Retain the
-full source and results; CSV alone does not preserve provenance. There is no
+full source and results. CSV alone does not preserve provenance. There is no
 special reopen command for the visibility result: rerun from its retained
 source and parameter values to compare canonical output. Determinism is bounded
 to the qualified environment.
@@ -76,9 +76,9 @@ both neighbors. Unknown corner-only cells still make coverage incomplete.
 
 Within each known intersection, clearance is the lower of line entry/exit
 heights minus that cell's terrain height. This checks the entire cell span,
-including both endpoint cells, rather than just samples on the centerline.
+including both endpoint cells, not only samples on the centerline.
 A steep step can therefore block a line whose endpoints are both above ground.
-Line elevations/clearances use floating point; exact zero means grazing, with
+Line elevations/clearances use floating point. Exact zero means grazing, with
 no tolerance inferred. Extremely different numeric scales lose precision and
 should be rescaled or evaluated with a suitable external model.
 

@@ -21,7 +21,7 @@ not a new simulation capability or completion of those requirements.
    Use the separate **Run digital mission** action when actual results are needed.
 
 Existing v2 controls allow two to four variants. Duplication is unavailable at
-four; select an existing variant or explicitly remove one first. Legacy v1
+four. Select an existing variant or explicitly remove one first. Legacy v1
 drafts can author a return and roundtrip as v1, but have no variant duplication.
 Export the original separately before editing if it must be retained.
 
@@ -31,7 +31,7 @@ For outbound occurrences A, B, C, the combined route is A, B, C, B, A.
 Only the would-be duplicate turnaround occurrence C is omitted. All earlier
 repeats are retained: A, A, B becomes A, A, B, A, A. Closed routes and repeated
 cells are not silently deduplicated. Applying again treats the entire current
-route as outbound; it is not an idempotent “make round trip” conversion.
+route as outbound. It is not an idempotent “make round trip” conversion.
 
 The existing 256-occurrence bound applies to the combined route. A retrace can
 therefore accept at most 128 outbound occurrences (255 combined). Oversized or
@@ -40,7 +40,7 @@ terrain does not invent samples or block exact route authoring.
 
 Estimated distance is the sum of authored Euclidean row/column segment lengths
 times declared cell size. It is a geometry estimate, not terrain-following
-distance. The outbound and retraced return estimates are equal; this says
+distance. The outbound and retraced return estimates are equal. This says
 nothing about direction-dependent energy or feasibility. Without a finite,
 positive representable scale, distance is shown as unavailable. Disconnected
 segments, unsupported cells and missing coverage remain for native validation.
@@ -52,7 +52,7 @@ the existing contract, without a new planner/result schema or inherited approval
 
 ## Evidence and limits
 
-Node tests cover pure occurrence planning, bounds and distance failures; actual
+Node tests cover pure occurrence planning, bounds and distance failures. Actual
 production DOM handlers cover duplication, preview/cancel/apply/undo, stale
 callbacks, download Blob export and reopen, other-variant preservation and
 explicit host submission. The injected host deliberately fails, proving no

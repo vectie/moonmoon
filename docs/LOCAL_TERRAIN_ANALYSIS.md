@@ -4,7 +4,7 @@ In **Explore a local terrain raster**, import an Esri ASCII grid or reopen its
 verified source bundle. With horizontal units declared as **metres**, choose a
 row or column, its zero-based index, and a slope screening threshold. Choose
 **Calculate terrain analysis**. The bundled synthetic example is a 7-by-5 ridge
-with one missing cell; it is not observed lunar terrain.
+with one missing cell. It is not observed lunar terrain.
 
 The slope screening map and selected-cell text show an estimate, a
 threshold exceedance, or an unknown neighborhood. Click a map cell or use the
@@ -15,10 +15,10 @@ calculation succeeds. An invalid calculation keeps the previous result visible.
 Importing a new source or clearing the source discards its in-page analysis.
 
 The profile plots cell-center elevations and shows every sample in a table.
-Missing values split the line; even the segment immediately after a missing cell
+Missing values split the line. Even the segment immediately after a missing cell
 remains unknown. A row proceeds toward increasing source x. A column follows
 input row order, from top to bottom toward decreasing source y. These directions
-describe the declared frame; no lunar orientation is inferred from a CRS name.
+describe the declared frame. No lunar orientation is inferred from a CRS name.
 
 ## What the numbers mean
 
@@ -31,16 +31,16 @@ describe the declared frame; no lunar orientation is inferred from a CRS name.
   in metres. It is a local scale-dependent shape statistic, not a rock size,
   traction model, or propagated uncertainty estimate.
 - **Unknown estimates:** outer boundary cells lack a full neighborhood. A
-  missing center is `nodata`; a missing neighbor is `unknown-neighborhood`.
+  missing center is `nodata`. A missing neighbor is `unknown-neighborhood`.
   These cells have null slope/roughness and unknown screening. No edge-padding,
   interpolation, one-sided gradient, or coverage extrapolation is used.
 - **Screening:** slope strictly greater than the user threshold is marked
-  `threshold-exceeded`; equality is `within-threshold`. The threshold is an
+  `threshold-exceeded`. Equality is `within-threshold`. The threshold is an
   exploratory choice. Below-threshold and unknown cells are not declared safe.
   Roughness is displayed separately and does not enter this screening decision.
 - **Profile grade:** signed rise divided by horizontal cell spacing, reported
   in percent and as `atan(rise/spacing)` in degrees. It describes the segment
-  ending at each sample; the first sample has no preceding segment.
+  ending at each sample. The first sample has no preceding segment.
 - **Distance and ascent/descent:** horizontal span is the distance between the
   first and last cell centers, not the width of the raster footprint. Measured
   distance and observed ascent/descent include consecutive known pairs only.
@@ -50,7 +50,7 @@ Degree grids remain inspectable but metric analysis is unavailable. Reproject
 externally to an appropriate, documented metre frame first. Entered CRS, source,
 license, horizontal units, metre elevations and vertical datum are declarations,
 not independently verified evidence. Finite calculations that overflow are
-rejected rather than serialized as misleading results.
+rejected instead of being serialized as misleading results.
 
 ## Keep the evidence
 
@@ -67,11 +67,11 @@ rejected rather than serialized as misleading results.
   report field. Revised parameters produce distinct evidence. It is an integrity
   identifier, not a signature or proof of dataset truth.
 
-Floating-point last bits may differ between compiler backends or runtimes; the
+Floating-point last bits may differ between compiler backends or runtimes. The
 identity binds the exact exported numbers. Analytical tests use tolerances for
-nonexact calculations rather than asserting cross-runtime bitwise equivalence.
+nonexact calculations instead of asserting cross-runtime bitwise equivalence.
 
-Save the complete JSON with the other exports; CSV alone does not retain all
+Save the complete JSON with the other exports. CSV alone does not retain all
 provenance. The complete report embeds its source bundle, which can be extracted
 and reopened through the existing source-bundle importer. The analysis report
 itself is not a source-import file. Refresh does not persist the in-page result.
@@ -90,7 +90,7 @@ Each analysis directory contains `terrain-analysis.json`, `terrain-report.md`,
 `terrain-cells.csv`, and `terrain-profile.csv`. Existing output directories are
 never overwritten. The native command and cockpit use the same MoonBit source
 validation and calculation function. Analysis first independently recomputes the
-source bundle from its retained ASCII text; tampered source data is rejected.
+source bundle from its retained ASCII text. Tampered source data is rejected.
 
 ## Scientific and verification limits
 

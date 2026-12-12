@@ -32,8 +32,8 @@ row,col,expected_elevation_m,elevation_m
 ```
 
 Edit only `elevation_m` for cells you want to change. Retain the expected value
-in `expected_elevation_m`. You may remove unchanged rows to make a sparse edit;
-leaving them in is supported. All retained rows check their expected values,
+in `expected_elevation_m`. You may remove unchanged rows to make a sparse edit.
+Leaving them in is supported. All retained rows check their expected values,
 including unchanged rows. If a value has changed since the sheet was exported,
 the command refuses it and asks for a fresh template. A template is not a signed
 source reference: choose the intended input bundle explicitly.
@@ -45,7 +45,7 @@ source reference: choose the intended input bundle explicitly.
 - Row and column indices are zero-based in the original raster. Geometry,
   dimensions, tile ID, frame and horizontal units do not change.
 - The four-column header is required. Numeric scientific notation, CRLF,
-  blank lines and field-edge whitespace are supported; quoted CSV is not.
+  blank lines and field-edge whitespace are supported. Quoted CSV is not.
 - Duplicate cells, out-of-range indices, nonfinite numbers, stale expected
   values and batches with no changed cells are rejected.
 - Supply a nonempty source/reason declaration of at most 2000 characters. This
@@ -54,13 +54,13 @@ source reference: choose the intended input bundle explicitly.
 To continue, export a new template from `REVISION/terrain-import.json`, or
 prepare a sparse edit using its current values. Apply it into another new
 directory. To undo a change, explicitly set the previous value in a new
-revision; this preserves the withdrawal and reason in the history.
+revision. This preserves the withdrawal and reason in the history.
 
 ## What is saved
 
 - `terrain-import.json`: the reopenable `moonmoon.terrain-revision.v1` bundle.
 - `terrain.csv`: current known cells, compatible with the existing sparse CSV
-  readers. Keep its bundle beside it; CSV alone omits provenance and geometry.
+  readers. Keep its bundle beside it. CSV alone omits provenance and geometry.
 - `edits.csv`: exact current input CSV.
 - `revision-reason.txt`: the caller's current declaration.
 - `revision-changes.csv`: changed cells only, with before/after values and
@@ -70,7 +70,7 @@ revision; this preserves the withdrawal and reason in the history.
 The bundle embeds the verified original ASCII/XYZ bundle once, preserving raw
 source input, grid declaration when present, frame, units and original coverage.
 It retains a flat list of exact edit CSVs and reasons. The current `source_text`
-is the canonical revision recipe, rather than the original raster text;
+is the canonical revision recipe, not the original raster text.
 `base_source_bundle` holds the latter. `base_source_bundle_digest` binds the
 original bundle and `parent_bundle_digest` binds the preceding revision's full
 canonical bundle. `source_digest` identifies the current recipe.
@@ -78,7 +78,7 @@ canonical bundle. `source_digest` identifies the current recipe.
 Reopening recomputes the original source and applies every edit in order,
 checking expected values and every derived field/digest. Ordinary JSON
 formatting/key order changes are accepted. The hashes establish consistency,
-not authenticity; an author who changes all inputs and recomputes all hashes
+not authenticity. An author who changes all inputs and recomputes all hashes
 has authored a new declared study, not established terrain truth.
 
 Existing metric analysis and routing carry the whole revision bundle and its
@@ -112,8 +112,8 @@ The workflow does not edit the grid frame, extent, units or original source
 metadata. A different site/grid requires a separate import.
 
 All inputs are validated before creating an output directory. Output paths are
-never overwritten. An I/O interruption can leave a partial new directory;
-choose another new destination and retain the original inputs. Do not treat
+never overwritten. An I/O interruption can leave a partial new directory.
+Choose another new destination and retain the original inputs. Do not treat
 partial files as a saved revision. Atomic multi-file persistence and interrupted
 save recovery have not been qualified here.
 

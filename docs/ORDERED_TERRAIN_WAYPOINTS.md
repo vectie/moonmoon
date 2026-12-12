@@ -2,7 +2,7 @@
 
 The native `waypoints` command connects an explicit sequence of source-grid
 cells. Each adjacent pair uses the [existing grade-limited, uphill-weighted
-route search](LOCAL_TERRAIN_ROUTING.md). Stop order is fixed; no visit-order
+route search](LOCAL_TERRAIN_ROUTING.md). Stop order is fixed. No visit-order
 optimization is performed. This is exploratory digital terrain analysis.
 
 ## Run a synthetic loop
@@ -17,7 +17,7 @@ moon run --target native cmd/terrain_import -- waypoints /tmp/waypoint-source/te
 The input starts with exactly `row,col`, then 2–32 stops with integer,
 zero-based row and column coordinates. Row zero is the top source row. The
 first stop is the start, the last is the final destination. Blank data lines,
-spaces around coordinates and CRLF line endings are accepted; quoted fields,
+spaces around coordinates and CRLF line endings are accepted. Quoted fields,
 extra columns, fractional coordinates and out-of-bounds stops are rejected.
 The CSV is bounded to 16,384 characters. The original CSV is retained in JSON.
 
@@ -53,12 +53,12 @@ degrees and nonnegative uphill weight, with unchanged metre-equivalent costs.
   only to this prefix and is null when there is no successful first leg.
 
 Every leg is attempted even after an earlier failure. A later feasible leg
-keeps its own path and metrics in JSON, with `in_connected_path: false`; it is
+keeps its own path and metrics in JSON, with `in_connected_path: false`. It is
 never concatenated across a gap. `no-path` means the known-cell graph has no
 connection under the grade cap. `unknown-start`, `unknown-goal`, and
 `unknown-endpoints` identify NODATA stops. A repeated NODATA stop remains
 unknown, not a successful zero-length route. All stop and leg indexes are
-zero-based. A path may pass another requested stop incidentally; the recorded
+zero-based. A path may pass another requested stop incidentally. The recorded
 ordered arrivals still refer to their explicit successive legs.
 
 ## Inspect a failed middle leg
@@ -83,8 +83,8 @@ exit 2 before an output directory is created. Existing outputs are not reused.
 returns the same JSON as the CLI and raises `ImportError` for invalid inputs.
 The source is reopened and verified once, and each leg runs the same search as
 `route_bundle`. All grids require declared metre spacing/elevations and at most
-4096 cells. Search time is O(legs × cells²), with bounded 31 legs maximum;
-result storage grows with the retained paths. Known stops and a found graph
+4096 cells. Search time is O(legs × cells²), with bounded 31 legs maximum.
+Result storage grows with the retained paths. Known stops and a found graph
 path do not qualify real terrain or a robot. No energy, clearance, footprint,
 surface roughness, illumination, physical readiness or mission authority is
 added. Source declarations, floating-point limitations and the frozen study's

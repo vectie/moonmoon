@@ -48,7 +48,7 @@ Open **Compare route candidates** to inspect one of six measured corridors.
 Exactly one candidate is visually pressed. The rail explicitly distinguishes:
 
 - **Mission selected route**: the route owned by the loaded mission model.
-- **Inspecting candidate; mission selection unchanged**: a comparison view.
+- **Inspecting candidate. Mission selection unchanged**: a comparison view.
 
 Inspecting a candidate updates route score, maximum grade, roughness,
 illumination, horizon profile, and terrain overlay. It never promotes that
@@ -58,12 +58,12 @@ candidate to mission authority.
 
 Open **Illumination evidence** to compare:
 
-- the current route window;
-- the ranked next window;
-- route-visible sunlight;
-- longest darkness;
-- available energy;
-- solar clearance; and
+- the current route window.
+- the ranked next window.
+- route-visible sunlight.
+- longest darkness.
+- available energy.
+- solar clearance, and
 - the local horizon profile and evidence path.
 
 `candidate` means ranked evidence, not clearance. A window is actionable only
@@ -77,10 +77,10 @@ update together. Cell inspection does not change route authority.
 
 The dossier also shows:
 
-- all six route records;
-- the LOLA source and catalog status;
-- the motion contract;
-- inspector facts; and
+- all six route records.
+- the LOLA source and catalog status.
+- the motion contract.
+- inspector facts, and
 - controlling blockers.
 
 ### Understand the adapter preview
@@ -99,11 +99,11 @@ hunting down the page.
 
 The six topic buttons cover:
 
-- mission status;
-- terrain evidence;
-- illumination;
-- route authority;
-- robot boundary; and
+- mission status.
+- terrain evidence.
+- illumination.
+- route authority.
+- robot boundary, and
 - project architecture.
 
 Each topic explains the concept, the first useful action, the current authority,

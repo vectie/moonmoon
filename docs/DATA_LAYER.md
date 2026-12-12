@@ -155,7 +155,7 @@ migration a useful next product-level proof point.
 
 The active pass adds rollout summaries over labeled robot episodes. This is the
 next product-level robot proof point: a data root is no longer only a collection
-of parts; it can carry an accepted episode/task summary that product code can
+of parts. It can carry an accepted episode/task summary that product code can
 read.
 
 1. Select one dataset family.
@@ -196,8 +196,8 @@ layer instead of leaving it only as catalog JSON.
 
 1. Keep validation and robot vocabulary in catalog/domain packages.
    - Status: done.
-   - `src/ui` consumes `src/robot_catalog` readiness as a projection boundary;
-     it does not import `data_validate` or move robot fields into generic
+   - `src/ui` consumes `src/robot_catalog` readiness as a projection boundary.
+     It does not import `data_validate` or move robot fields into generic
      packages.
 
 2. Add a compact robot readiness view model.
@@ -230,7 +230,7 @@ layer instead of leaving it only as catalog JSON.
      exposes a root summary and `cmd/main` exposes `data root-json`.
    - It reports generic dataset kind counts and payload ref kind counts across
      source, dataset, and dataset-version manifests.
-   - Keep this in `data_validate`; do not add lunar or robot vocabulary.
+   - Keep this in `data_validate`. Do not add lunar or robot vocabulary.
    - Done when `data root-json [data-root]` can show what kinds of datasets and
      payload refs are present before any domain-specific reader exists.
 
@@ -249,7 +249,7 @@ layer instead of leaving it only as catalog JSON.
    - Status: done. `src/lunar_catalog` reads the cataloged validation
      report, `src/site_catalog` maps it into site evidence, and `src/ui`
      exposes the compact status in the selected-site inspector.
-   - Keep validation policy out of `site`, `site_catalog`, and `ui`; those
+   - Keep validation policy out of `site`, `site_catalog`, and `ui`. Those
      packages should only receive already-projected evidence from the catalog
      adapter.
    - Done when `data ui-json [data-root]` and `data ui-html [data-root]` can
@@ -274,7 +274,7 @@ layer instead of leaving it only as catalog JSON.
 6. Connect more visible product labels to validated data.
    - Status: started for robot migration readiness through
      `data robot-readiness-json`, `data robot-ui-json`, and `data
-     robot-ui-html`; lunar first-site evidence is catalog-backed through
+     robot-ui-html`. Lunar first-site evidence is catalog-backed through
      `src/site_catalog`, and `cmd/main` now exposes catalog-root-backed `data
      ui-json` and `data ui-html` product views.
    - Keep the live movable Moon view as the first user-facing surface.
@@ -433,7 +433,7 @@ Exit criteria:
 
 - The first trusted square can explain which LOLA and ephemeris records it is
   using through the catalog.
-- The historical `src/dataset` facade is removed; terrain fixture source
+- The historical `src/dataset` facade is removed. Terrain fixture source
   manifests now live in `src/terrain`.
 - No stale Python or per-feature check script remains for data integrity that
   belongs in MoonBit validation.
@@ -443,8 +443,8 @@ Current checkpoint:
 - `src/lunar_catalog` materializes the first trusted square into a generic
   catalog root and validates it.
 - The historical `src/dataset` package has been removed. Terrain fixture source
-  manifests live in `src/terrain`; lunar acquisition facts live in
-  `src/lunar_data`; product catalog reads go through `src/site_catalog` and
+  manifests live in `src/terrain`. Lunar acquisition facts live in
+  `src/lunar_data`. Product catalog reads go through `src/site_catalog` and
   `src/lunar_catalog`.
 - `src/lunar_data` now owns acquisition plans, route-window extractions, route
   terrain dataset records, and their generic dataset projections.
@@ -470,7 +470,7 @@ and push.
 
 2. Make product-facing evidence read catalog-backed authority.
    - Status: done for the site dossier, kernel source gate, and UI source
-     panel; continue widening this pattern as new evidence panels land.
+     panel. Continue widening this pattern as new evidence panels land.
    - Why: the product should explain source authority through the same catalog
      path that future data uses.
    - Code target: route the first trusted square source panel, dataset labels,
@@ -485,17 +485,17 @@ and push.
    - Why: the standalone project should not carry a generic-sounding
      compatibility package that hides the real boundary ownership.
    - Code target: keep terrain-specific source manifest fields local to
-     `terrain`; keep lunar facts in `lunar_data` and generic facts in
+     `terrain`. Keep lunar facts in `lunar_data` and generic facts in
      `data_core`.
    - Done when: no product package imports `src/dataset`, and package boundary
      tests enforce the removed facade.
 
 4. Keep data-root commands at true build boundaries.
-   - Status: done for the root `scripts/` directory; product-home layout is
+   - Status: done for the root `scripts/` directory. Product-home layout is
      covered by MoonBit tests, not shell smoke scripts.
    - Why: scripts should exist only where MoonBit cannot yet own the boundary,
      such as downloading, preparing, or copying external payloads.
-   - Code target: keep validation in MoonBit; keep external acquisition and
+   - Code target: keep validation in MoonBit. Keep external acquisition and
      asset preparation as small boundary commands.
    - Done when: stale per-feature check scripts are gone or replaced by
      MoonBit package tests and `data_validate` reports.
@@ -521,7 +521,7 @@ and push.
      read the catalog back as a robot model dossier through `data
      robot-model-json`. The next family is also started: a robot episode
      directory can be imported against a cataloged model and stored as
-     signal-frame payloads, a robot episode dataset, a version, and lineage;
+     signal-frame payloads, a robot episode dataset, a version, and lineage.
      `data robot-episode-json` reads that episode evidence back from the
      catalog. The root-level `data robot-json` command now summarizes all
      cataloged robot model and episode dossiers in one read-side view. Replay
@@ -536,7 +536,7 @@ and push.
      `data robot-gait-clip-json` reads the clip dossier back from the same data
      root. Gait phase/contact annotations, clip-to-episode alignments, and
      task labels now follow the same family-by-family pattern in the domain and
-     catalog layers; rollout summaries add a product-level episode/task outcome
+     catalog layers. Rollout summaries add a product-level episode/task outcome
      over labeled robot episodes.
    - The compact `data robot-readiness-json` read path now summarizes whether a
      robot root has the minimum model, episode, signal, quality, telemetry,
@@ -599,7 +599,7 @@ Commit rhythm:
 ### Phase 6: Robot Data Landing Zone
 
 Status: in progress. The pure `src/robot_data` landing contract and generic
-`src/robot_catalog` data-root adapter are in place; robot dataset families are
+`src/robot_catalog` data-root adapter are in place. Robot dataset families are
 being migrated one at a time through explicit data-root commands.
 
 Goal: prepare a general data layer that can accept robot data quickly without
@@ -618,13 +618,13 @@ Implementation:
      task-label and rollout manifests.
 3. Keep URDF, telemetry, gait clips, and replay semantics in `robot_data`, not
    `data_core`.
-   - Status: done for the boundary guard; future migration can add more
+   - Status: done for the boundary guard. Future migration can add more
      robot-specific fields here without touching generic packages.
 4. Decide whether existing `moondata://` refs become a domain alias or migrate
    to `data://`.
    - Status: done for robot data. `robot_data` accepts safe legacy
      `moondata://` payload refs as a domain migration alias and normalizes them
-     into `data://payloads/robot_data/...`; generic store, validate, and core
+     into `data://payloads/robot_data/...`. Generic store, validate, and core
      packages remain `data://` only.
 5. Add a migration script or command only at the data-root boundary.
    - Status: done for the generic MoonBit adapter and first robot model package
@@ -802,7 +802,7 @@ Migration target:
 Done when:
 
 - The first trusted square still renders and tests pass.
-- Terrain source manifests live in `src/terrain`; do not reintroduce a generic
+- Terrain source manifests live in `src/terrain`. Do not reintroduce a generic
   `src/dataset` compatibility package.
 - LOLA/SPICE source metadata can be listed through the generic catalog.
 
@@ -834,7 +834,7 @@ Add explicit tests early:
 - `data_core` imports no project/domain packages.
 - `data_store` imports `data_core` only.
 - `data_validate` imports `data_core` and `data_store` only.
-- `lunar_data` imports `data_core`; store/validate access should go through a
+- `lunar_data` imports `data_core`. Store/validate access should go through a
   small adapter only when needed.
 - Generic data packages contain no Moon, robot, URDF, SPICE, LOLA, crater,
   telemetry, bridge, or UI vocabulary.

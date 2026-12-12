@@ -18,7 +18,7 @@ terrain_import convert data/terrain_import/area-candidate.asc candidate area-can
 terrain_import compare-area reference/terrain-import.json candidate/terrain-import.json area-study 1
 ```
 
-The two 3-by-3 grids cover 900 m2. Five shared known cells cover 500 m2; two
+The two 3-by-3 grids cover 900 m2. Five shared known cells cover 500 m2. Two
 cells gain coverage, one loses it, and one is unknown in both. One 2 m rise
 strictly exceeds the 1 m threshold. The +1 m rise and -1 m fall equal the
 threshold and are classified within it. Known positive volume is +300 m3,
@@ -35,7 +35,7 @@ lunar change, excavation quantities or deposited material.
 The public API is `compare_area_bundle(reference, candidate, change_threshold_m)`.
 It independently reopens and recomputes both sources. Original ASCII, XYZ,
 revised and mosaic bundles use the same workflow. Retain the complete JSON,
-which includes both source bundles, for replay; CSV alone lacks provenance.
+which includes both source bundles, for replay. CSV alone lacks provenance.
 
 Both sources must declare metre horizontal and elevation units and an identical
 coordinate-frame string. Dimensions, cell spacing and first cell center must
@@ -47,7 +47,7 @@ The existing source limits (4096 cells and 4 MiB per input bundle) still apply.
 
 Threshold must be finite and nonnegative. It is a chosen magnitude for map
 classification, not measurement uncertainty or statistical significance. A delta
-strictly greater than threshold is a rise exceedance; a delta strictly less than
+strictly greater than threshold is a rise exceedance. A delta strictly less than
 negative threshold is a fall exceedance. Equality and zero are within threshold.
 Changing the threshold never discards small differences from statistics or volume.
 
@@ -89,14 +89,14 @@ Repeat the exact sources and threshold into another fresh output directory for
 byte-identical replay in the qualified environment. Source identities and the
 comparison digest bind the full result. Individual CSV, SVG and report digests
 bind exported bytes. SHA-256 is an integrity identifier, not a signature or
-provenance authentication. Floating-point last bits can differ across backends;
-no cross-runtime bitwise guarantee is made. Extremely different numeric scales
+provenance authentication. Floating-point last bits can differ across backends.
+No cross-runtime bitwise guarantee is made. Extremely different numeric scales
 can lose precision. Nonfinite results and detected area/volume underflow are
-rejected rather than exported.
+rejected instead of exported.
 
 Validation happens before output creation. Existing destinations are refused and
 source/prior outputs remain unchanged. Multi-file persistence is not atomic under
-I/O interruption; preserve the inputs and rerun in a fresh directory. There is
+I/O interruption. Preserve the inputs and rerun in a fresh directory. There is
 no special reopen command for the comparison: its embedded source bundles and
 threshold are the reusable inputs.
 

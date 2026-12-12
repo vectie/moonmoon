@@ -47,8 +47,8 @@ cannot authorize or attest a physical action.
 
 MoonMoon returns versioned mission, route and simulation receipts. MoonRobo
 must validate the contract and independently apply current hardware readiness
-and safety policy. Cross-product execution should flow through MoonFlow rather
-than source-level repository dependencies.
+and safety policy. Cross-product execution should flow through MoonFlow instead
+of source-level repository dependencies.
 
 ## Verification
 
@@ -77,5 +77,5 @@ verify source declarations, or confer physical authority.
 
 Draft authors can [preview and apply a known-cell detour](DRAFT_ROUTE_DETOURS.md)
 inside the existing route editor. The deterministic geometric proposal preserves
-unselected route occurrences and has explicit undo; it does not assess hazards,
+unselected route occurrences and has explicit undo. It does not assess hazards,
 energy or physical readiness. Native simulation and review remain separate.

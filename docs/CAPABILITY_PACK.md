@@ -1,6 +1,6 @@
 # MoonMoon capability pack
 
-MoonMoon is now a first-class MoonFlow pack rather than a canvas label or a
+MoonMoon is now a first-class MoonFlow pack, not a canvas label or a
 descriptive `adapter.v1` capability.
 
 ## Executable identities

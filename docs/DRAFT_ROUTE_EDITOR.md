@@ -20,15 +20,15 @@ saved parent review remain unchanged.
 
 The SVG uses exact source row/column indices: columns increase right, rows down.
 Its dashed lines mean authored order, never validated route segments. Elevation
-is copied from the frozen CSV, never interpolated. Missing samples are unknown;
-disconnected routes can be drafted but are rejected by native validation. Sparse
+is copied from the frozen CSV, never interpolated. Missing samples are unknown.
+Disconnected routes can be drafted but are rejected by native validation. Sparse
 and non-square sources do not allocate dense terrain grids. Ambiguous duplicate
 terrain coordinates, absent sources, unsupported CSV and the existing 4096-sample
-bound disable the map with an explanation; textual editing/export stays available.
+bound disable the map with an explanation. Textual editing/export stays available.
 
 Use the existing **Export** control to download the exact runnable v1/v2 draft
 envelope. Discard the current draft, then reopen those same bytes to restore the
-route and assumptions. A v1 input stays v1; a new fork uses named v2 variants.
+route and assumptions. A v1 input stays v1. A new fork uses named v2 variants.
 Edits are in memory until exported or explicitly submitted to the local run host.
 Reload alone does not preserve unsaved edits.
 
@@ -69,14 +69,14 @@ BOM, LF and CRLF are supported. Each row is one ordered occurrence, including
 repeats. Quoted fields, extra columns and blank interior rows are not supported.
 There must be 2–256 imported occurrences, each index at most 1,000,000, in a file
 at most 16 KiB. Append additionally requires a valid existing route and at most
-256 resulting occurrences; it does not deduplicate shared endpoints. Replacement
+256 resulting occurrences. It does not deduplicate shared endpoints. Replacement
 can repair unfinished current route text. Invalid files leave inputs untouched.
 
 **Download selected route CSV** exports only the current selected route. Edit
 that file in a spreadsheet or other local tool, save UTF-8 CSV, stage it again,
 and review before applying. Source identity, frame, units, assumptions and review
 are deliberately not encoded in this narrow index exchange format. The target
-source is shown at import time; the file cannot establish that it belongs to that
+source is shown at import time. The file cannot establish that it belongs to that
 source. Retain and use the existing full draft JSON export for reproducibility.
 
 Cells outside the known grid bounds or in coverage gaps are counted as missing

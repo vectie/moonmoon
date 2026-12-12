@@ -8,8 +8,8 @@ existing profile, contour, ASCII and OBJ workflows.
 
 This is a native CLI and library workflow. It does not add browser intake,
 register a mission, qualify external data, infer projection, or grant physical
-authority. PRD alignment: MN-W01 / MOONMOON-B01 source-bound inputs and metadata;
-MN-W02 / B03 calculations over declared coverage; MN-W04 / B07 inspectable CLI
+authority. PRD alignment: MN-W01 / MOONMOON-B01 source-bound inputs and metadata.
+MN-W02 / B03 calculations over declared coverage. MN-W04 / B07 inspectable CLI
 outputs. R03 external dataset and distribution qualification remains unfulfilled.
 
 ## Small runnable example
@@ -36,7 +36,7 @@ three-row/four-column synthetic fixture uses big-endian signed codes:
 
 The label declares `elevation_m = DN * 0.5 + 100`. Thus the first elevation is
 98 m, not 32866 m from an unsigned interpretation. Code -32768 is declared
-missing before scaling; it stays unknown. The lower-left center is (100, 200),
+missing before scaling. It stays unknown. The lower-left center is (100, 200),
 square spacing is 5 m, and row zero is the upper row at Y=210. There are 11
 known samples, elevations 98–120 m. The middle-row profile has two unknown
 segments. None of these values is acquired lunar terrain.
@@ -53,7 +53,7 @@ The IMG hex is `fcff0000040008000c000080140018001c00200024002800`.
 
 ## Edit and export a declared revision
 
-The template includes expected old values. Change only values you can justify;
+The template includes expected old values. Change only values you can justify.
 `unknown` marks missing coverage. The supplied `pds3-edit.csv` changes the gap
 at row 1, column 1 from unknown to a synthetic declared 108 m. It is an example
 of an analyst declaration, not a measurement or a recommendation to fill gaps.
@@ -71,22 +71,22 @@ terrain_import crop study-revision/terrain-import.json study-ascii 0 0 3 4 pds-e
 Inspect `study-contours/contours.svg`, `study-mesh/terrain.obj`, and
 `study-ascii/source.asc`. The revision has 12 declared known samples. The original
 import remains unchanged and is embedded in the revision. The unedited mesh
-withholds faces around the gap; the revised mesh includes those neighborhoods.
+withholds faces around the gap. The revised mesh includes those neighborhoods.
 The crop command with the full dimensions supplies a portable ASCII exchange
 and a receipt binding it to the complete edited parent. Reimporting the ASCII
-alone preserves samples, but does not carry the original binary provenance;
-retain the crop and original receipts alongside it.
+alone preserves samples, but does not carry the original binary provenance.
+Retain the crop and original receipts alongside it.
 
 ## Inputs and supported profile
 
-All three input files are required. The IMG path is explicit; no file is fetched
+All three input files are required. The IMG path is explicit. No file is fetched
 or followed automatically from the label. Its basename must match the quoted
 `^IMAGE` pointer exactly. The pointer is an uppercase simple filename ending in
-`.IMG`, with only A–Z, digits, underscore and dot, and cannot begin with a dot.
+`.IMG`, with only A–Z, digits, `_`, and `.`, and cannot begin with a dot.
 
 Label and declaration bytes are strictly decoded as UTF-8 without stripping a
 BOM or normalizing malformed bytes. Invalid encodings and leading BOMs are
-refused before output; accepted input copies retain their exact bytes.
+refused before output. Accepted input copies retain their exact bytes.
 
 The label supports ASCII text, blank lines, CRLF or LF, block comments, and one
 scalar assignment per line. Quoted values must fit on one line. Exactly one
@@ -106,7 +106,7 @@ Required root fields:
 Required IMAGE fields: positive integer `LINES` and `LINE_SAMPLES`,
 `SAMPLE_TYPE = MSB_INTEGER` or `LSB_INTEGER`, `SAMPLE_BITS = 16`, `UNIT = METER`,
 and finite explicit `SCALING_FACTOR` and `OFFSET`. Scale must be nonzero. Negative
-scale is applied literally. Total cells cannot exceed 4096; the byte count must
+scale is applied literally. Total cells cannot exceed 4096. The byte count must
 be exactly `2 * rows * cols`, at most 8192 bytes. Labels are bounded to 64 KiB of
 characters and grid declarations to 16 KiB.
 
@@ -118,13 +118,13 @@ conversion would round it to 8. Validation occurs on the raw numeric token.
 
 Optional IMAGE fields accepted with the following interpretation:
 
-- `MISSING_CONSTANT` and `INVALID_CONSTANT`: signed decimal -32768..32767;
-  each matching raw code is withheld before scaling
+- `MISSING_CONSTANT` and `INVALID_CONSTANT`: signed decimal -32768..32767.
+  Each matching raw code is withheld before scaling
 - `BANDS = 1`, `BAND_STORAGE_TYPE = BAND_SEQUENTIAL`
 - `LINE_PREFIX_BYTES = 0`, `LINE_SUFFIX_BYTES = 0`
 - `ENCODING_TYPE = N/A`, `SAMPLE_BIT_MASK = 2#1111111111111111#`
 - `MINIMUM`, `MAXIMUM`, `DERIVED_MINIMUM`, `DERIVED_MAXIMUM`, `DESCRIPTION`,
-  and `NOTE`: retained text only; never substituted for computed results
+  and `NOTE`: retained text only. Never substituted for computed results
 
 Allowed informational root fields are `DATA_SET_ID`, `PRODUCT_ID`, `TARGET_NAME`,
 `INSTRUMENT_HOST_NAME`, `INSTRUMENT_HOST_ID`, `INSTRUMENT_NAME`, `INSTRUMENT_ID`,
@@ -141,20 +141,20 @@ the actual tile ID, frame, source/terms note, dimensions, lower-left center
 `column_order = left-to-right` declarations. Dimensions must match the label.
 Duplicate decoded declaration keys are refused, including identical values and
 escaped equivalent names such as `rows` and `r\u006fws`. The declaration is a flat
-object of scalar values; nested containers are unsupported.
+object of scalar values. Nested containers are unsupported.
 
 These are caller declarations, not verified source facts. Origin and spacing
 must be representable without collapsing any adjacent centers, including interior
 centers on either axis. Degree sources can be
-inspected and edited; metre-only analysis and OBJ export still refuse them.
+inspected and edited. Metre-only analysis and OBJ export still refuse them.
 
 Some planetary products encode radius or other physical quantities. A metre
 unit and plausible elevation range do not prove the values are heights. Review
 the source documentation before declaring `elevation`. A declaration of `radius`
 is rejected. No reference-radius subtraction, datum conversion, unit conversion,
 map projection, interpolation, bit-mask transformation, or row reversal occurs.
-`IMAGE_MAP_PROJECTION` objects are unsupported. Do not simply delete unsupported
-metadata to make an input pass; obtain a correctly documented supported clip.
+`IMAGE_MAP_PROJECTION` objects are unsupported. Do not strip unsupported
+metadata to make an input pass. Obtain a correctly documented supported clip.
 
 ## Saved outputs and refusal behavior
 
@@ -169,13 +169,13 @@ metadata to make an input pass; obtain a correctly documented supported clip.
 `source_inputs` contains the label, image and declaration digests and image name.
 `source_digest` binds that canonical input identity record. `reopen` decodes
 the retained bytes again and compares every exported field. Reformatting saved
-JSON does not change its meaning; tampered bytes, metadata or reports fail replay.
+JSON does not change its meaning. Tampered bytes, metadata or reports fail replay.
 
 Attached labels, pointer tuples/offsets, mismatched filenames or sizes, packed or
 compressed values, unsigned/floating samples, padded rows, multiband images,
 unsupported missing-value formats and unknown fields fail before creating the
 requested output directory. Existing output directories are refused. Filesystem
-I/O failures after writing starts may leave a partial directory; inspect it and
+I/O failures after writing starts may leave a partial directory. Inspect it and
 use a fresh directory. The exporter is not a transactional durable store.
 
 Scaling uses ordinary floating-point multiplication followed by addition. It
@@ -188,7 +188,7 @@ mission feasibility, clear negative-energy blockers, or authorize navigation.
 - NASA PDS3 Standards Reference, [Chapter 3, sections 3.2–3.4](https://pds.nasa.gov/datastandards/pds3/standards/sr/stdref3.7/Chapter03.pdf):
   explicit MSB/LSB storage and two's-complement signed integers.
 - [Chapter 5, section 5.3.3.2](https://pds.nasa.gov/datastandards/pds3/standards/sr/stdref3.7/Chapter05.pdf):
-  detached pointer forms; filename-only starts at the referenced file's beginning.
+  detached pointer forms. Filename-only starts at the referenced file's beginning.
 - [Appendix A, IMAGE A.20](https://pds.nasa.gov/datastandards/pds3/standards/sr/stdref3.7/AppendixA.pdf):
   IMAGE dimensions/sample keywords, optional storage features and scale/offset example.
 - NASA/JPL [MESSENGER DEM SIS](https://planetarydata.jpl.nasa.gov/img/data/messenger/MDIS/messdem_1001/DOCUMENT/MSGR_DEM_SIS.HTM):

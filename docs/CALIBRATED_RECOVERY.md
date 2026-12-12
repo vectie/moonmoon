@@ -8,9 +8,9 @@ hidden in simulator code.
 
 The simulator applies one general policy:
 
-- qualified observable faults retaining at least 75% performance recover;
-- qualified recoverable faults retaining at least 40% continue as a reduced mission;
-- unobservable or more severe modeled faults return safely;
+- qualified observable faults retaining at least 75% performance recover.
+- qualified recoverable faults retaining at least 40% continue as a reduced mission.
+- unobservable or more severe modeled faults return safely.
 - missing, invalid, or over-uncertain models fail closed.
 
 The receipt exposes every state transition and never grants physical authority.
@@ -19,6 +19,6 @@ traceable to a testbed or authoritative source. Re-running the same design and
 terrain must produce the same receipt.
 
 A referenced but provisional model may produce `scenario-qualified` evidence.
-It must set `qualified: false`; MoonMoon will not raise it to
+It must set `qualified: false`. MoonMoon will not raise it to
 `calibrated-digital-twin`. This lets early design simulations remain useful
 without laundering deterministic MoonRobo evidence into a calibration claim.
