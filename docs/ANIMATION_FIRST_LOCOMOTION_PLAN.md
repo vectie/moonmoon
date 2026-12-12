@@ -446,7 +446,7 @@ stop, and turn. Motion matching only makes sense after enough asset data exists.
    `~/moonsuite/inputs/noetix-e1/e1_asm_251028.tar.gz`, extracts the ignored 25
    STL mesh assets under `ui/rabbita-moon/.generated`, and renders a second 3D
    character with
-   Three.js by applying URDF forward kinematics to one scene-graph group per
+   MoonRend by applying URDF forward kinematics to one scene-graph group per
    link visual. The browser renders bounded viewport-reduced STL geometry for
    realtime walking: `prepare-e1-asm-assets.mjs` uses
    `viewport-voxel-area-silhouette-v1`, a deterministic mesh-space voxel
@@ -456,7 +456,7 @@ stop, and turn. Motion matching only makes sense after enough asset data exists.
    live browser viewport only reports indexed source-triangle metadata and must
    not parse full STL geometry while walking. Full-detail inspection can be added as
    a separate mode; the endless walking viewport must stay smooth.
-   Rabbita now also exposes `moonmoon-third-person-3d`, a combined Three.js
+   Rabbita now also exposes `moonmoon-third-person-3d`, a combined MoonRend
    viewport where the reduced E1 assembly walks across the same lunar
    heightfield used by terrain contact probes, with a follow camera behind the
    robot.

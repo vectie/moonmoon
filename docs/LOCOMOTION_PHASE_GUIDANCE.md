@@ -331,7 +331,7 @@ the workspace-local `~/moonsuite/inputs/noetix-e1/e1_asm_251028.tar.gz`, and
 mirrors that authority with
 `ui/rabbita-moon/prepare-e1-asm-assets.mjs`, which extracts the local E1
 archive into ignored `.generated` storage and renders a second 3D character
-from all 25 URDF link visuals using Three.js scene-graph groups while keeping
+from all 25 URDF link visuals using MoonRend scene-graph groups while keeping
 the boxed walker as the diagnostic body. The viewport renders bounded
 viewport-reduced STL geometry for the animated walk:
 `viewport-voxel-area-silhouette-v1` buckets source triangles in mesh space,
@@ -342,7 +342,7 @@ reports indexed source-triangle metadata and must not parse full STL geometry
 while walking. Full-detail mesh inspection should remain a separate mode so the
 endless walking preview stays responsive.
 The primary Rabbita scene is now `moonmoon-third-person-3d`: a combined
-Three.js view where the reduced E1 mesh walks across the lunar heightfield used
+MoonRend view where the reduced E1 mesh walks across the lunar heightfield used
 by contact probes while a third-person camera follows from behind the robot.
 `npm run check:gait` now stays fast for Rabbita viewport contracts, runtime
 authored-sample consumption, gait phases, foot lock, terrain IK, motion

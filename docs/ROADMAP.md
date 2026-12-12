@@ -79,13 +79,13 @@
   table snapshot has been removed; plain MoonBit tests use compact fixture
   coverage, and the live command gate owns full MoonRobo integration coverage.
   Rabbita now generates an ignored local E1 assembly asset bridge from the
-  downloaded package and renders a second Three.js 3D character from all 25 URDF
+  downloaded package and renders a second MoonRend 3D character from all 25 URDF
   STL link visuals, with bounded `viewport-voxel-area-silhouette-v1` reduced
   geometry for realtime walking. Full-STL source readiness is validated by the
   generated bridge and contract checks, not by browser-side parsing during the
   animation loop. `npm run check:gait` is now the fast viewport/runtime gate;
   `npm run check:gait:heavy` runs the full MoonRobo/Moonphys integration chain.
-  Rabbita now also has a primary third-person Three.js viewport combining the
+  Rabbita now also has a primary third-person MoonRend viewport combining the
   reduced E1 robot and the lunar heightfield terrain in one walking scene.
   The next
   implementation targets are visual gait polish, terrain IK completion, and

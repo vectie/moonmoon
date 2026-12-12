@@ -1,7 +1,7 @@
 import LOLA_TERRAIN_TILE from './assets/lro_lola/first_trusted_square_lola_5m_129.json' with { type: 'json' }
 import { canvasRenderActive, markCanvasRenderActive, markCanvasRenderPaused } from './render-lifecycle.js'
 
-let THREE
+let MoonRend
 let OrbitControls
 let ConvexGeometry
 let FOOT_PHASE_SEQUENCE
@@ -61,15 +61,13 @@ const LUNAR_SURFACE_VISUAL_MODEL = 'curved-lunar-cap'
 async function loadAdapterRuntime() {
   if (adapterRuntimePromise) return adapterRuntimePromise
   adapterRuntimePromise = Promise.all([
-    import('three'),
-    import('three/examples/jsm/controls/OrbitControls.js'),
-    import('three/examples/jsm/geometries/ConvexGeometry.js'),
+    import('./moonrend-v1.mjs'),
     import('./gait-clip.js'),
     import('./.generated/e1-asm-assembly.js'),
-  ]).then(([threeModule, controlsModule, convexModule, gaitModule, assemblyModule]) => {
-    THREE = threeModule
-    OrbitControls = controlsModule.OrbitControls
-    ConvexGeometry = convexModule.ConvexGeometry
+  ]).then(([moonrendModule, gaitModule, assemblyModule]) => {
+    MoonRend = moonrendModule
+    OrbitControls = MoonRend.OrbitControls
+    ConvexGeometry = MoonRend.ConvexGeometry
     ;({
       FOOT_PHASE_SEQUENCE,
       NOETIX_URDF_LIMIT_SOURCE,
@@ -340,32 +338,32 @@ function addE1StlMesh(vertices, colors, sceneRoot, linkMatrix, visual, mesh) {
   }
 }
 
-function threeMatrixFromMat4(matrix) {
-  return new THREE.Matrix4().fromArray(matrix)
+function moonrendMatrixFromMat4(matrix) {
+  return new MoonRend.Matrix4().fromArray(matrix)
 }
 
-function e1ThreeGeometry(visual) {
+function e1RendGeometry(visual) {
   const positions = []
   for (const triangle of visual.sampled_triangles ?? []) {
     for (const point of triangle) {
       positions.push(point[0], point[1], point[2])
     }
   }
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  const geometry = new MoonRend.BufferGeometry()
+  geometry.setAttribute('position', new MoonRend.Float32BufferAttribute(positions, 3))
   geometry.computeVertexNormals()
   geometry.computeBoundingBox()
   geometry.computeBoundingSphere()
   return geometry
 }
 
-function e1ThreeMaterial(visual) {
+function e1RendMaterial(visual) {
   const color = e1Color(visual, visual.link_id.includes('_leg_') ? 0.05 : 0)
-  return new THREE.MeshStandardMaterial({
-    color: new THREE.Color(color[0] * 0.66, color[1] * 0.68, color[2] * 0.72),
+  return new MoonRend.MeshStandardMaterial({
+    color: new MoonRend.Color(color[0] * 0.66, color[1] * 0.68, color[2] * 0.72),
     roughness: 0.96,
     metalness: 0,
-    side: THREE.DoubleSide,
+    side: MoonRend.DoubleSide,
     transparent: true,
     opacity: 0.34,
     depthWrite: false,
@@ -378,7 +376,7 @@ function e1RigidHull(visual) {
   const uniquePoints = new Map()
   for (const triangle of visual.sampled_triangles ?? []) {
     for (const point of triangle) {
-      uniquePoints.set(point.map(value => value.toFixed(5)).join(':'), new THREE.Vector3(...point))
+      uniquePoints.set(point.map(value => value.toFixed(5)).join(':'), new MoonRend.Vector3(...point))
     }
   }
   let geometry
@@ -387,31 +385,31 @@ function e1RigidHull(visual) {
   } catch {
     const size = bounds.max.map((value, index) => Math.max(0.014, value - bounds.min[index]))
     const center = bounds.max.map((value, index) => (value + bounds.min[index]) * 0.5)
-    geometry = new THREE.BoxGeometry(size[0] * 0.92, size[1] * 0.92, size[2] * 0.94)
+    geometry = new MoonRend.BoxGeometry(size[0] * 0.92, size[1] * 0.92, size[2] * 0.94)
     geometry.translate(center[0], center[1], center[2])
   }
   const isJoint = /_(yaw|roll|pitch)_link$/.test(visual.link_id)
   const isFoot = visual.link_id.includes('ankle_roll')
   const color = isJoint ? 0x69716f : isFoot ? 0xb9bdb8 : 0x9da39f
-  const material = new THREE.MeshStandardMaterial({
+  const material = new MoonRend.MeshStandardMaterial({
     color,
     roughness: 0.84,
     metalness: 0.04,
   })
-  const hull = new THREE.Mesh(geometry, material)
+  const hull = new MoonRend.Mesh(geometry, material)
   hull.userData.detailMode = 'sampled-stl-convex-rigid-hull'
   return hull
 }
 
-function createE1ThreeVisuals() {
-  const group = new THREE.Group()
+function createE1RendVisuals() {
+  const group = new MoonRend.Group()
   const visuals = new Map()
   if (!E1_ASM_ASSEMBLY.ready) return { group, visuals }
   for (const visual of E1_ASM_ASSEMBLY.visuals) {
-    const mesh = new THREE.Mesh(e1ThreeGeometry(visual), e1ThreeMaterial(visual))
+    const mesh = new MoonRend.Mesh(e1RendGeometry(visual), e1RendMaterial(visual))
     mesh.userData.detailMode = 'sampled-stl-overlay'
     mesh.userData.reductionAlgorithm = visual.reduction_algorithm
-    const linkGroup = new THREE.Group()
+    const linkGroup = new MoonRend.Group()
     linkGroup.matrixAutoUpdate = false
     const hull = e1RigidHull(visual)
     if (hull) linkGroup.add(hull)
@@ -598,10 +596,10 @@ function createLolaRegolithTexture() {
     }
   }
   context.putImageData(image, 0, 0)
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.colorSpace = THREE.SRGBColorSpace
-  texture.wrapS = THREE.RepeatWrapping
-  texture.wrapT = THREE.RepeatWrapping
+  const texture = new MoonRend.CanvasTexture(canvas)
+  texture.colorSpace = MoonRend.SRGBColorSpace
+  texture.wrapS = MoonRend.RepeatWrapping
+  texture.wrapT = MoonRend.RepeatWrapping
   texture.repeat.set(LOLA_TERRAIN_COLOR_REPEAT, LOLA_TERRAIN_COLOR_REPEAT)
   texture.anisotropy = 8
   texture.needsUpdate = true
@@ -636,9 +634,9 @@ function createLolaRegolithBumpTexture() {
     }
   }
   context.putImageData(image, 0, 0)
-  const texture = new THREE.CanvasTexture(canvas)
-  texture.wrapS = THREE.RepeatWrapping
-  texture.wrapT = THREE.RepeatWrapping
+  const texture = new MoonRend.CanvasTexture(canvas)
+  texture.wrapS = MoonRend.RepeatWrapping
+  texture.wrapT = MoonRend.RepeatWrapping
   texture.repeat.set(LOLA_TERRAIN_BUMP_REPEAT, LOLA_TERRAIN_BUMP_REPEAT)
   texture.anisotropy = 8
   texture.needsUpdate = true
@@ -677,12 +675,12 @@ function createThirdPersonTerrain() {
       indices.push(a, c, b, b, c, d)
     }
   }
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
-  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2))
+  const geometry = new MoonRend.BufferGeometry()
+  geometry.setAttribute('position', new MoonRend.BufferAttribute(positions, 3))
+  geometry.setAttribute('color', new MoonRend.BufferAttribute(colors, 3))
+  geometry.setAttribute('uv', new MoonRend.BufferAttribute(uvs, 2))
   geometry.setIndex(indices)
-  const material = new THREE.MeshStandardMaterial({
+  const material = new MoonRend.MeshStandardMaterial({
     map: createLolaRegolithTexture(),
     bumpMap: createLolaRegolithBumpTexture(),
     bumpScale: 0.034,
@@ -691,7 +689,7 @@ function createThirdPersonTerrain() {
     roughness: 0.985,
     metalness: 0.0,
   })
-  const mesh = new THREE.Mesh(geometry, material)
+  const mesh = new MoonRend.Mesh(geometry, material)
   mesh.receiveShadow = true
   mesh.userData = { cols, rows }
   return mesh
@@ -741,7 +739,7 @@ function updateThirdPersonTerrain(mesh, followZ, clip) {
 }
 
 function createThirdPersonGrid() {
-  const helper = new THREE.GridHelper(46, 28, 0x615f56, 0x31342f)
+  const helper = new MoonRend.GridHelper(46, 28, 0x615f56, 0x31342f)
   helper.material.transparent = true
   helper.material.opacity = 0.055
   helper.position.y = 0.003
@@ -749,7 +747,7 @@ function createThirdPersonGrid() {
 }
 
 function createDistantLolaRidges() {
-  const group = new THREE.Group()
+  const group = new MoonRend.Group()
   const layers = [
     { distanceM: 24, widthM: 62, baseY: -0.12, scale: 0.012, opacity: 0.50 },
     { distanceM: 38, widthM: 86, baseY: 0.02, scale: 0.009, opacity: 0.36 },
@@ -766,18 +764,18 @@ function createDistantLolaRidges() {
       const topB = bottomA + 3
       indices.push(bottomA, topA, bottomB, bottomB, topA, topB)
     }
-    const geometry = new THREE.BufferGeometry()
-    geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3))
-    geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+    const geometry = new MoonRend.BufferGeometry()
+    geometry.setAttribute('position', new MoonRend.BufferAttribute(positions, 3))
+    geometry.setAttribute('color', new MoonRend.BufferAttribute(colors, 3))
     geometry.setIndex(indices)
-    const material = new THREE.MeshBasicMaterial({
+    const material = new MoonRend.MeshBasicMaterial({
       vertexColors: true,
       transparent: true,
       opacity: layer.opacity,
       depthWrite: false,
-      side: THREE.DoubleSide,
+      side: MoonRend.DoubleSide,
     })
-    const mesh = new THREE.Mesh(geometry, material)
+    const mesh = new MoonRend.Mesh(geometry, material)
     mesh.userData = layer
     group.add(mesh)
   }
@@ -824,8 +822,8 @@ function updateDistantLolaRidges(group, followZ, clip) {
 }
 
 function createEarthTexture() {
-  const texture = new THREE.TextureLoader().load(EARTH_TEXTURE_URL)
-  texture.colorSpace = THREE.SRGBColorSpace
+  const texture = new MoonRend.TextureLoader().load(EARTH_TEXTURE_URL)
+  texture.colorSpace = MoonRend.SRGBColorSpace
   texture.anisotropy = 8
   return texture
 }
@@ -865,10 +863,10 @@ function earthriseObserverState(sample) {
 
 function createEarthMaterial(sample) {
   const lighting = earthriseObserverState(sample)
-  return new THREE.ShaderMaterial({
+  return new MoonRend.ShaderMaterial({
     uniforms: {
       earthMap: { value: createEarthTexture() },
-      sunDirectionWorld: { value: new THREE.Vector3(...lighting.sunDirectionWorld) },
+      sunDirectionWorld: { value: new MoonRend.Vector3(...lighting.sunDirectionWorld) },
       earthRotationOffset: { value: lighting.textureRotation },
       nightFill: { value: EARTHRISE_NIGHT_FILL },
       dayBoost: { value: EARTHRISE_DAY_BOOST },
@@ -952,18 +950,18 @@ function updateEarthrisePosition(group, followZ) {
 }
 
 function createEarthrise(lighting, sample, initialMode) {
-  const group = new THREE.Group()
-  const earth = new THREE.Mesh(
-    new THREE.SphereGeometry(EARTHRISE_RADIUS_M, 64, 32),
+  const group = new MoonRend.Group()
+  const earth = new MoonRend.Mesh(
+    new MoonRend.SphereGeometry(EARTHRISE_RADIUS_M, 64, 32),
     createEarthMaterial(sample),
   )
-  const atmosphere = new THREE.Mesh(
-    new THREE.SphereGeometry(EARTHRISE_RADIUS_M * 1.045, 64, 32),
-    new THREE.MeshBasicMaterial({
+  const atmosphere = new MoonRend.Mesh(
+    new MoonRend.SphereGeometry(EARTHRISE_RADIUS_M * 1.045, 64, 32),
+    new MoonRend.MeshBasicMaterial({
       color: 0x9ed5ff,
       transparent: true,
       opacity: 0.18,
-      side: THREE.BackSide,
+      side: MoonRend.BackSide,
     }),
   )
   earth.rotation.z = -23.44 * DEG
@@ -986,7 +984,7 @@ function createEarthrise(lighting, sample, initialMode) {
   return group
 }
 
-function disposeThreeScene(scene, renderer, controls) {
+function disposeRendScene(scene, renderer, controls) {
   controls.dispose()
   scene.traverse(object => {
     object.geometry?.dispose()
@@ -1013,28 +1011,28 @@ function initThirdPersonMoonWalk(canvas, lighting, initialSampleIndex, initialLi
   }
   let renderer
   try {
-    renderer = new THREE.WebGLRenderer({
+    renderer = new MoonRend.WebGLRenderer({
       canvas,
       antialias: true,
       preserveDrawingBuffer: true,
     })
   } catch (_error) {
-    canvas.dataset.sceneStatus = 'three-webgl-unavailable'
+    canvas.dataset.sceneStatus = 'moonrend-webgl-unavailable'
     return
   }
   renderer.shadowMap.enabled = true
-  const scene = new THREE.Scene()
-  scene.background = new THREE.Color(0x070908)
-  scene.fog = new THREE.Fog(0x070908, 18, 54)
-  scene.add(new THREE.HemisphereLight(0xf4f8ef, 0x30332e, 1.25))
-  const sun = new THREE.DirectionalLight(0xffffff, 2.6)
+  const scene = new MoonRend.Scene()
+  scene.background = new MoonRend.Color(0x070908)
+  scene.fog = new MoonRend.Fog(0x070908, 18, 54)
+  scene.add(new MoonRend.HemisphereLight(0xf4f8ef, 0x30332e, 1.25))
+  const sun = new MoonRend.DirectionalLight(0xffffff, 2.6)
   sun.position.set(-2.8, 5.6, -3.2)
   sun.castShadow = true
   scene.add(sun)
-  const fill = new THREE.DirectionalLight(0xb8d7ff, 0.42)
+  const fill = new MoonRend.DirectionalLight(0xb8d7ff, 0.42)
   fill.position.set(3.5, 1.8, 3.4)
   scene.add(fill)
-  const camera = new THREE.PerspectiveCamera(46, 1, 0.03, 90)
+  const camera = new MoonRend.PerspectiveCamera(46, 1, 0.03, 90)
   const controls = new OrbitControls(camera, renderer.domElement)
   controls.enableDamping = true
   controls.dampingFactor = 0.08
@@ -1050,7 +1048,7 @@ function initThirdPersonMoonWalk(canvas, lighting, initialSampleIndex, initialLi
   scene.add(earthrise)
   const distantRidges = createDistantLolaRidges()
   scene.add(distantRidges)
-  const e1Visuals = createE1ThreeVisuals()
+  const e1Visuals = createE1RendVisuals()
   for (const entry of e1Visuals.visuals.values()) {
     entry.mesh.castShadow = true
   }
@@ -1058,6 +1056,7 @@ function initThirdPersonMoonWalk(canvas, lighting, initialSampleIndex, initialLi
   reportE1SourceReadiness(e1Visuals.visuals, canvas)
   let cachedQuality = null
   let lastQualityRefreshMs = -Infinity
+  let cameraReady = false
   const changeEarthriseLighting = event => {
     const nextIndex = clamp(
       Number(event.detail?.sampleIndex || 0),
@@ -1078,7 +1077,7 @@ function initThirdPersonMoonWalk(canvas, lighting, initialSampleIndex, initialLi
     if (!canvas.isConnected) {
       window.removeEventListener('moonmoon:lighting-sample-change', changeEarthriseLighting)
       window.removeEventListener('moonmoon:lighting-mode-change', changeEarthriseMode)
-      disposeThreeScene(scene, renderer, controls)
+      disposeRendScene(scene, renderer, controls)
       canvas.dataset.renderDisposed = 'true'
       return
     }
@@ -1118,17 +1117,23 @@ function initThirdPersonMoonWalk(canvas, lighting, initialSampleIndex, initialLi
     updateDistantLolaRidges(distantRidges, followZ, geometry.diagnostics)
     grid.position.z = followZ + 8.5
     updateEarthrisePosition(earthrise, followZ)
-    updateE1ThreeVisuals(
+    updateE1RendVisuals(
       root,
       geometry.diagnostics,
       geometry.diagnostics.joints,
       e1Visuals.visuals,
       followZ,
     )
-    const target = new THREE.Vector3(0.18, 0.58, followZ + 0.26)
-    const desired = new THREE.Vector3(0.82, 1.28, followZ - 2.15)
-    camera.position.lerp(desired, 0.12)
-    controls.target.lerp(target, 0.18)
+    const target = new MoonRend.Vector3(0.18, 0.58, followZ + 0.26)
+    const desired = new MoonRend.Vector3(0.82, 1.28, followZ - 2.15)
+    if (cameraReady) {
+      camera.position.lerp(desired, 0.12)
+      controls.target.lerp(target, 0.18)
+    } else {
+      camera.position.copy(desired)
+      controls.target.copy(target)
+      cameraReady = true
+    }
     controls.update()
     const earthriseCameraDirectionWorld = normalizeArray3([
       camera.position.x - earthrise.position.x,
@@ -1137,7 +1142,7 @@ function initThirdPersonMoonWalk(canvas, lighting, initialSampleIndex, initialLi
     ])
     renderer.render(scene, camera)
     canvas.dataset.sceneStatus = 'third-person-moon-walk-rendered'
-    canvas.dataset.renderer = 'three-third-person-moon-terrain'
+    canvas.dataset.renderer = 'moonrend-third-person-moon-terrain'
     canvas.dataset.motionStatus = 'endless-e1-on-lunar-heightfield'
     canvas.dataset.adapterPreview = 'moonmoon-adapter-preview'
     canvas.dataset.adapterAuthority = 'non-authoritative-mission-gated'
@@ -1185,15 +1190,15 @@ function initThirdPersonMoonWalk(canvas, lighting, initialSampleIndex, initialLi
     canvas.dataset.earthriseTextureRotationModel = earthrise.userData.textureRotationModel
     canvas.dataset.lunarSurfaceVisualModel = LUNAR_SURFACE_VISUAL_MODEL
     canvas.dataset.e1MeshReductionAlgorithm = E1_MESH_REDUCTION_ALGORITHM
-    canvas.dataset.threeRenderTriangles = String(renderer.info.render.triangles)
-    canvas.dataset.threeRenderCalls = String(renderer.info.render.calls)
+    canvas.dataset.moonrendRenderTriangles = String(renderer.info.render.triangles)
+    canvas.dataset.moonrendRenderCalls = String(renderer.info.render.calls)
     canvas.dataset.renderedFrames = String(Number(canvas.dataset.renderedFrames || 0) + 1)
     requestAnimationFrame(draw)
   }
   requestAnimationFrame(draw)
 }
 
-function updateE1ThreeVisuals(root, clip, joints, visuals, rootWorldZ = 0) {
+function updateE1RendVisuals(root, clip, joints, visuals, rootWorldZ = 0) {
   if (!E1_ASM_ASSEMBLY.ready) return
   let sceneRoot = mat4WorldOffset(root, E1_ASM_DUPLICATE_OFFSET_X, 0, 0)
   sceneRoot = mat4WorldOffset(sceneRoot, 0, 0, rootWorldZ)
@@ -1206,16 +1211,16 @@ function updateE1ThreeVisuals(root, clip, joints, visuals, rootWorldZ = 0) {
     }
     const visualMatrix = mat4Multiply(linkMatrix, mat4FromUrdfOrigin(visual.origin))
     const matrix = mat4Multiply(sceneRoot, mat4Multiply(URDF_TO_SCENE_MATRIX, visualMatrix))
-    group.matrix.copy(threeMatrixFromMat4(matrix))
+    group.matrix.copy(moonrendMatrixFromMat4(matrix))
     group.visible = true
   }
 }
 
-function updateThreeDebugGeometry(mesh, vertices, colors) {
+function updateRendDebugGeometry(mesh, vertices, colors) {
   mesh.geometry.dispose()
-  const geometry = new THREE.BufferGeometry()
-  geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3))
-  geometry.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3))
+  const geometry = new MoonRend.BufferGeometry()
+  geometry.setAttribute('position', new MoonRend.Float32BufferAttribute(vertices, 3))
+  geometry.setAttribute('color', new MoonRend.Float32BufferAttribute(colors, 3))
   geometry.computeBoundingSphere()
   mesh.geometry = geometry
 }
@@ -3002,36 +3007,36 @@ function updateRobotDebug(debug, diagnostics) {
 function initRobot(canvas) {
   let renderer
   try {
-    renderer = new THREE.WebGLRenderer({
+    renderer = new MoonRend.WebGLRenderer({
       canvas,
       antialias: true,
       preserveDrawingBuffer: true,
     })
   } catch (_error) {
-    canvas.dataset.sceneStatus = 'three-webgl-unavailable'
+    canvas.dataset.sceneStatus = 'moonrend-webgl-unavailable'
     return
   }
   const debug = document.getElementById('moonmoon-robot-debug')
-  const scene = new THREE.Scene()
-  scene.background = new THREE.Color(0x08110f)
-  scene.add(new THREE.HemisphereLight(0xf8fff9, 0x31413b, 1.45))
-  const key = new THREE.DirectionalLight(0xffffff, 2.0)
+  const scene = new MoonRend.Scene()
+  scene.background = new MoonRend.Color(0x08110f)
+  scene.add(new MoonRend.HemisphereLight(0xf8fff9, 0x31413b, 1.45))
+  const key = new MoonRend.DirectionalLight(0xffffff, 2.0)
   key.position.set(2.4, 3.8, 4.2)
   scene.add(key)
-  const fill = new THREE.DirectionalLight(0xaed7e4, 0.72)
+  const fill = new MoonRend.DirectionalLight(0xaed7e4, 0.72)
   fill.position.set(-3.2, 1.6, 2.6)
   scene.add(fill)
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.01, 30)
+  const camera = new MoonRend.PerspectiveCamera(38, 1, 0.01, 30)
   const controls = new OrbitControls(camera, renderer.domElement)
   controls.enableDamping = true
   controls.dampingFactor = 0.07
   controls.screenSpacePanning = true
   controls.enablePan = true
   controls.target.set(0, 0.62, 0)
-  const debugMaterial = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.DoubleSide })
-  const debugMesh = new THREE.Mesh(new THREE.BufferGeometry(), debugMaterial)
+  const debugMaterial = new MoonRend.MeshBasicMaterial({ vertexColors: true, side: MoonRend.DoubleSide })
+  const debugMesh = new MoonRend.Mesh(new MoonRend.BufferGeometry(), debugMaterial)
   scene.add(debugMesh)
-  const e1Visuals = createE1ThreeVisuals()
+  const e1Visuals = createE1RendVisuals()
   scene.add(e1Visuals.group)
   reportE1SourceReadiness(e1Visuals.visuals, canvas)
   let cachedQuality = null
@@ -3067,8 +3072,8 @@ function initRobot(canvas) {
       )
     }
     geometry.diagnostics = { ...geometry.diagnostics, quality: cachedQuality }
-    updateThreeDebugGeometry(debugMesh, geometry.vertices, geometry.colors)
-    updateE1ThreeVisuals(
+    updateRendDebugGeometry(debugMesh, geometry.vertices, geometry.colors)
+    updateE1RendVisuals(
       robotRoot(geometry.diagnostics, geometry.diagnostics.ik.pelvisCorrectionM, geometry.diagnostics.footLock),
       geometry.diagnostics,
       geometry.diagnostics.joints,
@@ -3080,10 +3085,10 @@ function initRobot(canvas) {
     controls.target.set(0.26, 0.54, followZ + 0.08)
     controls.update()
     renderer.render(scene, camera)
-    canvas.dataset.sceneStatus = 'robot-rig-three-rendered'
-    canvas.dataset.renderer = 'three-stl-scene-graph'
-    canvas.dataset.threeRenderTriangles = String(renderer.info.render.triangles)
-    canvas.dataset.threeRenderCalls = String(renderer.info.render.calls)
+    canvas.dataset.sceneStatus = 'robot-rig-moonrend-rendered'
+    canvas.dataset.renderer = 'moonrend-stl-scene-graph'
+    canvas.dataset.moonrendRenderTriangles = String(renderer.info.render.triangles)
+    canvas.dataset.moonrendRenderCalls = String(renderer.info.render.calls)
     canvas.dataset.e1MeshDetailMode = E1_RENDER_DETAIL_MODE
     canvas.dataset.e1MeshReductionAlgorithm = E1_MESH_REDUCTION_ALGORITHM
     canvas.dataset.motionStatus = 'endless-rigid-fk-gait'

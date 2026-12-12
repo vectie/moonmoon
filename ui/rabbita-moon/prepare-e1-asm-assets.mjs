@@ -1,10 +1,15 @@
 import { spawnSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { homedir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const suiteRoot = process.env.MOONSUITE_ROOT ||
-  fileURLToPath(new URL('../../../../../', import.meta.url))
+const relativeRoot = fileURLToPath(new URL('../../../../../', import.meta.url))
+const suiteRoot = process.env.MOONSUITE_ROOT || (
+  existsSync(path.join(relativeRoot, 'inputs', 'noetix-e1', 'e1_asm_251028.tar.gz'))
+    ? relativeRoot
+    : path.join(homedir(), 'moonsuite')
+)
 const archivePath = process.env.E1_ASM_ARCHIVE || path.join(
   suiteRoot,
   'inputs',

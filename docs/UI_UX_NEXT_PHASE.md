@@ -84,7 +84,7 @@ Acceptance:
 
 Status: implemented. `scene-shell.js` owns the MoonBit-facing entry point,
 `moon-globe.js` owns the immediate lightweight globe, and the adapter scene,
-Three.js, gait clip, and E1 assembly load only after the preview opens. A
+MoonRend, gait clip, and E1 assembly load only after the preview opens. A
 shared render lifecycle pauses hidden canvases and disposes GPU resources when
 their canvas is unmounted.
 
