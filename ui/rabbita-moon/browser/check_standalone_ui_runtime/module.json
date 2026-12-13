@@ -1,0 +1,9 @@
+{
+  "target": "check-standalone-ui-runtime.mjs",
+  "suspend": false,
+  "exports": [],
+  "imports": [
+    "node:child_process","node:vm","node:fs"
+  ],
+  "dynamic": {}
+}

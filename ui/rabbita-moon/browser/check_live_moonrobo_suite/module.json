@@ -1,0 +1,12 @@
+{
+  "target": "check-live-moonrobo-suite.mjs",
+  "suspend": false,
+  "exports": [],
+  "imports": [
+    "node:child_process",
+    "node:url",
+    "./generated-moonrobo-noetix-clip.js",
+    "./.generated/live-moonrobo-noetix-clip.js"
+  ],
+  "dynamic": {}
+}

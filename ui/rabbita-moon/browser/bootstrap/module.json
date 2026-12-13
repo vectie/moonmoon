@@ -1,0 +1,21 @@
+{
+  "target": "bootstrap.js",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "@fontsource/inter/300.css",
+    "@fontsource/inter/400.css",
+    "@fontsource/inter/500.css",
+    "@fontsource/inter/600.css",
+    "@fontsource/ibm-plex-mono/400.css",
+    "@fontsource/ibm-plex-mono/500.css",
+    "/styles.css",
+    "/terrain-canvas.js",
+    "/scene-shell.js",
+    "/operator-ui.js",
+    "/terrain-import.js"
+  ],
+  "dynamic": {
+    "load_0": "/main.js"
+  }
+}

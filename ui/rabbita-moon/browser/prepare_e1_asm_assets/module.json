@@ -1,0 +1,13 @@
+{
+  "target": "prepare-e1-asm-assets.mjs",
+  "suspend": false,
+  "exports": [],
+  "imports": [
+    "node:child_process",
+    "node:fs",
+    "node:os",
+    "node:path",
+    "node:url"
+  ],
+  "dynamic": {}
+}

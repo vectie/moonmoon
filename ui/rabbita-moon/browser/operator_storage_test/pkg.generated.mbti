@@ -1,0 +1,37 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vectie/moonmoon-rabbita-moon/browser/operator_storage_test"
+
+import {
+  "moonbit-community/rabbita/js",
+}
+
+// Values
+pub fn element_add_event_listener(@js.Value, @js.Value, @js.Value) -> @js.Value
+
+pub fn element_fire(@js.Value, @js.Value, @js.Value) -> @js.Value
+
+pub fn element_focus(@js.Value) -> @js.Value
+
+pub fn element_init(@js.Value, @js.Value) -> @js.Value
+
+pub fn element_query_selector(@js.Value) -> @js.Value
+
+pub fn element_remove_attribute(@js.Value, @js.Value) -> @js.Value
+
+pub fn element_scroll_into_view(@js.Value) -> @js.Value
+
+pub fn element_set_attribute(@js.Value, @js.Value, @js.Value) -> @js.Value
+
+pub fn event_init(@js.Value, @js.Value, @js.Value) -> @js.Value
+
+pub fn image_init(@js.Value) -> @js.Value
+
+pub fn initialize(@js.Value) -> @js.Value
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,25 +1,64 @@
 ///|
-// Node-only product filesystem adapter. No provider, network or device access.
-extern "js" fn read_text(path : String) -> String =
-  #| function(path) {
-  #|   const fs = require('node:fs');
-  #|   if (fs.statSync(path).size > 8388608) throw new Error('Input exceeds 8 MiB');
-  #|   const bytes = fs.readFileSync(path);
-  #|   if (bytes.length > 8388608) throw new Error('Input exceeds 8 MiB');
-  #|   return new TextDecoder('utf-8', {fatal: true}).decode(bytes);
-  #| }
+/// Keep the Node entry point synchronous. Only the file descriptors and
+/// byte buffers cross the host boundary.
+#module("node:fs")
+extern "js" fn open_file(path : String, flags : String) -> Int32 = "openSync"
 
 ///|
-extern "js" fn create_output(path : String) -> Unit =
-  #| function(path) { require('node:fs').mkdirSync(path); }
+#module("node:fs")
+extern "js" fn close_file(fd : Int32) -> Unit = "closeSync"
 
 ///|
-extern "js" fn write_text(path : String, text : String) -> Unit =
-  #| function(path, text) { require('node:fs').writeFileSync(path, text, {encoding: 'utf8', flag: 'wx'}); }
+#module("node:fs")
+extern "js" fn read_chunk(
+  fd : Int32,
+  target : Bytes,
+  start : Int32,
+  count : Int32,
+  position : Int32,
+) -> Int32 = "readSync"
 
 ///|
-extern "js" fn report_error(message : String) -> Unit =
-  #| function(message) { console.error(message); process.exitCode = 1; }
+#module("node:fs")
+extern "js" fn create_output(path : String) -> Unit = "mkdirSync"
+
+///|
+#module("node:fs")
+extern "js" fn write_all(fd : Int32, text : String) -> Unit = "writeFileSync"
+
+///|
+#module("node:process")
+extern "js" fn exit_code(code : Int32) -> Unit = "exit"
+
+///|
+fn report_error(message : String) -> Unit {
+  write_all(2, message + "\n")
+  exit_code(1)
+}
+
+///|
+fn read_text(path : String) -> String raise {
+  let limit = 8 * 1024 * 1024
+  let fd = open_file(path, "r")
+  defer close_file(fd)
+  let buf = Bytes::make(limit + 1, 0)
+  let mut used = 0
+  while used <= limit {
+    let n = read_chunk(fd, buf, used, limit + 1 - used, used)
+    if n == 0 {
+      return @utf8.decode(buf[:used], ignore_bom=true)
+    }
+    used += n
+  }
+  fail("Input exceeds 8 MiB")
+}
+
+///|
+fn write_text(path : String, text : String) -> Unit {
+  let fd = open_file(path, "wx")
+  defer close_file(fd)
+  write_all(fd, text)
+}
 
 ///|
 fn field(value : Json, key : String) -> Json raise {

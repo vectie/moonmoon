@@ -1,0 +1,14 @@
+{
+  "target": "moonrobo-asset-paths.mjs",
+  "suspend": false,
+  "exports": [
+    "moonroboRoot",
+    "visualMeshAssets"
+  ],
+  "imports": [
+    "node:fs",
+    "node:path",
+    "node:url"
+  ],
+  "dynamic": {}
+}

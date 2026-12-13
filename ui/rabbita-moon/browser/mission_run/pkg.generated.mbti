@@ -1,0 +1,49 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vectie/moonmoon-rabbita-moon/browser/mission_run"
+
+import {
+  "moonbit-community/rabbita/js",
+}
+
+// Values
+pub fn initialize(@js.Value) -> @js.Value
+
+pub fn mission_run_client_cancel(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_client_draft(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_client_get_value(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_client_init(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_client_list(@js.Value) -> @js.Value
+
+pub fn mission_run_client_reconcile(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_client_request(@js.Value, @js.Value, @js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_client_result_value(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_client_start(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_controller_cancel(@js.Value) -> @js.Value
+
+pub fn mission_run_controller_init(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_controller_reconcile(@js.Value) -> @js.Value
+
+pub fn mission_run_controller_reconnect(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_controller_refresh(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_controller_remember(@js.Value, @js.Value) -> @js.Value
+
+pub fn mission_run_controller_start(@js.Value, @js.Value) -> @js.Value
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

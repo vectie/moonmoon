@@ -1,0 +1,237 @@
+----
+import {
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/async@0.22.11/process",
+  "moonbitlang/core/env",
+  "moonbitlang/core/json",
+}
+----
+
+///|
+#derive(FromJson)
+priv struct Interface {
+  target : String?
+  suspend : Bool?
+  imports : Array[String]
+  exports : Array[String]
+  dynamic : Map[String, String]
+}
+
+///|
+/// Keep the public entry filenames and dynamic import boundaries. Pass module
+/// namespaces by reference so the draft editor can share the CSV parser.
+fn link(pkg : String, spec : Interface, declarations : String) -> String raise {
+  let lines = ["import * as api from './" + pkg + ".js';"]
+  let bindings = if pkg == "standalone_globe" {
+    []
+  } else {
+    ["meta:import.meta", "throwValue(error){throw error}"]
+  }
+  // Vite fingerprints these literal module-relative assets during packaging.
+  match pkg {
+    "moon_globe" =>
+      bindings.push(
+        "texture:new URL('./assets/lunar_global_texture.jpg',import.meta.url)",
+      )
+    "scene3d" =>
+      bindings.push(
+        "texture:new URL('./assets/earth/earth_atmos_2048.jpg',import.meta.url)",
+      )
+    _ => ()
+  }
+  if pkg.has_suffix("_test") || pkg == "vite_config" {
+    // Test doubles need host receiver binding and variadic callbacks.
+    bindings.push("method:f=>function(...a){return f(this,...a)}")
+    bindings.push("methodRest:f=>function(x,...a){return f(this,x,a)}")
+    bindings.push("collectArgs:f=>(...a)=>f(a)")
+  }
+  let classes : Map[String, Array[String]] = Map([])
+  for line in declarations.split("\n") {
+    if !line.has_prefix("export function ") {
+      continue
+    }
+    let symbol = line[16:].split("(").next().unwrap().to_owned()
+    if symbol == "initialize" {
+      continue
+    }
+    guard symbol.split("__").map(x => x.to_owned()).to_array()
+      is [kind, name, member_name, arity] else {
+      fail("Unknown browser binding " + symbol)
+    }
+    let init = kind == "ctor" || kind == "base"
+    let method_name = if init {
+      "constructor"
+    } else if kind == "get" || kind == "set" {
+      kind + " " + member_name
+    } else {
+      member_name
+    }
+    let rest = arity == "rest"
+    let count : Int32 = if rest {
+      0
+    } else {
+      @json.from_json(@json.parse(arity))
+    }
+    let args = if rest {
+      ["...items"]
+    } else {
+      Array::makei(count, i => "a" + i.to_string())
+    }
+    let pass = if rest { ["this", "items"] } else { ["this", ..args] }
+    let forward = if init { "" } else { "return " }
+    if !classes.contains(name) {
+      classes[name] = []
+    }
+    classes[name].push(
+      method_name +
+      "(" +
+      args.join(",") +
+      "){" +
+      forward +
+      "api." +
+      symbol +
+      "(" +
+      pass.join(",") +
+      ");}",
+    )
+  }
+  for name, adapters in classes {
+    lines.push("export class " + name + "{" + adapters.join("\n") + "}")
+    bindings.push(name)
+  }
+  for i, source in spec.imports {
+    let name = "dependency_" + i.to_string()
+    if source == "lucide" {
+      let icons = "createIcons,Crosshair,Database,MapPinned,Pause,Play,RotateCcw,Route,SearchCheck,ShieldCheck,Undo2"
+      lines.push("import {" + icons + "} from 'lucide';")
+      bindings.push(name + ":{" + icons + "}")
+      continue
+    }
+    let attrs = if source.has_suffix(".json") {
+      " with {type:'json'}"
+    } else {
+      ""
+    }
+    lines.push(
+      "import * as " +
+      name +
+      " from " +
+      Json::string(source).stringify() +
+      attrs +
+      ";",
+    )
+    bindings.push(name)
+  }
+  for key, source in spec.dynamic {
+    bindings.push(key + ":()=>import(" + Json::string(source).stringify() + ")")
+  }
+  if pkg == "mission_study_map_browser_test" ||
+    pkg == "check_rabbita_gait_contract" ||
+    pkg == "export_rabbita_gait_evidence" {
+    bindings.push("loadModule:path=>import(path)")
+  }
+  let init = (if spec.suspend.unwrap_or(false) { "await " } else { "" }) +
+    "api.initialize({" +
+    bindings.join(",") +
+    "});"
+  if spec.exports == ["default"] {
+    lines.push(
+      "export default (" +
+      init.strip_suffix(";").unwrap().to_owned() +
+      ").default;",
+    )
+  } else if spec.exports.is_empty() {
+    lines.push(init)
+  } else {
+    lines.push("export const {" + spec.exports.join(",") + "}=" + init)
+  }
+  lines.join("\n")
+}
+
+///|
+async fn main {
+  let check = @env.args().contains("--check")
+  let names = @fs.readdir("browser", sort=true).filter(name => {
+    name != "host" && !name.has_prefix(".")
+  })
+  guard @process.run(
+      "moon",
+      [
+        "build",
+        "--release",
+        "--target",
+        "js",
+        "--deny-warn",
+        ..names.map(name => "browser/" + name),
+      ],
+    ) ==
+    0 else {
+    fail("MoonBit browser build failed")
+  }
+  for pkg in names {
+    let base = "_build/js/release/build/vectie/moonmoon-rabbita-moon/browser/" +
+      pkg +
+      "/"
+    let mut target = if pkg == "dom_harness" {
+      "test-dom-harness.mjs"
+    } else {
+      pkg.replace_all(old="_", new="-") + ".js"
+    }
+    let mut input = base + pkg + ".js"
+    let options = [
+      "--bundle", "--format=esm", "--target=esnext", "--minify", "--log-level=warning",
+      "--charset=utf8",
+    ]
+    if pkg != "dom_harness" {
+      let spec : Interface = @json.from_json(
+        @json.parse(@fs.read_file("browser/" + pkg + "/module.json").text()),
+      )
+      target = spec.target.unwrap_or(target)
+      if pkg == "standalone_globe" {
+        // Embedded as a classic script in the self-contained CLI report.
+        target = "../../src/ui/standalone-globe.generated.js"
+        options[1] = "--format=iife"
+      } else if pkg == "check_standalone_ui_runtime" {
+        target = "../../scripts/check-standalone-ui-runtime.mjs"
+      }
+      if target.has_suffix(".mjs") ||
+        pkg == "mission_run_host" ||
+        pkg == "vite_config" {
+        options.push("--platform=node")
+      }
+      for dep in spec.imports {
+        options.push("--external:" + dep)
+      }
+      for _, dep in spec.dynamic {
+        options.push("--external:" + dep)
+      }
+      input = base + "entry.mjs"
+      @fs.write_file(
+        input,
+        link(pkg, spec, @fs.read_file(base + pkg + ".d.ts").text()),
+      )
+    } else {
+      options.push("--platform=node")
+    }
+    let file = base + "package.mjs"
+    guard @process.run(
+        "node_modules/.bin/esbuild",
+        [input, ..options, "--outfile=" + file],
+      ) ==
+      0 else {
+      fail("Cannot bundle " + pkg)
+    }
+    let source = "// Generated from browser/" +
+      pkg +
+      " by moon run build-browser.mbtx\n" +
+      @fs.read_file(file).text()
+    if check {
+      guard @fs.read_file(target).text() == source else {
+        fail("Stale bundle " + target)
+      }
+    } else {
+      @fs.write_file(target, source)
+    }
+  }
+  println("Verified " + names.length().to_string() + " MoonBit modules")
+}

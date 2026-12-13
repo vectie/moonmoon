@@ -1,0 +1,9 @@
+{
+  "exports": [],
+  "imports": [
+    "lucide",
+    "./session-state.js",
+    "./mission-study.js"
+  ],
+  "dynamic": {}
+}

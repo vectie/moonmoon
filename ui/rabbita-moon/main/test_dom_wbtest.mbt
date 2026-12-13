@@ -3,30 +3,47 @@
 extern "js" fn test_dom_loader(path : String) -> @js.Value = "createRequire"
 
 ///|
-extern "js" fn test_dom_package_path() -> String =
-  #| () => process.cwd() + '/package.json'
+fn test_dom_package_path() -> String {
+  let process : @js.Value = @js.globalThis.get_with_string("process")
+  let root : String = process.apply_with_string(
+    "cwd",
+    ([] : FixedArray[@js.Value]),
+  )
+  root + "/package.json"
+}
 
 ///|
-extern "js" fn test_dom_snapshot(
-  loader : @js.Value,
-  mount : (String) -> Unit,
-) -> String =
-  #| (load, mount) => load('#test-dom').renderWithDOM(id => {
-  #|   const win = globalThis.window;
-  #|   if (win) win.queueMicrotask = () => {};
-  #|   const doc = globalThis.document;
-  #|   const markers = [];
-  #|   if (doc) {
-  #|     const origCreateComment = doc.createComment.bind(doc);
-  #|     doc.createComment = text => {
-  #|       const node = origCreateComment(text);
-  #|       if (text === '[' || text === ']') markers.push(node);
-  #|       return node;
-  #|     };
-  #|   }
-  #|   mount(id);
-  #|   for (const node of markers) node.remove();
-  #| }, false)
+fn test_dom_snapshot(loader : @js.Value, mount : (String) -> Unit) -> String {
+  let harness : @js.Value = loader.apply(["#test-dom"])
+  let project = (id : String) => {
+    let window : @js.Value = @js.globalThis.get_with_string("window")
+    window.set_with_string("queueMicrotask", () => ())
+    let doc : @js.Value = @js.globalThis.get_with_string("document")
+    let make : @js.Value = doc.get_with_string("createComment")
+    let markers : Array[@js.Value] = []
+    doc.set_with_string("createComment", (label : String) => {
+      let node : @js.Value = make.apply_with_string("call", [
+        doc,
+        @js.Value::cast_from(label),
+      ])
+      if label == "[" || label == "]" {
+        markers.push(node)
+      }
+      node
+    })
+    mount(id)
+    for node in markers {
+      (
+        node.apply_with_string("remove", ([] : FixedArray[@js.Value])) :
+        @js.Value)
+      |> ignore
+    }
+  }
+  harness.apply_with_string("renderWithDOM", [
+    @js.Value::cast_from(project),
+    @js.Value::cast_from(false),
+  ])
+}
 
 ///|
 fn render_test_dom(root : () -> @rabbita.Val[@rabbita.Html]) -> String {

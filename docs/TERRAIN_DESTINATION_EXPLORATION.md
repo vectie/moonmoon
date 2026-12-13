@@ -8,8 +8,8 @@ remains one-way. Build with the repository's pinned dependencies:
 
 ```
 moon build --frozen --target js --target-dir /absolute/ROUNDTRIP-BUILD cmd/terrain_roundtrip
-node /absolute/ROUNDTRIP-BUILD/js/debug/build/cmd/terrain_roundtrip/terrain_roundtrip.js explore IMPORT/terrain-import.json ROUNDTRIP 2 0 20 2 140
-node /absolute/ROUNDTRIP-BUILD/js/debug/build/cmd/terrain_roundtrip/terrain_roundtrip.js select ROUNDTRIP/terrain-roundtrip.json SELECTED-ROUNDTRIP 4 5
+node /absolute/ROUNDTRIP-BUILD/js/debug/build/vectie/moonmoon/cmd/terrain_roundtrip/terrain_roundtrip.js explore IMPORT/terrain-import.json ROUNDTRIP 2 0 20 2 140
+node /absolute/ROUNDTRIP-BUILD/js/debug/build/vectie/moonmoon/cmd/terrain_roundtrip/terrain_roundtrip.js select ROUNDTRIP/terrain-roundtrip.json SELECTED-ROUNDTRIP 4 5
 terrain_import assess-path SELECTED-ROUNDTRIP/terrain-import.json SELECTED-ROUNDTRIP/outbound-path-cells.txt OUTBOUND-ASSESS 20 2
 terrain_import assess-path SELECTED-ROUNDTRIP/terrain-import.json SELECTED-ROUNDTRIP/return-path-cells.txt RETURN-ASSESS 20 2
 terrain_import assess-corridor SELECTED-ROUNDTRIP/terrain-import.json SELECTED-ROUNDTRIP/outbound-path-cells.txt OUTBOUND-CORRIDOR 1 30 5

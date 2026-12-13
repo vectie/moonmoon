@@ -1,11 +1,19 @@
 ///|
 #cfg(target="js")
-extern "js" fn bind_terrain_import(
+fn bind_terrain_import(
   convert : (String, String, String, String, String) -> String,
   reopen : (String) -> String,
   analyze : (String, String, Int32, Double) -> String,
   route : (String, Int32, Int32, Int32, Int32, Double, Double) -> String,
-) -> Unit = "(convert, reopen, analyze, route) => globalThis.__moonmoonBindTerrainImport?.(convert, reopen, analyze, route)"
+) -> Unit {
+  @host.optional_method(@js.globalThis, "__moonmoonBindTerrainImport", [
+    @host.v(convert),
+    @host.v(reopen),
+    @host.v(analyze),
+    @host.v(route),
+  ])
+  |> ignore
+}
 
 ///|
 fn terrain_import_panel() -> Html {

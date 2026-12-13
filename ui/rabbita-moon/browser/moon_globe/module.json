@@ -1,0 +1,10 @@
+{
+  "exports": [
+    "initMoonGlobe"
+  ],
+  "imports": [
+    "./render-lifecycle.js",
+    "./session-state.js"
+  ],
+  "dynamic": {}
+}

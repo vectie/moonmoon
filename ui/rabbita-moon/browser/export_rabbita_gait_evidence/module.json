@@ -1,0 +1,11 @@
+{
+  "target": "export-rabbita-gait-evidence.mjs",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "node:child_process",
+    "node:fs",
+    "node:url"
+  ],
+  "dynamic": {}
+}

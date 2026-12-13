@@ -1,0 +1,7 @@
+{
+  "target": "check-moonrend.mjs",
+  "exports": [],
+  "imports": ["node:module"],
+  "suspend": true,
+  "dynamic": {}
+}

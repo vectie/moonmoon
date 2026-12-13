@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vectie/moonmoon-rabbita-moon/browser/dom_harness"
+
+import {
+  "moonbit-community/rabbita/js",
+}
+
+// Values
+pub fn render_with_dom(@js.Value, @js.Value, @js.Value) -> String
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

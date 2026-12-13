@@ -1,0 +1,18 @@
+{
+  "target": "mission-draft-map.test.mjs",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "node:fs/promises",
+    "node:path",
+    "node:os",
+    "./mission-study.js",
+    "./mission-authoring.js",
+    "./mission-draft-map.js",
+    "./mission-run-host.js",
+    "./mission-run.js"
+  ],
+  "dynamic": {}
+}

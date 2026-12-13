@@ -40,18 +40,31 @@ struct Model {
 
 ///|
 #cfg(target="js")
-extern "js" fn render_terrain_canvas(model_json : String) -> Unit = "(modelJson) => globalThis.__moonmoonRenderTerrain?.(modelJson)"
+fn render_terrain_canvas(model_json : String) -> Unit {
+  @host.optional_method(@js.globalThis, "__moonmoonRenderTerrain", [
+    @host.v(model_json),
+  ])
+  |> ignore
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn render_3d_scene(model_json : String) -> Unit = "(modelJson) => globalThis.__moonmoonRenderScene3d?.(modelJson)"
+fn render_3d_scene(model_json : String) -> Unit {
+  @host.optional_method(@js.globalThis, "__moonmoonRenderScene3d", [
+    @host.v(model_json),
+  ])
+  |> ignore
+}
 
 ///|
 #cfg(target="js")
-extern "js" fn bind_operator_ui(
-  model_json : String,
-  bookkeeper_json : String,
-) -> Unit = "(modelJson, bookkeeperJson) => globalThis.__moonmoonBindOperatorUi?.(modelJson, bookkeeperJson)"
+fn bind_operator_ui(model_json : String, bookkeeper_json : String) -> Unit {
+  @host.optional_method(@js.globalThis, "__moonmoonBindOperatorUi", [
+    @host.v(model_json),
+    @host.v(bookkeeper_json),
+  ])
+  |> ignore
+}
 
 ///|
 fn init_model() -> Model {

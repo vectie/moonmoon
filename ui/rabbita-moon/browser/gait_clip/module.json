@@ -1,0 +1,23 @@
+{
+  "exports": [
+    "NOETIX_VISUAL_RIG",
+    "NOETIX_URDF_LIMIT_SOURCE",
+    "NOETIX_HINGE_MOTOR_JOINTS",
+    "NOETIX_WALK_CLIP",
+    "FOOT_PHASE_SEQUENCE",
+    "visualMeshAsset",
+    "cycle01",
+    "near",
+    "footRoleColor",
+    "supportMassTransferX",
+    "walkClipSample",
+    "authoredMotionSample",
+    "jointSamples",
+    "cloneJointSamples",
+    "emptyJointCorrections"
+  ],
+  "imports": [
+    "./.generated/live-moonrobo-noetix-clip.js"
+  ],
+  "dynamic": {}
+}

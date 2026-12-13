@@ -1,0 +1,12 @@
+{
+  "exports": [
+    "SCREEN_LIMIT_BYTES",
+    "normalizeScreenCriteria",
+    "screenAlternatives",
+    "createAlternativeScreen",
+    "readAlternativeScreen",
+    "bindStudyScreen"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

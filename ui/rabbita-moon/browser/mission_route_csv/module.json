@@ -1,0 +1,11 @@
+{
+  "exports": [
+    "readRouteCSV",
+    "writeRouteCSV",
+    "bindRouteCSV"
+  ],
+  "imports": [
+    "./mission-draft-map.js"
+  ],
+  "dynamic": {}
+}

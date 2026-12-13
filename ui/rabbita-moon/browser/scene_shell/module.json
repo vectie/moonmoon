@@ -1,0 +1,9 @@
+{
+  "exports": [],
+  "imports": [
+    "./moon-globe.js"
+  ],
+  "dynamic": {
+    "load_0": "./scene3d.js"
+  }
+}

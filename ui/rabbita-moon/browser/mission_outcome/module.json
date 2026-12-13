@@ -1,0 +1,11 @@
+{
+  "exports": [
+    "exportOutcome",
+    "readOutcomeReceipt",
+    "bindMissionOutcome"
+  ],
+  "imports": [
+    "./mission-study.js"
+  ],
+  "dynamic": {}
+}

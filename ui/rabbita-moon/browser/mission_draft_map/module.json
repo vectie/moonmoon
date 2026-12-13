@@ -1,0 +1,14 @@
+{
+  "exports": [
+    "parseDraftCells",
+    "draftTerrain",
+    "bindDraftRouteMap"
+  ],
+  "imports": [
+    "./mission-study-map.js",
+    "./mission-route-csv.js",
+    "./mission-route-detour.js",
+    "./mission-route-return.js"
+  ],
+  "dynamic": {}
+}

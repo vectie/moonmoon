@@ -1,0 +1,10 @@
+{
+  "exports": [
+    "STUDY_ARCHIVE_LIMIT_BYTES",
+    "createStudyArchive",
+    "readStudyArchive",
+    "bindStudyArchive"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

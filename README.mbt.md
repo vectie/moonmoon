@@ -169,9 +169,9 @@ The catalog-backed UI commands read the same validated first-site data root as
 `data site-json`, so source labels and catalog manifest paths can come from the
 materialized root instead of static product defaults.
 
-Run the live browser view through Rabbita, not through generated `output/`
-artifacts:
-
+The [Rabbita browser guide](ui/rabbita-moon/README.md) covers the MoonBit build,
+asset preparation and browser tests. Start the development server from the
+repository root with these commands.
 ```bash
 cd ui/rabbita-moon
 npm install

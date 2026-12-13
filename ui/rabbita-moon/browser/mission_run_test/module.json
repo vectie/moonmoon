@@ -1,0 +1,18 @@
+{
+  "target": "mission-run.test.mjs",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "node:assert/strict",
+    "node:test",
+    "node:fs/promises",
+    "node:os",
+    "node:path",
+    "node:http",
+    "./mission-run-host.js",
+    "./mission-run.js",
+    "./mission-study.js",
+    "./mission-authoring.js"
+  ],
+  "dynamic": {}
+}

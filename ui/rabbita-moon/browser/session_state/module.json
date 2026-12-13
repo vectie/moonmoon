@@ -1,0 +1,8 @@
+{
+  "exports": [
+    "readSessionState",
+    "writeSessionState"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

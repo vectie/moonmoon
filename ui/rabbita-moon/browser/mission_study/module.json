@@ -1,0 +1,20 @@
+{
+  "exports": [
+    "sha256",
+    "readStudy",
+    "sensitivityRows",
+    "readStudyRecord",
+    "STUDY_LIBRARY_LIMITS",
+    "bindMissionStudy"
+  ],
+  "imports": [
+    "./mission-authoring.js",
+    "./mission-outcome.js",
+    "./mission-study-map.js",
+    "./mission-study-library.js",
+    "./mission-study-screen.js",
+    "./mission-study-revision.js",
+    "./mission-study-archive.js"
+  ],
+  "dynamic": {}
+}

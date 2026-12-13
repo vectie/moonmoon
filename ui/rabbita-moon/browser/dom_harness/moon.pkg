@@ -1,0 +1,12 @@
+import {
+  "vectie/moonmoon-rabbita-moon/browser/host",
+  "moonbit-community/rabbita/js",
+}
+
+supported_targets = "js"
+
+pkgtype(kind: "foreign_library")
+
+options(
+  link: { "js": { "format": "esm" } },
+)

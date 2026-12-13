@@ -1,0 +1,7 @@
+{
+  "target": "standalone-globe.js",
+  "suspend": false,
+  "exports": [],
+  "imports": [],
+  "dynamic": {}
+}

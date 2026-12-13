@@ -1,0 +1,11 @@
+{
+  "target": "mission-route-detour.test.mjs",
+  "suspend": false,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "./mission-route-detour.js"
+  ],
+  "dynamic": {}
+}

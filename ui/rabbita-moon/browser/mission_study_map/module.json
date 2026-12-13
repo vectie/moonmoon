@@ -1,0 +1,11 @@
+{
+  "exports": [
+    "STUDY_MAP_LIMITS",
+    "terrainSamples",
+    "studyRouteMap",
+    "projectStudyCell",
+    "bindStudyRouteMap"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

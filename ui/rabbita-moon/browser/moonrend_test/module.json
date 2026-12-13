@@ -1,0 +1,7 @@
+{
+  "target": "moonrend-test.js",
+  "exports": [],
+  "imports": ["./scene3d.js"],
+  "suspend": true,
+  "dynamic": {}
+}

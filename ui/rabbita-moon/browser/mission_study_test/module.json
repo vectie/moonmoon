@@ -1,0 +1,13 @@
+{
+  "target": "mission-study.test.mjs",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "node:assert/strict",
+    "node:test",
+    "node:fs/promises",
+    "node:crypto",
+    "./mission-study.js"
+  ],
+  "dynamic": {}
+}

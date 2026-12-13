@@ -1,0 +1,8 @@
+{
+  "exports": [
+    "compareStudyRevision",
+    "bindStudyRevisionComparison"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

@@ -1,0 +1,17 @@
+{
+  "exports": [
+    "readRobotInput",
+    "draftVariants",
+    "forkMission",
+    "validateDraft",
+    "exportDraft",
+    "readDraft",
+    "bindMissionAuthoring"
+  ],
+  "imports": [
+    "./mission-study.js",
+    "./mission-run.js",
+    "./mission-draft-map.js"
+  ],
+  "dynamic": {}
+}

@@ -15,3 +15,4 @@ assets/
 data/sources/lunar_ephemeris/kernels/
 docs/ui-evidence/
 ui/rabbita-moon/assets/
+/src/ui/standalone_globe.generated.mbt

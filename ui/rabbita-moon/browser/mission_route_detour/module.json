@@ -1,0 +1,9 @@
+{
+  "exports": [
+    "parseAvoidCells",
+    "planRouteDetour",
+    "bindRouteDetour"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

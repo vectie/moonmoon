@@ -1,0 +1,14 @@
+{
+  "exports": [
+    "mountAdapterPreview"
+  ],
+  "imports": [
+    "./assets/lro_lola/first_trusted_square_lola_5m_129.json",
+    "./render-lifecycle.js"
+  ],
+  "dynamic": {
+    "load_0": "./moonrend-v1.mjs",
+    "load_1": "./gait-clip.js",
+    "load_2": "./.generated/e1-asm-assembly.js"
+  }
+}

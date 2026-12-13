@@ -1,0 +1,20 @@
+{
+  "target": "mission-run-host.js",
+  "suspend": true,
+  "exports": [
+    "verifyDraftResult",
+    "createMissionHost"
+  ],
+  "imports": [
+    "node:http",
+    "node:child_process",
+    "node:fs",
+    "node:fs/promises",
+    "node:path",
+    "node:url",
+    "node:crypto",
+    "./mission-authoring.js",
+    "./mission-study.js"
+  ],
+  "dynamic": {}
+}

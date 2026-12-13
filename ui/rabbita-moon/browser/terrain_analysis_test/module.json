@@ -1,0 +1,11 @@
+{
+  "target": "terrain-analysis.test.mjs",
+  "suspend": false,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "./terrain-analysis.js"
+  ],
+  "dynamic": {}
+}

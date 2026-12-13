@@ -1,0 +1,10 @@
+{
+  "target": "prepare-lola-terrain-asset.mjs",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "node:fs/promises",
+    "node:path"
+  ],
+  "dynamic": {}
+}

@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "vectie/moonmoon-rabbita-moon/browser/terrain_elevation_band_test"
+
+import {
+  "moonbit-community/rabbita/js",
+}
+
+// Values
+pub fn initialize(@js.Value) -> @js.Value
+
+pub fn node_add_event_listener(@js.Value, @js.Value, @js.Value) -> @js.Value
+
+pub fn node_all(@js.Value, @js.Value) -> @js.Value
+
+pub fn node_append_child(@js.Value, @js.Value) -> @js.Value
+
+pub fn node_find(@js.Value, @js.Value) -> @js.Value
+
+pub fn node_fire(@js.Value, @js.Value) -> @js.Value
+
+pub fn node_focus(@js.Value) -> @js.Value
+
+pub fn node_init(@js.Value, @js.Value) -> @js.Value
+
+pub fn node_replace_children(@js.Value, @js.Value) -> @js.Value
+
+pub fn node_set_attribute(@js.Value, @js.Value, @js.Value) -> @js.Value
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,12 @@
+{
+  "target": "export-moonrobo-contract.mjs",
+  "suspend": false,
+  "exports": [],
+  "imports": [
+    "node:child_process",
+    "node:fs",
+    "node:url",
+    "./moonrobo-asset-paths.mjs"
+  ],
+  "dynamic": {}
+}

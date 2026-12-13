@@ -1,0 +1,6 @@
+{
+  "target": "vite.config.js",
+  "exports": ["default"],
+  "imports": ["vite", "@rabbita/vite"],
+  "dynamic": {}
+}

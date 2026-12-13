@@ -1,0 +1,11 @@
+{
+  "target": "check-live-suite-payload.mjs",
+  "suspend": false,
+  "exports": [],
+  "imports": [
+    "node:child_process",
+    "node:fs",
+    "node:url"
+  ],
+  "dynamic": {}
+}

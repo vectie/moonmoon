@@ -1,0 +1,9 @@
+{
+  "exports": [
+    "bindMissionRun"
+  ],
+  "imports": [
+    "./mission-study.js"
+  ],
+  "dynamic": {}
+}

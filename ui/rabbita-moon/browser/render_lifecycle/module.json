@@ -1,0 +1,10 @@
+{
+  "exports": [
+    "canvasRenderActive",
+    "markCanvasRenderPaused",
+    "markCanvasRenderActive",
+    "startCanvasRenderLoop"
+  ],
+  "imports": [],
+  "dynamic": {}
+}

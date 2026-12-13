@@ -1,0 +1,18 @@
+{
+  "target": "mission-authoring.test.mjs",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "node:assert/strict",
+    "node:test",
+    "node:fs/promises",
+    "node:os",
+    "node:path",
+    "node:child_process",
+    "node:crypto",
+    "./mission-study.js",
+    "./mission-authoring.js",
+    "./mission-route-return.js"
+  ],
+  "dynamic": {}
+}

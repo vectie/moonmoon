@@ -1,0 +1,12 @@
+{
+  "target": "terrain-route.test.mjs",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "node:test",
+    "node:assert/strict",
+    "./terrain-route.js",
+    "./terrain-import.js"
+  ],
+  "dynamic": {}
+}

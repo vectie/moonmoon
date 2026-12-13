@@ -1,0 +1,13 @@
+{
+  "target": "operator-storage.test.mjs",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "node:assert/strict",
+    "node:fs/promises",
+    "node:url",
+    "node:vm",
+    "node:test"
+  ],
+  "dynamic": {}
+}

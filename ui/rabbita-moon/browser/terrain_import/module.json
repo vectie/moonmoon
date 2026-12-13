@@ -1,0 +1,12 @@
+{
+  "exports": [
+    "exampleAscii",
+    "bindTerrainImport"
+  ],
+  "imports": [
+    "./terrain-elevation-band.js",
+    "./terrain-route.js",
+    "./terrain-analysis.js"
+  ],
+  "dynamic": {}
+}

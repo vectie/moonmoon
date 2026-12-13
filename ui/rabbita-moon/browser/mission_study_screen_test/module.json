@@ -1,0 +1,13 @@
+{
+  "target": "mission-study-screen.test.mjs",
+  "suspend": true,
+  "exports": [],
+  "imports": [
+    "node:assert/strict",
+    "node:test",
+    "node:fs/promises",
+    "./mission-study.js",
+    "./mission-study-screen.js"
+  ],
+  "dynamic": {}
+}

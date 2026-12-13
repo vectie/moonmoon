@@ -7,3 +7,13 @@ import {
   "vectie/moonmoon/src/site_catalog",
   "vectie/moonmoon/src/terrain",
 }
+
+options(
+  "pre-build": [
+    {
+      "input": "standalone-globe.generated.js",
+      "output": "standalone_globe.generated.mbt",
+      "command": "moon tool embed --text --name standalone_globe --input $input --output $output",
+    },
+  ],
+)

@@ -1,0 +1,15 @@
+----
+import {
+  "moonbitlang/async@0.22.11/fs",
+  "moonbitlang/core/env",
+}
+----
+
+///|
+/// Expose the compiler metadata at the path used by the Rabbita Vite plugin.
+async fn main {
+  let mode = @env.args().get(1).unwrap_or("release")
+  guard mode is ("debug" | "release") else { fail("Expected debug or release") }
+  let source = "_build/js/" + mode + "/build/all_pkgs.json"
+  @fs.write_file("_build/packages.json", @fs.read_file(source))
+}
