@@ -52,6 +52,8 @@ be explicit boundary packages or exported records.
 13. [REVIEWED_STUDY_ARCHIVES.md](REVIEWED_STUDY_ARCHIVES.md): move a saved dossier,
     digital review and review history into a fresh browser through an inspected
     local archive, without overwriting an existing identity.
+14. [project/HANDOFF.md](project/HANDOFF.md): engineering handoff covering
+    entry points, verification commands, and operational constraints.
 
 ## Implementation Guidance
 
